@@ -57,24 +57,35 @@
 
   const reel = one('#fx-player');
   const theater = one('#theater');
-  const short = new URLSearchParams(location.search).get('film') === 'short';
-  const source = short ? 'media/seu-film.mp4' : 'media/seu-campus-152.mp4';
-  if (short) {
-    one('#play small').textContent = '01:16';
+  const page = new URL(location.href);
+  // Bookmarks to the former alternate film now open the FPV selection.
+  if (page.searchParams.get('film') === 'short') {
+    page.searchParams.set('film', 'fpv');
+    if (location.protocol !== 'file:') history.replaceState(history.state, '', page.href);
+  }
+  const fpv = page.searchParams.get('film') === 'fpv';
+  const source = fpv ? '/nankong-web-media/seu-digital-twin/media/seu-fpv-188.mp4' : 'media/seu-campus-152.mp4';
+  if (fpv) {
+    document.title = 'FPV · 东南映象 · 东大数字孪生';
+    one('#play span').textContent = '播放FPV';
+    one('#play small').textContent = '03:08';
+    name(one('#screen'), '全屏播放FPV');
+    theater.setAttribute('aria-label', '校园 FPV · 东南映象');
+    main.setAttribute('aria-label', '东南映象，穿越机视角从九龙湖到四牌楼');
     one('#alternate-film').href = './#premiere';
-    one('#alternate-film').textContent = '切换完整宣传片　02:32';
+    one('#alternate-film').textContent = '切换宣传片　02:32';
   }
   // Resolve the optional byte-range worker before the gesture, never await it during playback.
   const sw = navigator.serviceWorker;
   const worker = new URL('film-range.js',location.href).href;
-  if (!short && sw) sw.register(worker).catch(()=>{});
+  if (!fpv && sw) sw.register(worker).catch(()=>{});
   const error = one('#theater p');
   function playFilm() {
     reel.pause();
     error.hidden = true;
     if (!theater.open) theater.showModal();
     if (!main.hasAttribute('src') || main.error)
-      main.src = !short && sw?.controller?.scriptURL === worker && !main.error
+      main.src = !fpv && sw?.controller?.scriptURL === worker && !main.error
         ? source + '?stream=85962f98' : source;
     main.play().catch(err => {
       if (err.name !== 'AbortError' && theater.open) error.hidden = false;
