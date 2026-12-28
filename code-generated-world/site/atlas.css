@@ -1,0 +1,47 @@
+/* 补足分站筛选与多角度预览，主站沿用原版样式 */
+.mast nav,.rights-note a{white-space:nowrap}
+#projectLinks a{white-space:nowrap}
+#projectLinks{display:flex;gap:14px;flex-wrap:wrap}
+#projectLinks a,#ask,#credit a,.contact a{text-decoration:underline;text-underline-offset:4px}
+#projectLinks a{font-size:13px}
+#grid .art img{object-fit:contain}
+#grid .cardhead{flex-wrap:wrap;gap:4px 8px}
+#grid .cardhead strong{font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+#grid .card{display:flex;flex-direction:column;align-items:stretch;text-decoration:none}
+#grid .type{pointer-events:none}
+#grid .summary{overflow-wrap:anywhere}
+.sorters,#pager,#angles,#palette,.swatch{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.sorters select,#place,#clear,#pager button,#pager input,#angles button,.swatch input,.swatch button,#save,#compare{
+ background:transparent;border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-size:13px;line-height:1.4
+}
+#pager{justify-content:center;gap:10px;margin-top:34px}
+#page{max-width:5em;text-align:center}
+#pager label{font:13px var(--mono)}
+#pager button:disabled,#angles button:disabled{opacity:.42;cursor:default}
+#angles button[aria-pressed=true],#save,#pager button:not(:disabled):hover{background:var(--green);color:white}
+#angles{margin:10px 0}
+#detail{overscroll-behavior:contain}
+#number{font-size:12px}
+#visual,.panel{min-width:0}
+#detail .stage video{display:block;width:100%;max-height:65vh}
+#busy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:8px 12px;background:var(--paper);border-radius:4px;font-size:14px}
+#colors{margin-bottom:20px}
+#palette button{width:28px;height:28px;border:2px solid var(--paper);border-radius:50%;outline:1px solid var(--line);margin-right:2px}
+#palette button[aria-pressed=true]{outline:2px solid var(--green)}
+.swatch{margin:14px 0}#color{padding:3px 4px;width:54px;height:34px}
+#hex{max-width:7em}#hint,#credit,#credit p{font-size:13px;color:var(--muted);line-height:1.65;overflow-wrap:anywhere}
+#credit a,#ask{margin:0 12px 0 0;font-size:14px}#ask{padding:7px}
+#detail .panel h2{overflow-wrap:anywhere;line-height:1.28}
+#detail .panel #title{margin:0 0 .5em}
+#detail .stage:has(#film:not([hidden])){background:#16271e}
+#detail .stage canvas{touch-action:pan-y}
+body:has(#detail[open]){overflow:hidden}
+#contact-info{border-top:1px solid var(--line);padding-block:24px 35px}
+#contact-info h2{margin:0;font-size:22px}
+#contact-info p{font-size:14px;line-height:1.75}
+@media(max-width:1120px){.mast nav .catalog-request{display:none}}
+@media(max-width:860px){#grid .cardhead strong{font-size:16px}.sorters{margin-bottom:12px}.toolbar{flex-wrap:wrap}}
+@media(max-width:650px){#detail{padding:13px}#detail .stage{min-height:0;aspect-ratio:1.34}#pager{gap:5px}#pager button,#pager input{padding:6px 7px;font-size:12px}#pager input{width:4em}#detail .panel h2{font-size:23px}#detail .details{gap:8px}#projectLinks{gap:11px}#projectLinks a{font-size:12px}}
+@media(max-width:370px){#pager button{padding:5px}.exhibit-heading a{font-size:11px}.exhibit-heading h2{font-size:20px}.case-index .mastline{flex-wrap:wrap}}
+
+@media(max-width:370px){.exhibit-open{white-space:nowrap;padding-inline:10px;gap:5px}}
