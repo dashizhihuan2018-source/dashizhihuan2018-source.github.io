@@ -1,0 +1,142 @@
+﻿建筑,构件,参数,取值,性质,文献与图号,出处键,研究页
+独乐寺山门,台基,台面标高,0.42 m,模型估值,山门平面与立面，正、侧两照。,Z123-1 Z123-4 dul5 dul21,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/base
+独乐寺山门,柱网,柱网面阔 × 进深,16.18 × 8.56 m,实测整理,王一臻、徐怡涛第 29–30 页表 3、4。学习资料第 38–39 页图 1-34 至 1-36。,A@29 A@30 BK1 Z123-1,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/column
+独乐寺山门,柱网,面阔分间,5.06 / 6.06 / 5.06 m,模型排布,王一臻、徐怡涛第 29–30 页表 3、4。学习资料第 38–39 页图 1-34 至 1-36。,A@29 A@30 BK1 Z123-1,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/column
+独乐寺山门,柱网,进深分间,4.28 / 4.28 m,模型排布,王一臻、徐怡涛第 29–30 页表 3、4。学习资料第 38–39 页图 1-34 至 1-36。,A@29 A@30 BK1 Z123-1,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/column
+独乐寺山门,柱网,平柱高 / 生起,4.34 / 0.15 m,模型采用值,王一臻、徐怡涛第 29–30 页表 3、4。学习资料第 38–39 页图 1-34 至 1-36。,A@29 A@30 BK1 Z123-1,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/column
+独乐寺山门,柱网,柱身名义直径,0.55 m,模型采用值,王一臻、徐怡涛第 29–30 页表 3、4。学习资料第 38–39 页图 1-34 至 1-36。,A@29 A@30 BK1 Z123-1,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/column
+独乐寺山门,铺作,柱头各跳,0.435 / 0.435 m,模型分配,原刊山门段图 14、15，图谱 8–13。,A@30 S Z123-8 Z123-10 Z123-13 dul22 dul23,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/bracket
+独乐寺山门,铺作,总出跳 / 铺作层高,0.87 / 1.65 m,模型采用值,原刊山门段图 14、15，图谱 8–13。,A@30 S Z123-8 Z123-10 Z123-13 dul22 dul23,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/bracket
+独乐寺山门,梁架,进深椽数,4 架椽,模型排架,梁思成调查与第 36 页图 8、9，后者底图据杨新本第 241、242 页。,S DL1 A@36 Z123-5,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/frame
+独乐寺山门,屋面,举高 / 正脊半长,2.58 / 3.6 m,模型采用值,表 8 与图 8、9。按屋面和纵椽共用折点核对。,A@35 A@36 Z123-4 dul5 dul21,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/roof
+独乐寺山门,屋面,檐槫外伸,1.7 m,模型估值,表 8 与图 8、9。按屋面和纵椽共用折点核对。,A@35 A@36 Z123-4 dul5 dul21,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/roof
+独乐寺山门,屋面,角翘系数（竖向）,0.415 m,模型估值,表 8 与图 8、9。按屋面和纵椽共用折点核对。,A@35 A@36 Z123-4 dul5 dul21,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/roof
+独乐寺山门,门窗,正面开间数,3 间,柱网分间,现状照片与山门调查节录。,dul5 dul21 DL1 Z123-4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/gate/wall
+独乐寺观音阁,台基,台面标高,0.84 m,模型估值,两张正面照片与首层平面。,guan14 guan8 Z124-0,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/base
+独乐寺观音阁,柱网,柱网面阔 × 进深,20.04 × 14.09 m,实测整理,图 3、表 1、2、4。杨新本第 248、249 页为论文转引。,A@28 A@29 A@30 Z124-0 Z124-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/column
+独乐寺观音阁,柱网,面阔分间,3.36 / 4.325 / 4.67 / 4.325 / 3.36 m,模型排布,图 3、表 1、2、4。杨新本第 248、249 页为论文转引。,A@28 A@29 A@30 Z124-0 Z124-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/column
+独乐寺观音阁,柱网,进深分间,3.345 / 3.7 / 3.7 / 3.345 m,模型排布,图 3、表 1、2、4。杨新本第 248、249 页为论文转引。,A@28 A@29 A@30 Z124-0 Z124-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/column
+独乐寺观音阁,柱网,平柱高 / 生起,4.02 / 0.15 m,模型采用值,图 3、表 1、2、4。杨新本第 248、249 页为论文转引。,A@28 A@29 A@30 Z124-0 Z124-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/column
+独乐寺观音阁,柱网,柱身名义直径,0.64 m,模型采用值,图 3、表 1、2、4。杨新本第 248、249 页为论文转引。,A@28 A@29 A@30 Z124-0 Z124-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/column
+独乐寺观音阁,柱网,上层柱网,19.15 × 13.198 m,实测整理,图 3、表 1、2、4。杨新本第 248、249 页为论文转引。,A@28 A@29 A@30 Z124-0 Z124-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/column
+独乐寺观音阁,铺作,柱头各跳,0.42 / 0.42 / 0.4 / 0.4 m,模型分配,原刊图 27–32、35、43–45，刘畅等第 88 页注 1。,A@34 B@88 DL2 Z124-18 Z124-25 Z124-26 Z124-28,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/bracket
+独乐寺观音阁,铺作,总出跳 / 铺作层高,1.64 / 2.01 m,模型采用值,原刊图 27–32、35、43–45，刘畅等第 88 页注 1。,A@34 B@88 DL2 Z124-18 Z124-25 Z124-26 Z124-28,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/bracket
+独乐寺观音阁,铺作,平坐柱头各跳,0.375 / 0.375 / 0.38 m,模型分配,原刊图 27–32、35、43–45，刘畅等第 88 页注 1。,A@34 B@88 DL2 Z124-18 Z124-25 Z124-26 Z124-28,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/bracket
+独乐寺观音阁,铺作,上层柱头各跳,0.425 / 0.425 / 0.495 / 0.495 m,模型分配,原刊图 27–32、35、43–45，刘畅等第 88 页注 1。,A@34 B@88 DL2 Z124-18 Z124-25 Z124-26 Z124-28,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/bracket
+独乐寺观音阁,铺作,上层总出跳 / 层高,1.84 / 2.175 m,模型采用值,原刊图 27–32、35、43–45，刘畅等第 88 页注 1。,A@34 B@88 DL2 Z124-18 Z124-25 Z124-26 Z124-28,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/bracket
+独乐寺观音阁,梁架,进深椽数,8 架椽,模型排架,第 34–35 页表 7、图 6、7，原刊图 24、35、52。,A@34 A@35 DL2 Z124-10,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/frame
+独乐寺观音阁,屋面,举高 / 正脊半长,4.78 / 7.46 m,模型采用值,尺度表 7 及横纵剖面，照片比对上下檐。,A@34 A@35 Z124-8 Z124-9 guan14 guan8,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/roof
+独乐寺观音阁,屋面,檐槫外伸,2.02 m,模型估值,尺度表 7 及横纵剖面，照片比对上下檐。,A@34 A@35 Z124-8 Z124-9 guan14 guan8,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/roof
+独乐寺观音阁,屋面,角翘系数（竖向）,0.59 m,模型估值,尺度表 7 及横纵剖面，照片比对上下檐。,A@34 A@35 Z124-8 Z124-9 guan14 guan8,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/roof
+独乐寺观音阁,屋面,上檐角翘系数,0.9558 m,模型估值,尺度表 7 及横纵剖面，照片比对上下檐。,A@34 A@35 Z124-8 Z124-9 guan14 guan8,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/roof
+独乐寺观音阁,门窗,正面开间数,5 间,柱网分间,正照与局部图，时间跨度见照片页。,guan14 guan8 guan4 guan13,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/guan/wall
+奉国寺大雄殿,台基,台面标高,3 m,模型估值,全景与斜侧照，柱网可作量级参照。,feng7 feng4 Z129-3,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/base
+奉国寺大雄殿,柱网,柱网面阔 × 进深,47.905 × 24.865 m,实测整理,第 37–38 页表 9、10，刘畅等第 74 页表 1。,A@37 A@38 B@74 Z129-0 Y,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/column
+奉国寺大雄殿,柱网,面阔分间,4.985 / 4.965 / 5.3 / 5.8 / 5.805 / 5.8 / 5.3 / 4.965 / 4.985 m,模型排布,第 37–38 页表 9、10，刘畅等第 74 页表 1。,A@37 A@38 B@74 Z129-0 Y,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/column
+奉国寺大雄殿,柱网,进深分间,4.985 / 4.965 / 4.985 / 4.945 / 4.985 m,模型排布,第 37–38 页表 9、10，刘畅等第 74 页表 1。,A@37 A@38 B@74 Z129-0 Y,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/column
+奉国寺大雄殿,柱网,平柱高 / 生起,5.98 / 0.32 m,模型采用值,第 37–38 页表 9、10，刘畅等第 74 页表 1。,A@37 A@38 B@74 Z129-0 Y,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/column
+奉国寺大雄殿,柱网,柱身名义直径,0.72 m,模型采用值,第 37–38 页表 9、10，刘畅等第 74 页表 1。,A@37 A@38 B@74 Z129-0 Y,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/column
+奉国寺大雄殿,铺作,柱头各跳,0.56 / 0.42 / 0.53 / 0.4 m,旧测图,刘畅等第 74–75 页、87 页。学习资料第 44–45 页，FG1 第 17 页图一。,B@74 B@75 B@87 BK1@p52 FG1 Z129-7 feng5,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/bracket
+奉国寺大雄殿,铺作,总出跳 / 铺作层高,1.91 / 2.52 m,模型采用值,刘畅等第 74–75 页、87 页。学习资料第 44–45 页，FG1 第 17 页图一。,B@74 B@75 B@87 BK1@p52 FG1 Z129-7 feng5,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/bracket
+奉国寺大雄殿,梁架,进深椽数,10 架椽,模型排架,表 2，尺度研究第 41 页图 11、12。,B@74 A@41 O AO Z129-4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/frame
+奉国寺大雄殿,屋面,举高 / 正脊半长,7.28 / 12.44 m,模型采用值,第 40 页表 12，刘畅等第 74 页及图 5–10、13。,A@40 B@74 B@79 B@87 feng4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/roof
+奉国寺大雄殿,屋面,檐槫外伸,2.3 m,模型估值,第 40 页表 12，刘畅等第 74 页及图 5–10、13。,A@40 B@74 B@79 B@87 feng4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/roof
+奉国寺大雄殿,屋面,角翘系数（竖向）,1.04 m,模型估值,第 40 页表 12，刘畅等第 74 页及图 5–10、13。,A@40 B@74 B@79 B@87 feng4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/roof
+奉国寺大雄殿,门窗,正面开间数,9 间,柱网分间,文旅厅题名、现场图注 20–22 与考察文 PDF 第 5 页。,FG2 FG3 FG4 feng7 feng4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/feng/wall
+开善寺大雄宝殿,台基,台面标高,1.89 m,实测整理,第 42 页表 13、14 及专著第 48–49 页的转引。,A@42 P kai0 kai2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/base
+开善寺大雄宝殿,台基,柱底标高,2.245 m,实测整理,第 42 页表 13、14 及专著第 48–49 页的转引。,A@42 P kai0 kai2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/base
+开善寺大雄宝殿,柱网,柱网面阔 × 进深,25.638 × 14.235 m,实测整理,第 42、44 页，区分实际记录与 320 mm 营造尺假说。,A@42 A@44 E@62,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/column
+开善寺大雄宝殿,柱网,面阔分间,4.477 / 5.451 / 5.778 / 5.451 / 4.481 m,模型排布,第 42、44 页，区分实际记录与 320 mm 营造尺假说。,A@42 A@44 E@62,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/column
+开善寺大雄宝殿,柱网,进深分间,4.77 / 4.7 / 4.765 m,模型排布,第 42、44 页，区分实际记录与 320 mm 营造尺假说。,A@42 A@44 E@62,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/column
+开善寺大雄宝殿,柱网,平柱高 / 生起,4.793 / 0.175 m,模型采用值,第 42、44 页，区分实际记录与 320 mm 营造尺假说。,A@42 A@44 E@62,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/column
+开善寺大雄宝殿,柱网,柱身名义直径,0.57 m,模型采用值,第 42、44 页，区分实际记录与 320 mm 营造尺假说。,A@42 A@44 E@62,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/column
+开善寺大雄宝殿,铺作,柱头各跳,0.5 / 0.358 m,模型分配,表 14、16，图文第 27–30 图。比较各处朵数异说。,A@42 A@44 KS2 KS3 KS4 kai3,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/bracket
+开善寺大雄宝殿,铺作,总出跳 / 铺作层高,0.858 / 1.885 m,模型采用值,表 14、16，图文第 27–30 图。比较各处朵数异说。,A@42 A@44 KS2 KS3 KS4 kai3,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/bracket
+开善寺大雄宝殿,铺作,山面总出跳,0.87 m,实测整理,表 14、16，图文第 27–30 图。比较各处朵数异说。,A@42 A@44 KS2 KS3 KS4 kai3,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/bracket
+开善寺大雄宝殿,梁架,进深椽数,6 架椽,模型排架,图 14、15 底图转引刘智敏本第 203 页。,A@45 P AM,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/frame
+开善寺大雄宝殿,屋面,举高 / 正脊半长,4.165 / 5.52 m,模型采用值,第 44–45 页，表 16 与理想剖面。,A@44 A@45 E@67 kai2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/roof
+开善寺大雄宝殿,屋面,檐槫外伸,1.84 m,模型估值,第 44–45 页，表 16 与理想剖面。,A@44 A@45 E@67 kai2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/roof
+开善寺大雄宝殿,屋面,角翘系数（竖向）,0.59 m,模型估值,第 44–45 页，表 16 与理想剖面。,A@44 A@45 E@67 kai2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/roof
+开善寺大雄宝殿,门窗,正面开间数,5 间,柱网分间,两机位开闭有别。工程细部未据摘要断代。,kai0 kai2 KAI04 KS1 A@40,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/kai/wall
+阁院寺文殊殿,台基,台面标高,0.72 m,模型估值,2010 年两张照片，汇编第 43–44 页对读。,ge0 ge1 GE1,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/base
+阁院寺文殊殿,柱网,柱网面阔 × 进深,16 × 15.67 m,二手记录,刘翔宇、丁垚注 2 支持总量，AD 的数值仅作候选。,I GE1 AD E@62,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/column
+阁院寺文殊殿,柱网,面阔分间,4.95 / 6.1 / 4.95 m,模型排布,刘翔宇、丁垚注 2 支持总量，AD 的数值仅作候选。,I GE1 AD E@62,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/column
+阁院寺文殊殿,柱网,进深分间,4.95 / 5.77 / 4.95 m,模型排布,刘翔宇、丁垚注 2 支持总量，AD 的数值仅作候选。,I GE1 AD E@62,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/column
+阁院寺文殊殿,柱网,平柱高 / 生起,4.55 / 0.14 m,模型采用值,刘翔宇、丁垚注 2 支持总量，AD 的数值仅作候选。,I GE1 AD E@62,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/column
+阁院寺文殊殿,柱网,柱身名义直径,0.51 m,模型采用值,刘翔宇、丁垚注 2 支持总量，AD 的数值仅作候选。,I GE1 AD E@62,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/column
+阁院寺文殊殿,铺作,柱头各跳,0.45 / 0.46 m,模型分配,访察图文与构造记录，后续需看匾后及里转。,GE4 GE6 ge1,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/bracket
+阁院寺文殊殿,铺作,总出跳 / 铺作层高,0.91 / 1.68 m,模型采用值,访察图文与构造记录，后续需看匾后及里转。,GE4 GE6 ge1,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/bracket
+阁院寺文殊殿,梁架,进深椽数,6 架椽,模型排架,汇编与比例研究仅支持整体对读，U 和 AQ 待核原图。,GE1 E@66 U AQ,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/frame
+阁院寺文殊殿,屋面,举高 / 正脊半长,4.43 / 6.85 m,模型采用值,后檐全景与前檐低角度近照。,ge0 ge1 GE1 E@68,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/roof
+阁院寺文殊殿,屋面,檐槫外伸,2.16 m,模型估值,后檐全景与前檐低角度近照。,ge0 ge1 GE1 E@68,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/roof
+阁院寺文殊殿,屋面,角翘系数（竖向）,0.61 m,模型估值,后檐全景与前檐低角度近照。,ge0 ge1 GE1 E@68,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/roof
+阁院寺文殊殿,门窗,正面开间数,3 间,柱网分间,I 摘要及注 2、25、33，GE3 图 6–9 说明。,I GE2 GE3 GE5 ge1 ge0,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ge/wall
+华严寺薄伽教藏殿,台基,台面标高,3.1 m,模型估值,中国文化研究院图册 PDF 第 66 页，配合现状远照。,HY2 HY3 huah85,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/base
+华严寺薄伽教藏殿,柱网,柱网面阔 × 进深,25.5 × 18.3 m,论文复原,第 161–164、170 页图 1–4 及旧图依据。,C@161 C@162 C@164 Z135-0 AH,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/column
+华严寺薄伽教藏殿,柱网,面阔分间,4.5 / 5.325 / 5.85 / 5.325 / 4.5 m,模型排布,第 161–164、170 页图 1–4 及旧图依据。,C@161 C@162 C@164 Z135-0 AH,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/column
+华严寺薄伽教藏殿,柱网,进深分间,4.5 / 4.65 / 4.65 / 4.5 m,模型排布,第 161–164、170 页图 1–4 及旧图依据。,C@161 C@162 C@164 Z135-0 AH,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/column
+华严寺薄伽教藏殿,柱网,平柱高 / 生起,5 / 0.16 m,模型采用值,第 161–164、170 页图 1–4 及旧图依据。,C@161 C@162 C@164 Z135-0 AH,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/column
+华严寺薄伽教藏殿,柱网,柱身名义直径,0.64 m,模型采用值,第 161–164、170 页图 1–4 及旧图依据。,C@161 C@162 C@164 Z135-0 AH,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/column
+华严寺薄伽教藏殿,铺作,柱头各跳,0.495 / 0.375 m,论文复原,第 167–168、170 页，图谱 6、7。,C@167 C@168 C@170 Z135-6 Z135-7 huah1,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/bracket
+华严寺薄伽教藏殿,铺作,总出跳 / 铺作层高,0.87 / 1.69 m,模型采用值,第 167–168、170 页，图谱 6、7。,C@167 C@168 C@170 Z135-6 Z135-7 huah1,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/bracket
+华严寺薄伽教藏殿,梁架,进深椽数,8 架椽,模型排架,第 161 页交代测量覆盖，旧调查与图谱剖面用于比对。,C@161 T Z135-4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/frame
+华严寺薄伽教藏殿,屋面,举高 / 正脊半长,5.33 / 9.45 m,模型采用值,第 164 页及图谱立剖面，屋面为模型插值。,C@164 Z135-3 Z135-4 huah6 huah85,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/roof
+华严寺薄伽教藏殿,屋面,檐槫外伸,1.98 m,模型估值,第 164 页及图谱立剖面，屋面为模型插值。,C@164 Z135-3 Z135-4 huah6 huah85,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/roof
+华严寺薄伽教藏殿,屋面,角翘系数（竖向）,0.68 m,模型估值,第 164 页及图谱立剖面，屋面为模型插值。,C@164 Z135-3 Z135-4 huah6 huah85,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/roof
+华严寺薄伽教藏殿,门窗,正面开间数,5 间,柱网分间,参看三张匾额照片和总立面。,huah6 huah85 huah10 huah12 huah16,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/hua/wall
+善化寺大雄宝殿,台基,台面标高,3 m,模型估值,现状照片与专题报道。,shanh4 shanh3 X,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/base
+善化寺大雄宝殿,柱网,柱网面阔 × 进深,40.7 × 25.5 m,二手报道,原刊第 85–86、92–94 页识别文本，图版十六与 Z096 平面。,AN Z096-0 A@46 X,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/column
+善化寺大雄宝殿,柱网,面阔分间,4.81 / 5.54 / 6.32 / 7.36 / 6.32 / 5.54 / 4.81 m,模型排布,原刊第 85–86、92–94 页识别文本，图版十六与 Z096 平面。,AN Z096-0 A@46 X,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/column
+善化寺大雄宝殿,柱网,进深分间,4.95 / 5.05 / 5.5 / 5.05 / 4.95 m,模型排布,原刊第 85–86、92–94 页识别文本，图版十六与 Z096 平面。,AN Z096-0 A@46 X,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/column
+善化寺大雄宝殿,柱网,平柱高 / 生起,6.05 / 0.42 m,模型采用值,原刊第 85–86、92–94 页识别文本，图版十六与 Z096 平面。,AN Z096-0 A@46 X,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/column
+善化寺大雄宝殿,柱网,柱身名义直径,0.668 m,模型采用值,原刊第 85–86、92–94 页识别文本，图版十六与 Z096 平面。,AN Z096-0 A@46 X,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/column
+善化寺大雄宝殿,铺作,柱头各跳,0.588 / 0.392 m,模型分配,原刊第 87–91 页插图 95–101，图谱第 2 项照片、第 3 项仰视平面。,AN SH1 Z096-2 Z096-3 Z096-11 shanh15,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/bracket
+善化寺大雄宝殿,铺作,总出跳 / 铺作层高,0.98 / 1.97 m,模型采用值,原刊第 87–91 页插图 95–101，图谱第 2 项照片、第 3 项仰视平面。,AN SH1 Z096-2 Z096-3 Z096-11 shanh15,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/bracket
+善化寺大雄宝殿,梁架,进深椽数,10 架椽,模型排架,第 92–94 页及次间剖面，A 注 5 转引陈明达。,AN Z096-8 A@46 BK2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/frame
+善化寺大雄宝殿,屋面,举高 / 正脊半长,7.36 / 7.6 m,模型采用值,第 97–100 页图 108 与现状两照。,AN Z096-6 shanh4 shanh3,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/roof
+善化寺大雄宝殿,屋面,檐槫外伸,2.23 m,模型估值,第 97–100 页图 108 与现状两照。,AN Z096-6 shanh4 shanh3,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/roof
+善化寺大雄宝殿,屋面,角翘系数（竖向）,0.74 m,模型估值,第 97–100 页图 108 与现状两照。,AN Z096-6 shanh4 shanh3,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/roof
+善化寺大雄宝殿,门窗,正面开间数,7 间,柱网分间,第 100 页门窗条，图谱立面与修后照片。,AN Z096-6 shanh4 shanh3 X,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/shan/wall
+佛宫寺释迦塔,台基,地坪标高,4 m,展示基准,D 表 7 和 W 附件 3，F 的 65.878 m 另列。,D@68 W F@61 Z137-0,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/base
+佛宫寺释迦塔,台基,展示总高,67.31 m,口径 W,D 表 7 和 W 附件 3，F 的 65.878 m 另列。,D@68 W F@61 Z137-0,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/base
+佛宫寺释迦塔,台基,对读总高,65.878 m,口径 F,D 表 7 和 W 附件 3，F 的 65.878 m 另列。,D@68 W F@61 Z137-0,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/base
+佛宫寺释迦塔,柱网,副阶脚面宽 / 柱头面宽,12.482 / 12.554 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,副阶明间脚 / 头,4.482 / 4.443 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,1层脚面宽 / 柱头面宽,9.441 / 9.553 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,1层明间脚 / 头,4.312 / 4.158 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,1层内槽每面宽,5.278 m,D 表 8 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,2层脚面宽 / 柱头面宽,9.294 / 9.148 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,2层明间脚 / 头,4.232 / 4.164 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,2层内槽每面宽,5.231 m,D 表 8 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,3层脚面宽 / 柱头面宽,8.914 / 8.8 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,3层明间脚 / 头,3.855 / 3.749 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,3层内槽每面宽,5.074 m,D 表 8 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,4层脚面宽 / 柱头面宽,8.509 / 8.439 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,4层明间脚 / 头,3.781 / 3.68 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,4层内槽每面宽,5.044 m,D 表 8 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,5层脚面宽 / 柱头面宽,8.071 / 8.004 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,5层明间脚 / 头,3.697 / 3.655 m,D 表 7 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,柱网,5层内槽每面宽,4.798 m,D 表 8 均值,D 第 63–68 页表 3、4、7、8。陈明达三个版次另列。,D@63 D@66 D@67 D@68 TA4 Z137-2,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/column
+佛宫寺释迦塔,铺作,副阶柱头分跳,2 × 0.398 m,模型推定,温静图 4、6、11，工程力学第 34–36 页。,TA1 TA2 Z137-24 Z137-27 Z137-29 Z137-35 Z137-37 ying15,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/bracket
+佛宫寺释迦塔,铺作,1层柱头分跳,4 × 0.46 m,模型推定,温静图 4、6、11，工程力学第 34–36 页。,TA1 TA2 Z137-24 Z137-27 Z137-29 Z137-35 Z137-37 ying15,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/bracket
+佛宫寺释迦塔,铺作,2层柱头分跳,4 × 0.402 m,模型推定,温静图 4、6、11，工程力学第 34–36 页。,TA1 TA2 Z137-24 Z137-27 Z137-29 Z137-35 Z137-37 ying15,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/bracket
+佛宫寺释迦塔,铺作,3层柱头分跳,3 × 0.405 m,模型推定,温静图 4、6、11，工程力学第 34–36 页。,TA1 TA2 Z137-24 Z137-27 Z137-29 Z137-35 Z137-37 ying15,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/bracket
+佛宫寺释迦塔,铺作,4层柱头分跳,2 × 0.425 m,模型推定,温静图 4、6、11，工程力学第 34–36 页。,TA1 TA2 Z137-24 Z137-27 Z137-29 Z137-35 Z137-37 ying15,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/bracket
+佛宫寺释迦塔,铺作,5层柱头分跳,1 × 0.45 m,模型推定,温静图 4、6、11，工程力学第 34–36 页。,TA1 TA2 Z137-24 Z137-27 Z137-29 Z137-35 Z137-37 ying15,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/bracket
+佛宫寺释迦塔,梁架,副阶地板至普拍枋下皮,4.193 m,D 表 4 均值,D 图 14、表 3，TA3 第 199、209–210 页，暗层轴测。,D@64 D@65 TA3 Z137-41 BK4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/frame
+佛宫寺释迦塔,梁架,1层地板至普拍枋下皮,8.812 m,D 表 4 均值,D 图 14、表 3，TA3 第 199、209–210 页，暗层轴测。,D@64 D@65 TA3 Z137-41 BK4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/frame
+佛宫寺释迦塔,梁架,2层地板至普拍枋下皮,2.843 m,D 表 4 均值,D 图 14、表 3，TA3 第 199、209–210 页，暗层轴测。,D@64 D@65 TA3 Z137-41 BK4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/frame
+佛宫寺释迦塔,梁架,3层地板至普拍枋下皮,2.798 m,D 表 4 均值,D 图 14、表 3，TA3 第 199、209–210 页，暗层轴测。,D@64 D@65 TA3 Z137-41 BK4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/frame
+佛宫寺释迦塔,梁架,4层地板至普拍枋下皮,2.802 m,D 表 4 均值,D 图 14、表 3，TA3 第 199、209–210 页，暗层轴测。,D@64 D@65 TA3 Z137-41 BK4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/frame
+佛宫寺释迦塔,梁架,5层地板至普拍枋下皮,2.69 m,D 表 4 均值,D 图 14、表 3，TA3 第 199、209–210 页，暗层轴测。,D@64 D@65 TA3 Z137-41 BK4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/frame
+佛宫寺释迦塔,梁架,2层平坐脚 / 头,9.198 / 9.332 m,D 表 7 均值,D 图 14、表 3，TA3 第 199、209–210 页，暗层轴测。,D@64 D@65 TA3 Z137-41 BK4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/frame
+佛宫寺释迦塔,梁架,3层平坐脚 / 头,9.071 / 8.914 m,D 表 7 均值,D 图 14、表 3，TA3 第 199、209–210 页，暗层轴测。,D@64 D@65 TA3 Z137-41 BK4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/frame
+佛宫寺释迦塔,梁架,4层平坐脚 / 头,8.524 / 8.509 m,D 表 7 均值,D 图 14、表 3，TA3 第 199、209–210 页，暗层轴测。,D@64 D@65 TA3 Z137-41 BK4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/frame
+佛宫寺释迦塔,梁架,5层平坐脚 / 头,7.919 / 8.069 m,D 表 7 均值,D 图 14、表 3，TA3 第 199、209–210 页，暗层轴测。,D@64 D@65 TA3 Z137-41 BK4,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/frame
+佛宫寺释迦塔,屋面,副阶檐心高 / 半径,9.54 / 18.1 m,立剖面估读,图谱 20、21，实测记第 61–63 页。,Z137-20 Z137-21 F@61 F@62 W ying22 ying14,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/roof
+佛宫寺释迦塔,屋面,1层檐心高 / 半径,14.36 / 15.76 m,立剖面估读,图谱 20、21，实测记第 61–63 页。,Z137-20 Z137-21 F@61 F@62 W ying22 ying14,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/roof
+佛宫寺释迦塔,屋面,2层檐心高 / 半径,23.36 / 15.2 m,立剖面估读,图谱 20、21，实测记第 61–63 页。,Z137-20 Z137-21 F@61 F@62 W ying22 ying14,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/roof
+佛宫寺释迦塔,屋面,3层檐心高 / 半径,32.42 / 14.24 m,立剖面估读,图谱 20、21，实测记第 61–63 页。,Z137-20 Z137-21 F@61 F@62 W ying22 ying14,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/roof
+佛宫寺释迦塔,屋面,4层檐心高 / 半径,41.07 / 13.57 m,立剖面估读,图谱 20、21，实测记第 61–63 页。,Z137-20 Z137-21 F@61 F@62 W ying22 ying14,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/roof
+佛宫寺释迦塔,屋面,5层檐心高 / 半径,48.72 / 12.81 m,立剖面估读,图谱 20、21，实测记第 61–63 页。,Z137-20 Z137-21 F@61 F@62 W ying22 ying14,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/roof
+佛宫寺释迦塔,门窗,南面匾额,7 方,照片估读,正照、局部及修缮史，题匾报道仅见检索片段。,ying14 ying16 TA3 TA5,https://dashizhihuan2018-source.github.io/zhongshi-yingzao/#/case/ta/wall
