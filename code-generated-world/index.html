@@ -7,25 +7,26 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>代码生成世界 · 天问研究所</title>
 <link rel="canonical" href="https://dashizhihuan2018-source.github.io/code-generated-world/">
-<link rel="icon" href="../folio/mark.svg"><link rel="stylesheet" href="./world.css?v=1">
-<script src="./world.js?v=1" defer></script>
+<link rel="icon" href="../folio/mark.svg"><link rel="stylesheet" href="./world.css?v=2">
+<script src="./world.js?v=2" defer></script>
 </head>
 <body id="top">
 <header><div class="shell top"><a class="mark" href="../"><img alt="" width="27" height="27" src="../folio/mark.svg">天问研究所</a>
-<nav aria-label="主导航"><a href="#library">素材库</a><a href="?category=vehicles#library" data-pick="vehicles">车辆试色</a><a href="#cases">动态案例</a><a href="#contact-info">联系南空 ↗</a></nav></div></header>
+<nav aria-label="主导航"><a href="#library">素材库</a><a href="/world-vehicle-studio/">车辆试色</a><a href="#cases">动态案例</a><a href="#contact-info">联系南空 ↗</a></nav></div></header>
 <main class="shell">
 <section class="hero" aria-label="代码生成世界">
 <div class="intro"><small class="eyebrow">NANKONG　 /　 3D ATLAS</small><h1>代码生成世界</h1>
 <p>从一棵树的冠幅到一座城的屋顶，<br>用代码重建眼前的世界。</p>
-<div class="buttons"><a class="primary" href="#library">浏览素材库　↓</a><a href="?category=vehicles#library" data-pick="vehicles">试试车漆　↗</a></div></div>
+<div class="buttons"><a class="primary" href="#library">浏览素材库　↓</a><a href="/world-vehicle-studio/">试试车漆　↗</a></div></div>
 <figure><video id="hero" muted playsinline autoplay loop preload="none" poster="./cases/plates/12.webp" aria-label="蜂鸟羽冠"></video>
 <figcaption><a href="#cases" id="feature">12　/　蜂鸟羽冠 · Theo Tillberg　↗</a><button type="button" id="pause" aria-label="暂停播放">暂停</button></figcaption></figure>
 </section>
 <section id="library">
 <div class="heading"><h2>素材图鉴</h2><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="名称、编号、学名或城市" aria-label="搜索素材"></label></div>
+<div class="directories" aria-label="专题图鉴"><a href="/world-building-atlas/">建筑图鉴 <span>6,859</span> ↗</a><a href="/world-plant-atlas/">植被图鉴 <span>3,415</span> ↗</a><a href="/world-vehicle-studio/">车辆试色 <span>113</span> ↗</a></div>
 <div class="row" id="collections" aria-label="按场景筛选"></div>
 <div class="row" id="categories" aria-label="按类别筛选"></div>
-<div class="filters"><select id="special" aria-label="按专题筛选"><option value="">全部专题</option><option value="atlas">万件专题</option><option value="Tallo">单株实测</option><option value="3DBAG">荷兰建筑</option><option value="people">真人实扫</option></select><select id="set" hidden aria-label="按用途筛选"></select><select id="place" hidden aria-label="按城市筛选"></select><button id="clear">重置</button><output id="count" aria-live="polite">正在读取图鉴…</output></div>
+<div class="filters"><select id="order" aria-label="排序" title="按网格三角面数降序，重复实例只计一次。面数用于衡量几何细节，不代表实测准确度。"><option value="">高精度优先</option><option value="number">按编号排序</option></select><select id="special" aria-label="按专题筛选"><option value="">全部专题</option><option value="atlas">万件专题</option><option value="Tallo">单株实测</option><option value="3DBAG">荷兰建筑</option><option value="people">真人实扫</option></select><select id="set" hidden aria-label="按用途筛选"></select><select id="place" hidden aria-label="按城市筛选"></select><button id="clear">重置</button><output id="count" aria-live="polite">正在读取图鉴…</output></div>
 <p id="notice" hidden></p><div id="grid"></div><div id="pager" hidden><button id="first">首页</button><button id="prev">上一页</button><label><input id="page" type="number" min="1" aria-label="页码"><span id="total"></span></label><button id="next">下一页</button><button id="last">末页</button></div>
 <noscript>请启用 JavaScript 以浏览图鉴，或使用下方邮件地址联系南空。</noscript>
 </section>
