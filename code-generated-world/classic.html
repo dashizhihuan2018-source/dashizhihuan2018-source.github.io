@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="按类别浏览写实三维模型、实测地形与体积天气，支持轻量 GLB 在线查看，原面数成品按专题开放。">
+<title>代码生成世界 · 三维素材图鉴</title>
+<link rel="stylesheet" href="./site/style.css?v=4060">
+<link rel="stylesheet" href="./site/exhibit.css?v=20261209-hero-stipple">
+<link rel="icon" href="./site/brand.svg?v=07" type="image/svg+xml">
+
+
+<style>#library:has([data-project="linjian"].active) #grid{align-items:start}#library:has([data-project="linjian"].active) .cardhead{flex-wrap:wrap}</style><style>[hidden]{display:none!important}.rights-note{font-size:14px;line-height:1.65;margin:0 0 18px}.rights-note a{text-decoration:underline;text-underline-offset:3px}</style><link rel="stylesheet" href="./site/atlas.css?v=1227a"></head><body id="top">
+<header class="mast"><div class="shell mastline"><a class="brand" href="./"><svg class="world-mark world-mark-draw" viewBox="0 0 64 64" width="32" height="32" fill="none" stroke="#204436" stroke-width="4" aria-hidden="true" focusable="false">
+  <circle class="world-mark-outline" cx="32" cy="32" r="24" pathLength="1" transform="rotate(-90 32 32)"/>
+  <ellipse class="world-mark-meridian" cx="32" cy="32" rx="10.5" ry="24" pathLength="1"/>
+  <path class="world-mark-equator" d="M8 32h48" pathLength="1"/>
+</svg> 代码生成世界</a>
+<select id="sceneJump" aria-label="场景快速入口" disabled><option value="jump" selected disabled>场景快速入口</option></select>
+<nav aria-label="主导航"><a href="./">整屏版 ↗</a><a href="#cases">动态案例</a><a href="#featured">首页精选</a><a href="#library">素材库</a><a class="catalog-request" href="mailto:archseuyang@163.com?subject=申请素材数据库">申请数据库</a><a href="#notes">建模笔记</a><a class="gitlink" href="#contact-info">联系南空 ↗</a></nav></div></header>
+<main>
+<section class="exhibit" aria-labelledby="world-title">
+  <div class="shell exhibit-inner">
+    <div class="exhibit-copy">
+      <h1 id="world-title">代码生成世界</h1>
+      <p>从杭州的树木、水岸和街巷，到用代码驱动的实时场景。支持轻量 GLB 在线查看，原面数成品按专题开放。</p>
+      <a hidden id="collectionLink" style="display:block;margin-bottom:12px"></a><a class="exhibit-library" href="#cases">浏览动态案例 <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="exhibit-scene">
+      <div class="exhibit-media">
+        <img src="./cases/plates/12.webp" width="1200" height="1200" alt="紫喉蜂鸟栖在覆着苔藓的枝头" fetchpriority="high">
+        <video id="exhibit-video" muted loop playsinline preload="none" aria-hidden="true" data-src="./motion/12.mp4"></video>
+      </div>
+      <figcaption>
+        <div><strong>蜂鸟羽冠</strong><span>Feather · Theo Tillberg</span></div>
+        <a class="exhibit-open" href="?case=12#cases" data-case="12">播放短片 <span aria-hidden="true">↗</span></a>
+      </figcaption>
+      <button id="exhibit-motion" type="button" aria-label="暂停蜂鸟动态预览" hidden>暂停</button>
+    </figure>
+  </div>
+</section>
+<section id="cases" class="shell case-shelf" aria-labelledby="cases-title">
+  <div class="exhibit-heading"><h2 id="cases-title">动态案例库</h2><a href="./cases/">全部 25 个 · 作品与署名 ↗</a></div>
+  <div id="case-cards"></div>
+</section>
+<section id="featured" class="shell featured" aria-labelledby="featured-title">
+  <div class="exhibit-heading"><h2 id="featured-title">首页精选</h2><a href="#library">浏览全库 ↗</a></div>
+  <nav id="featured-nav" aria-label="精选素材分类"></nav>
+  <div id="featured-groups" aria-live="polite"></div>
+</section>
+<section id="library" class="shell library"><div class="libheading"><div><div class="eyebrow ink">ASSET LIBRARY</div><h2>素材图鉴</h2></div><label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="输入编号、模型名称或地点…" aria-label="搜索素材"></label></div>
+<p class="rights-note">可全屏查看轻量 GLB，原面数成品按专题开放。使用请在模型详情中按编号申请授权。第三方素材沿用原许可。　<a href="#contact-info">联系南空 ↗</a></p>
+<div class="projects"><div class="tabs" id="projects" role="group" aria-label="总库与场景库"></div><div id="projectLinks"><a href="/world-building-atlas/">建筑图鉴 ↗</a><a href="/world-plant-atlas/">植被图鉴 ↗</a><a href="/world-vehicle-studio/">车辆试色 ↗</a></div></div>
+<div id="housingPanel" hidden><select id="housingSet" aria-label="组合筛选"></select></div>
+<div class="toolbar"><div id="categories" class="tabs" aria-label="素材分类"></div><select id="special" aria-label="按专题筛选"><option value="">全部专题</option><option value="atlas">万件专题</option><option value="Tallo">单株实测</option><option value="3DBAG">荷兰建筑</option><option value="people">真人实扫</option></select></div>
+<div class="results"><label id="placeFilter" hidden>城市 <select id="place" aria-label="城市"></select></label><p id="count" aria-live="polite">正在读取图鉴…</p>
+<div class="sorters"><label>排序 <select id="order"><option value="">三角面数从高到低</option><option value="number">按编号</option></select></label><button id="clear" type="button">重置筛选</button></div></div>
+<p class="rights-note" role="status" id="notice" hidden></p><div id="grid" class="grid"></div>
+<nav aria-label="素材翻页" id="pager" hidden><button id="first">首页</button><button id="prev">上一页</button><label><input type="number" min="1" id="page" aria-label="跳至页码" inputmode="numeric"><span id="total"></span></label><button id="next">下一页</button><button id="last">末页</button></nav></section>
+<section id="notes" class="shell notes"><div class="eyebrow ink">FIELD NOTES</div><h2>建模笔记</h2><div class="noterows"><a href="?collection=hangzhou&category=water#library"><strong>杭州水岸</strong><span>沿水岸查找水体与湿地素材 ↗</span></a><a href="?category=people#library"><strong>人物选角</strong><span>真人扫描、服饰与动作参考 ↗</span></a><a href="?collection=hangzhou#library"><strong>按杭州场景选模型</strong><span>西湖、龙井茶山、运河、西溪、钱塘江与城市街巷 ↗</span></a><a href="?category=roads#library"><strong>街道与地形</strong><span>查看街角、地形与道路素材 ↗</span></a><a href="?category=trees#library"><strong>植被图鉴</strong><span>从树种、高度与冠幅查找树木 ↗</span></a><a href="./cases/"><strong>动态案例与制作记录</strong><span>按原作编号查阅作者、许可和出处 ↗</span></a><a href="#contact-info"><strong>接入新项目</strong><span>模型编号与授权 ↗</span></a></div></section>
+<section id="contact-info" class="shell contact"><h2>联系南空</h2><p>申请授权、定制或获取素材，请注明模型编号和用途。<a href="mailto:archseuyang@163.com">archseuyang@163.com ↗</a></p></section></main><footer><div class="shell mastline"><strong>代码生成世界</strong><small>Copyright © 2026 Nankong. 保留所有权利。原创模型不开源，使用须联系南空授权。</small><a href="#library">返回素材库 ↑</a></div></footer>
+<dialog id="detail" aria-labelledby="title">
+<div class="detailbar"><span id="number" class="eyebrow ink"></span><a id="assetOffer" hidden></a><a id="jump3d" class="gitlink" hidden>全屏 GLB ↗</a><button id="close" aria-label="关闭">关闭　×</button></div>
+<div class="details"><div id="visual"><div class="stage"><img id="image" alt=""><canvas id="paint" width="768" height="518" hidden></canvas><video id="film" controls playsinline muted loop hidden></video><span id="busy" hidden></span></div>
+<div id="angles"></div></div>
+<div class="panel info"><h2 id="title"></h2><p id="description"></p>
+<div id="colors" hidden><h3>车漆试色</h3><div id="palette"></div><div class="swatch"><input type="color" aria-label="自选车漆颜色" id="color" value="#326a5f"><input type="text" maxlength="7" aria-label="十六进制色值" id="hex" value="#326A5F"><button id="original">恢复原色</button></div>
+<div class="buttons actions"><button id="compare">对比原车</button><button id="save" class="primary">保存配色</button></div>
+<p id="hint" role="status">八个实渲视角可试色。配色仅保存在当前浏览器。</p></div>
+<div class="buttons actions" id="actions"><button id="copy">复制编号</button><a class="primary" id="ask">按编号联系　↗</a></div>
+<dl id="facts"></dl><div id="credit"></div></div></div>
+</dialog>
+<script type="module" src="./site/atlas.js?v=1227a"></script><script>
+const label=document.getElementById('number'),jump=document.getElementById('jump3d');
+new MutationObserver(()=>{
+ const n=label.textContent.match(/^[A-Z]{2}[0-9]{4}/);
+ jump.hidden=!n||Date.now()>=Date.parse('2027-12-29T00:00:00+08:00');
+ if(n)jump.href='./?asset='+n[0]+'&view=3d#library';
+}).observe(label,{childList:true,characterData:true,subtree:true});
+</script><script defer src="./collection-r4.js?v=4.3"></script></body></html>
