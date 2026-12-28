@@ -1,0 +1,263 @@
+临建设计 · 网页版三维配景
+Copyright © 2026 Nankong. 保留所有权利
+第三方素材分别遵循下列许可。模型已为网页展示进行减面和坐标校正。
+https://dashizhihuan2018-source.github.io/code-generated-world/
+
+天空环境 · Kloofendal 48d Partly Cloudy (Pure Sky)
+Greg Zaal & Jarod Guest · Poly Haven · CC0
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/license
+按场景调节白天及傍晚的环境光与天空亮度。
+
+SM0006  满觉陇桂花
+代码生成世界 contributors；叶片影像 Juni (jam343)
+https://commons.wikimedia.org/wiki/File:Osmanthus_fragrans.jpg
+南空原创部分保留所有权利，使用须联系作者授权。第三方材料沿用原许可 叶片影像 CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+桂花原始叶面照片：Juni（jam343），Osmanthus fragrans，京都，2004-10-17；CC BY 2.0。已裁切、重投影、转换色彩与法线。几何与代码：代码生成世界 contributors，原创部分保留权利。
+按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
+
+SM0054  杭州紫薇 · 秋季果序
+代码生成世界 contributors
+https://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200014643
+南空原创部分保留所有权利，使用须联系作者授权
+https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+原创树形、果壳、枝叶与树皮纹理，原创部分保留权利。
+按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
+
+SM0066  疏竹十竿
+代码生成世界 contributors
+https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/3fdb8e8723cc4a8a88f3e912d0c48af4.shtml
+南空原创部分保留所有权利，使用须联系作者授权
+https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+
+按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
+
+SM0071  红叶石楠绿篱
+代码生成世界 contributors
+https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+南空原创部分保留所有权利，使用须联系作者授权
+https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+
+按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
+
+SM0072  金叶灌木丛
+代码生成世界 contributors
+https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+南空原创部分保留所有权利，使用须联系作者授权
+https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+
+按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
+
+SM0075  狗牙根草丛
+Rico Cilliers
+https://polyhaven.com/a/grass_bermuda_01
+CC0-1.0
+https://polyhaven.com/license
+
+按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
+
+SM0077  花境勋章菊
+James Ray Cock、Jenelle van Heerden
+https://polyhaven.com/a/flower_gazania
+CC0-1.0
+https://polyhaven.com/license
+
+按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
+
+CL0021  本田 Honda e 电动掀背车
+Alex Murias
+https://sketchfab.com/3d-models/free-honda-e-detailed-interior-2021-814cf3f8cfd64594b1c4f96e873c3cef
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Alex Murias
+代码生成世界入库模型经米制校准、车头朝向与接地校正，按外饰部位重建 PBR 材质并分级减面和缩图。
+
+CL0052  特斯拉 Model 3 轿车
+Ameer Studio
+https://sketchfab.com/3d-models/tesla-2018-model-3-5ef9b845aaf44203b6d04e2c677e444f
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Ameer Studio (https://sketchfab.com/uchiha.321abc) · CC BY 4.0
+代码生成世界入库模型经米制校准、车头朝向与接地校正，按外饰部位重建 PBR 材质并分级减面和缩图。
+
+CL0082  日产 Micra 小型车
+Nissan France
+https://sketchfab.com/3d-models/nissan-micra-66aa00a8fd2c44498d1541c399df3673
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Nissan France (https://sketchfab.com/NissanFR) · CC BY 4.0
+代码生成世界入库模型经米制校准、车头朝向与接地校正，按外饰部位重建 PBR 材质并分级减面和缩图。
+
+RW0025  商务女士 · 步行
+Microsoft Rocketbox
+https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_03
+MIT
+https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md
+Copyright (c) 2020 Microsoft · MIT · via CodePawl / 代码生成世界
+经 CodePawl、代码生成世界转制，Walk 周期 62% 静态定格，烘焙蒙皮、居中落地，内嵌 JPEG 与透明 PNG，网页档缩减纹理。
+
+RW0026  商务女士 · 引导来访
+Microsoft Rocketbox
+https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_04
+MIT
+https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md
+Copyright (c) 2020 Microsoft · MIT · via CodePawl / 代码生成世界
+经 CodePawl、代码生成世界转制，Idle 周期 42% 静态定格，调整手臂姿态，烘焙蒙皮、居中落地，内嵌 JPEG 与透明 PNG，网页档缩减纹理。
+
+RW0030  商务男士 · 前往办公楼
+Microsoft Rocketbox
+https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_04
+MIT
+https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md
+Copyright (c) 2020 Microsoft · MIT · via CodePawl / 代码生成世界
+经 CodePawl、代码生成世界转制，Walk 周期 36% 静态定格，烘焙蒙皮、居中落地，内嵌 JPEG，网页档缩减纹理。
+
+RW0035  施工女工 · 交谈说明
+Microsoft Rocketbox
+https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Female_01
+MIT
+https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md
+Copyright (c) 2020 Microsoft · MIT · via CodePawl / 代码生成世界
+经 CodePawl、代码生成世界转制，Idle 周期 23% 静态定格，调整手臂姿态，烘焙蒙皮、居中落地，内嵌 JPEG，网页档缩减纹理。
+
+RW0037  施工男工 · 巡查
+Microsoft Rocketbox
+https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_02
+MIT
+https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md
+Copyright (c) 2020 Microsoft · MIT · via CodePawl / 代码生成世界
+经 CodePawl、代码生成世界转制，Walk 周期 13% 静态定格，烘焙蒙皮、居中落地，内嵌 JPEG，网页档缩减纹理。
+
+RW0038  施工男工 · 站立等候
+Microsoft Rocketbox
+https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Construction_Male_03
+MIT
+https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md
+Copyright (c) 2020 Microsoft · MIT · via CodePawl / 代码生成世界
+经 CodePawl、代码生成世界转制，Idle 周期 67% 静态定格，调整手臂姿态，烘焙蒙皮、居中落地，内嵌 JPEG，网页档缩减纹理。
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+three
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+lucide
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+fflate
+/*!
+fflate - fast JavaScript compression/decompression
+<https://101arrowz.github.io/fflate>
+Licensed under MIT. https://github.com/101arrowz/fflate/blob/master/LICENSE
+version 0.8.2
+*/
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+CL0021、CL0052、CL0082 另按前后安装面添加原创展示车牌浙A888888。
+实时人物采用 Microsoft Rocketbox 同源骨骼、步行与待机动作，增加动态手势。静态定格说明仅适用于原预渲染图。
