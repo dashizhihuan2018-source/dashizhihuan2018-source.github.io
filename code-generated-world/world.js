@@ -80,7 +80,7 @@ function update(resetPage=true,save=true){
  $('apply').textContent='查看 '+fmt(list.length)+' 件';
  renderPage(save);
 }
-function imagePath(r,i=0){return folder(r[0])+(r[3]?'views/'+r[0].slice(0,4)+'/'+r[0]+'-'+i+(r[2]==='people'?'.webp':'.avif'):'plates/'+r[0]+'.webp')}
+function imagePath(r,i=0){return (!r[3]&&/^(DW|PJ|ST|DL|TQ)/.test(r[0])?'/world-field-guide/':folder(r[0]))+(r[3]?'views/'+r[0].slice(0,4)+'/'+r[0]+'-'+i+(r[2]==='people'?'.webp':'.avif'):'plates/'+r[0]+'.webp')}
 function precision(n){return n>=10000?(n/10000).toLocaleString('zh-CN',{maximumFractionDigits:1})+' 万面':n?fmt(n)+' 面':'体积素材'}
 function modelCard(r){
  const tag=Object.hasOwn(paint,r[0])?'试色':null;
