@@ -20,7 +20,7 @@ const big='<button class="iconButton enlarge" aria-label="放大图像" title="�
 const attribution=p=>esc(p.author||'署名见原页')+(p.license?'　'+ext(p.terms,p.license,''):'')+(p.date?'　'+esc(p.date):'')
 const jump=(href,txt)=>anchor(href,esc(txt)+'　→','jump')
 const sourceUrl=k=>'#/source/'+encodeURIComponent(k)
-const first=k=>C[k]?.name||''
+const first=k=>C[k]?.name||({liao:'八大辽构',tang:'唐构',song:'走入宋画'})[k]||''
 const values=rows=>'<dl class="kv">'+join(rows.map(([l,v])=>'<div><dt>'+esc(l)+'</dt><dd>'+esc(v)+'</dd></div>'))+'</dl>'
 const table=(head,rows,cl='')=>'<div class="scrollTable"><table class="'+cl+'"><thead><tr>'+join(head.map(h=>'<th scope="col">'+esc(h)+'</th>'))+'</tr></thead><tbody>'+join(rows.map(r=>'<tr>'+join(r.map(t=>'<td>'+t+'</td>'))+'</tr>'))+'</tbody></table></div>'
 function refs(t){
@@ -28,7 +28,7 @@ function refs(t){
 }
 function sourceCard(code){
  let a=S[code],desc=esc(a.status)
- return '<article class="refCard" id="ref-'+code+'"><div class="stack"><span class="letter">'+code+'</span><span class="kind">'+esc(a.kind)+' · '+desc+'</span>'+ext(a.url,'出处','jump',a.name)+'</div><h3>'+anchor(sourceUrl(code),esc(a.name))+'</h3><div class="desc">'+esc(a.who)+'</div><p>'+esc(a.how)+'</p><div class="row">'+jump(sourceUrl(code),'引用位置')+join((a.other||[]).map(([n,u])=>ext(u,n)))+'</div>'+(a.note?'<div class="auxText">'+esc(a.note)+'</div>':'')+'</article>'
+ return '<article class="refCard"><div class="stack"><span class="letter">'+code+'</span><span class="kind">'+esc(a.kind)+' · '+desc+'</span>'+ext(a.url,'出处','jump',a.name)+'</div><h3>'+anchor(sourceUrl(code),esc(a.name))+'</h3><div class="desc">'+esc(a.who)+'</div><p>'+esc(a.how)+'</p><div class="row">'+jump(sourceUrl(code),'引用位置')+join((a.other||[]).map(([n,u])=>ext(u,n)))+'</div>'+(a.note?'<div class="auxText">'+esc(a.note)+'</div>':'')+'</article>'
 }
 function imgCard(k,p){
  return '<article class="photoCard">'+(p.local?'<a href="'+src(k,p.id)+'" target="_blank" rel="noopener"><img src="'+src(k,p.id)+'" alt="'+esc(p.title)+'" loading="lazy"></a>':'')+'<div class="micro">'+p.id+'　'+p.purpose+'</div>'+ext(p.url,p.title)+'<div class="auxText">'+attribution(p)+'</div></article>'
@@ -98,9 +98,8 @@ function showCase(k,part,n){
  let c=C[k],toRefs=part==='refs'
  if(![...Object.keys(modes),...Object.keys(subjects),'detail'].includes(part))part='overview'
  n=Number.isInteger(+n)&&+n>=0&&+n<(part==='detail'?c.details.length:2)?+n:0
- last=k;$('#navCase').href=path(k)
  document.title=c.name+' · 中式营造'
- const left='<aside class="sidebar"><div class="eyebrow">八大辽构<span class="num">'+pad(order.indexOf(k)+1)+' / 08</span></div><div class="monuments">'+join(order.map((id,i)=>'<a class="monument" href="'+path(id,part==='detail'?'bracket':part)+'"'+active(k,id)+'><img src="'+src(id,'thumb')+'" alt=""><span><b>'+esc(C[id].name)+'</b><small>'+esc(C[id].addr)+'</small></span></a>'))+'</div></aside>'
+ const left='<aside class="sidebar"><div class="eyebrow"><a href="#/liao">八大辽构</a><span class="num">'+pad(order.indexOf(k)+1)+' / 08</span></div><div class="monuments">'+join(order.map((id,i)=>'<a class="monument" href="'+path(id,part==='detail'?'bracket':part)+'"'+active(k,id)+'><img src="'+src(id,'thumb')+'" alt=""><span><b>'+esc(C[id].name)+'</b><small>'+esc(C[id].addr)+'</small></span></a>'))+'</div></aside>'
  const header='<div class="titleRow"><div><div class="crumb"><span class="number">图录 '+pad(order.indexOf(k)+1)+'</span><i></i>'+esc(c.addr)+'<i></i>'+(c.date==='辽'?'辽代':'辽 · '+esc(c.date)+' 年')+'</div><h1>'+esc(c.name)+'</h1></div>'+share+'</div>'
  const bar='<div class="modes">'+join(Object.entries(modes).map(([i,t])=>'<a href="'+path(k,i)+'"'+active(part,i)+'>'+(i==='photo'?ic('photo')+' ':'')+t+'</a>'))+'</div>'
  el.innerHTML='<div class="caseLayout">'+left+'<article class="mainCase">'+header+'<div class="deck"><div class="stageArea">'+mediaArea(k,c,part,n)+bar+'</div><aside class="rail">'+rail(k,c,part,n)+'</aside></div>'+tabs(k,part,n)+reading(k,c,part,n)+caseSources(k)+'</article></div>'
@@ -124,7 +123,7 @@ function showCase(k,part,n){
  }
  if(toRefs)$('#refs').scrollIntoView({block:'start'})
 }
-let dispose=()=>{}, last='guan',notifier=0
+let dispose=()=>{},notifier=0
 function turntable(k){
  const pane=$('.canvas'),img=$('#view'),slider=$('#angle'),degree=$('#deg')
  let angle=3,start=null,pending=0
@@ -189,7 +188,86 @@ function compare(t){
  dispose=()=>observer.disconnect()
  draw()
 }
-const lists={all:'全部',part:'构件',...topics,photo:'照片',fig:'图版'}
+const {tang,song}=window.YZ.collections
+const mark=(no,txt)=>'<div class="issue"><span>'+no+'</span><i></i>'+esc(txt)+'</div>'
+const arrow='<svg aria-hidden="true" class="go" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 14h21m-7-7 7 7-7 7"/></svg>'
+const heading=(label,txt,memo)=>'<div class="folioHead"><div>'+tag(label)+'<h1>'+esc(txt)+'</h1><p>'+esc(memo)+'</p></div>'+share+'</div>'
+function bayGrid(t,small=false){
+ // The drawing encodes a count of bays only. It never assigns real coordinates to columns.
+ const W=t.width,D=t.depth,unit=small?37:Math.min(91,510/W,263/D),w=W*unit,d=D*unit
+ const ox=(620-w)/2,oy=(368-d)/2-5,x=i=>ox+unit*i,y=i=>oy+unit*i
+ let lines='',dots='',marks=''
+ for(let a=0;a<=W;a++){
+  lines+='<path d="M'+x(a)+' '+(y(0)-12)+'V'+(y(D)+12)+'"/>'
+  for(let b=0;b<=D;b++)if(!a||!b||a===W||b===D)dots+='<circle cx="'+x(a)+'" cy="'+y(b)+'" r="5.8"/>'
+ }
+ for(let i=0;i<=D;i++)lines+='<path d="M'+(x(0)-12)+' '+y(i)+'H'+(x(W)+12)+'"/>'
+ for(let i=0;i<W;i++)marks+='<text x="'+x(i+.5)+'" y="'+(y(D)+28)+'">'+(i+1)+'</text>'
+ for(let i=0;i<D;i++)marks+='<text x="'+(x(W)+24)+'" y="'+(y(i+.5)+5)+'">'+(i+1)+'</text>'
+ return '<svg class="baySketch" role="img" aria-label="'+esc(t.name)+'，面阔'+W+'间，进深'+D+'间，等距计数示意" viewBox="0 0 620 380" fill="none"><g stroke="currentColor" stroke-width="1" stroke-dasharray="5 5" opacity=".42">'+lines+'</g><rect x="'+ox+'" y="'+oy+'" width="'+w+'" height="'+d+'" stroke="currentColor" stroke-width="2"/><g fill="currentColor">'+dots+'</g><g text-anchor="middle" fill="currentColor" font-size="16">'+marks+'</g><g stroke="#cf815a" stroke-width="3.5"><path d="M'+(x(0)+10)+' '+y(D)+'H'+(x(W)-10)+'"/></g><path fill="#cf815a" d="M304 357l6-10 6 10z"/></svg>'
+}
+function bays(t,i=0){
+ const w=t.width,g=375/(w+1),x=n=>260+(n-w*.5)*g,y=42+73*i
+ return '<g fill="none" stroke="currentColor" stroke-width="1.35">'+
+ '<path opacity=".67" stroke-dasharray="5 3" d="M72 '+(y+29)+'H448"/>'+
+ join(range(w+1).map(k=>'<path d="M'+x(k)+' '+(y-8)+'v34m-3-34h6m-9 34h12m-10-4h8" />'))+
+ '<path d="M'+(x(0)-16)+' '+(y-9)+'H'+(x(w)+16)+'m-4-5H'+(x(0)-12)+'"/>'+
+ join(range(w).map(k=>'<path opacity=".72" stroke-width=".9" d="M'+(x(k)+5)+' '+(y+8)+'H'+(x(k+1)-5)+'m-4-3 4 3-4 3M'+(x(k)+9)+' '+(y+5)+'l-4 3 4 3"/>'))+
+ '<text x="36" y="'+(y+11)+'" text-anchor="middle" font-size="19" stroke="none" fill="#ffd7aa">'+['三','五','七'][i]+'</text>'+
+ '<text x="484" y="'+(y+11)+'" text-anchor="middle" font-size="14" stroke="none" fill="currentColor">'+t.date+'</text></g>'
+}
+const tangent='<svg class="tangInk" viewBox="0 0 520 226" role="img" aria-label="三、五、七间的正面分间示意">'+join(tang.map(bays))+'</svg>'
+function home(){
+ document.title='中式营造'
+ const collection=(id,n,title,sub,caption,art)=>'<a href="#/'+id+'" class="folioTile tile-'+id+'"><div class="cover">'+art+'</div><div class="tileName"><span>'+n+'</span><h2>'+title+'</h2>'+arrow+'</div><p>'+sub+'</p><div class="folioMeta">'+caption+'</div></a>'
+ el.innerHTML='<div class="portal"><section class="panorama"><img src="./peak.webp" alt=""><div class="headingArt"><p class="folioLine">中国古建筑研究图录</p><h1>中式营造</h1><p>从柱网到屋脊，读古建与画中楼阁。</p></div><a href="#/song/xishan" class="sceneLabel">范宽《溪山行旅图》 · 漫游场景 ↗</a></section>'+
+ '<div class="volumes" aria-label="专题目录">'+
+ collection('liao','壹','八大辽构','看木构分层，核对实景照片。','8 座建筑 · 61 组局部 · 16 个机位','<img src="'+src('guan','hero')+'" alt="独乐寺观音阁研究模型"><span class="coverNote">独乐寺观音阁</span>')+
+ collection('tang','贰','唐构','三间、五间与七间殿堂对读。','南禅寺　·　广仁王庙　·　佛光寺',tangent)+
+ collection('song','叁','走入宋画','循溪访山寺，沿汴河过虹桥。','溪山行旅图　·　清明上河图','<img src="./hongqiao.webp" alt="清明上河图漫游中的虹桥">')+
+ '</div><section class="deskLinks">'+anchor('#/library',ic('find')+'<span><b>研究索引</b><small>查著录、图版、参数和馆藏</small></span>'+arrow)+
+ anchor('#/method',ic('photo')+'<span><b>校准方法</b><small>核对机位、取点和测量偏差</small></span>'+arrow)+
+ anchor('#/library/liao/法式',ic('book')+'<span><b>《营造法式》</b><small>查原书、卷次和大木图样</small></span>'+arrow)+'</section></div>'
+}
+function liaoPage(){
+ document.title='八大辽构 · 中式营造'
+ el.innerHTML='<article class="folio">'+heading('研究模型　/　壹','八大辽构','选择一座建筑，按构件查看模型、文献与照片。每座各有两个核对机位。')+
+ '<div class="monumentShelf">'+join(order.map((k,i)=>{
+ const t=C[k]
+ return '<article class="plate">'+anchor(path(k),'<div class="plateImg"><img src="'+src(k,'hero')+'" alt="'+esc(t.name)+'模型"><span>'+pad(i+1)+'</span></div><h2>'+esc(t.name)+arrow+'</h2>')+
+ '<p>'+esc(t.addr)+'　/　'+esc(t.roof)+'</p><div class="row">'+jump(path(k,'photo',0),'核对照片')+jump(path(k,'refs'),'建模依据')+'</div></article>'}))+
+ '</div><div class="folioTrail">'+jump('#/method','复核方法')+jump('#/library/liao','辽构研究索引')+'</div></article>'
+}
+function collectionEntry(section,t){
+ const k=section==='tang'?'唐构':'走入宋画',url='#/'+section+'/'+t.id
+ return {id:t.id,kind:section,b:[section],data:[k,t.name,t.feature,t.body,t.limit,t.artist,t.date,t.era,t.form,t.addr,...t.sources.flatMap(s=>[s.name,s.who,s.scope])],render:()=>'<article class="refCard"><div class="stack"><span class="letter">'+k+'</span><span>'+esc(t.addr||t.artist)+'</span>'+jump(url,section==='tang'?'查分间':'读画')+'</div><h3>'+anchor(url,esc(t.name))+'</h3><p>'+esc(t.feature)+'</p><div class="folioRefs">'+join(t.sources.map(r=>ext(r.url,r.name,'inlineLink',r.who)))+'</div></article>'}
+}
+function papers(t){
+ return '<div class="paperList">'+join(t.sources.map((a,i)=>'<article><span>'+pad(i+1)+'</span><div><h3>'+ext(a.url,a.name,'')+'</h3><div class="subtle">'+esc(a.who)+'</div><p>'+esc(a.scope)+'</p></div></article>'))+'</div>'
+}
+function tangPage(id){
+ let t=tang.find(q=>q.id===id)??tang[0]
+ document.title=(id===t.id?t.name+' · ':'')+'唐构 · 中式营造'
+ el.innerHTML='<article class="folio">'+heading('文献研究　/　贰','唐构','比较三座殿堂的面阔和进深。示意图只表示分间数量，尚未建立实测模型。')+
+ '<div class="tabStrip">'+join(tang.map(c=>'<a href="#/tang/'+c.id+'"'+active(t.id,c.id)+'><span>'+c.date+'</span>'+c.name+'</a>'))+'</div>'+
+ '<div class="tangPlate"><div class="bayArt">'+mark(t.width+' × '+t.depth,'分间示意')+bayGrid(t)+'<p>正面朝下　·　小圆点标示分间交点　·　非比例图</p></div>'+
+ '<section class="bayNotes">'+tag(t.addr)+'<h2>'+esc(t.name)+'</h2><p class="period">'+t.era+'（'+t.date+'） · '+t.event+'</p><p>'+esc(t.body)+'</p>'+values([['面阔',t.width+' 间'],['进深',t.depth+' 间'],['形制',t.form]])+
+ '<p class="caveat">'+esc(t.limit)+'</p></section></div>'+
+ h2('三殿对读',jump('#/library/tang','唐构索引'))+table(['殿堂','面阔','进深','观察要点'],tang.map(a=>[anchor('#/tang/'+a.id,a.name,'jump'),a.width+' 间',a.depth+' 间',a.feature]))+
+ h2(t.name+' · 出处与原照')+papers(t)+'<div class="folioTrail">'+jump('#/liao','八大辽构')+jump('#/song','走入宋画')+'</div></article>'
+}
+function songPage(id){
+ const focus=song.find(t=>t.id===id)
+ document.title=(focus?focus.name+' · ':'')+'走入宋画 · 中式营造'
+ el.innerHTML='<article class="folio">'+heading('绘画与空间　/　叁','走入宋画','选择一幅画，进入三维漫游、细赏与影厅。封面取自公开漫游场景，可对照下方馆藏记录读画。')+
+ '<div class="songPair">'+join(song.map(t=>'<article class="scrollPlate" id="painting-'+t.id+'"><a class="scrollImage" target="_blank" rel="noopener noreferrer" href="'+esc(t.entry)+'" aria-label="进入'+t.name+'漫游"><img src="./'+t.cover+'.webp" alt="'+esc(t.alt)+'"><span>进入画卷　↗</span></a>'+
+ '<div class="songTitle"><div>'+tag('北宋　/　'+t.artist+'　/　'+t.format)+'<h2>'+esc(t.name)+'</h2></div>'+ext(t.entry,'进入漫游','action solid')+'</div>'+
+ '<p>'+esc(t.body)+'</p><p class="caveat">'+esc(t.limit)+'</p>'+h2('馆藏与场景出处')+papers(t)+'</article>'))+
+ '</div><div class="folioTrail">'+jump('#/library/song','画卷索引')+jump('#/','回到首页')+'</div></article>'
+ if(focus)$('#painting-'+focus.id).scrollIntoView({block:'start'})
+}
+
+const lists={all:'全部',part:'构件',...topics,photo:'照片',fig:'图版',tang:'唐构',song:'走入宋画'}
 const entries=[]
 for(let [id,t] of Object.entries(S)){
  entries.push({id,kind:t.kind,b:t.cases,data:[t.name,t.who,t.how,t.status,t.kind,id],render:()=>sourceCard(id)})
@@ -201,27 +279,28 @@ for(let [id,c] of Object.entries(C)){
  c.photos.forEach((p,i)=>entries.push({id:p.id,kind:'photo',b:[id],data:[p.id,p.title,p.purpose,p.author,p.date,p.license],render:()=>'<div class="refCard">'+imgCard(id,p)+(i<2?jump(path(id,'photo',i),'查看叠图'):jump(path(id),'查看建筑'))+'</div>'}))
  for(let p of c.figs)entries.push({id:p.id,kind:'fig',b:[id],data:[p.id,p.title],render:()=>'<article class="refCard"><span class="letter">'+p.id+'</span><h3>'+ext(p.url,p.title,'')+'</h3>'+jump(path(id,'refs'),c.name+' · 图版出处')+'</article>'})
 }
+for(let [section,items]of Object.entries(window.YZ.collections))for(let t of items)entries.push(collectionEntry(section,t))
 function normalize(s){
  return String(s).normalize('NFKC').toLowerCase().replaceAll('斗拱','斗栱').replaceAll('鬥栱','斗栱').replace(/華/g,'华').replace(/閣/g,'阁').replace(/門/g,'门').replace(/營/g,'营').replace(/觀/g,'观').replace(/釋/g,'释').replace(/塔刹/g,'塔刹')
 }
-for(let a of entries)a.hay=normalize([a.id,...a.data,...a.b.flatMap(b=>[C[b].name,C[b].addr,C[b].roof,...C[b].keywords]),a.kind].join(' '))
+for(let a of entries)a.hay=normalize([a.id,...a.data,...a.b.flatMap(b=>C[b]?['八大辽构',C[b].name,C[b].addr,C[b].roof,...C[b].keywords]:[b]),a.kind].join(' '))
 function downloads(){
- return '<div class="downloads">'+join(Object.entries({dimensions:'建模参数',sources:'文献著录',figures:'图像索引',points:'逐点偏差',cameras:'固定机位对照',eaves:'檐线偏差',index:'完整索引 JSON'}).map(([f,n])=>'<a class="action" href="./tables/'+f+(f==='index'?'.json':'.csv')+'" download>'+n+' ↓</a>'))+'</div>'
+ return '<div class="downloads">'+join(Object.entries({collections:'唐构与宋画',dimensions:'建模参数',sources:'文献著录',figures:'图像索引',points:'逐点偏差',cameras:'固定机位对照',eaves:'檐线偏差',index:'完整索引 JSON'}).map(([f,n])=>'<a class="action" href="./tables/'+f+(f==='index'?'.json':'.csv')+'" download>'+n+' ↓</a>'))+'</div>'
 }
 function library(b,kind,search,focus){
- let building=order.includes(b)?b:'all',topic=Object.hasOwn(lists,kind)?kind:'all'
+ let building=[...order,'liao','tang','song'].includes(b)?b:'all',topic=Object.hasOwn(lists,kind)?kind:'all'
  document.title='研究索引 · 中式营造'
- el.innerHTML='<article class="wide">'+tag('文献、图像与模型')+'<div class="titleRow"><h1>研究索引</h1>'+share+'</div><p class="fine">按建筑、作者、构件或图号查询。'+T.sources+' 条文献与技术著录、'+T.photos+' 项参考照片、'+T.figs+' 幅图版索引及 48 组构件说明。每项均标注查阅范围。</p><div class="filters"><label class="input">'+ic('find')+'<input type="search" placeholder="如　善化寺 斜栱、梁思成、Z137、材分" aria-label="研究资料检索" id="query"></label><select class="filter" id="building" aria-label="建筑筛选"><option value="all">全部建筑</option>'+join(order.map(id=>'<option value="'+id+'">'+C[id].name+'</option>'))+'</select><select class="filter" id="type" aria-label="资料类型">'+join(Object.entries(lists).map(([k,v])=>'<option value="'+k+'">'+v+'</option>'))+'</select></div><div class="pills" id="topics"></div><div class="libSum"><span aria-live="polite" id="count"></span><button id="clear" class="jump">重置筛选</button></div><div class="libraryRows" id="results"></div>'+h2('研究表格')+downloads()+'</article>'
+ el.innerHTML='<article class="wide">'+tag('文献、图像与模型')+'<div class="titleRow"><h1>研究索引</h1>'+share+'</div><p class="fine">按建筑、画卷、作者、构件或图号查询。八大辽构含 '+T.sources+' 条文献与技术著录、'+T.photos+' 项参考照片、'+T.figs+' 幅图版索引及 48 组构件说明。另收唐构三殿和两幅宋画的资料与出处。</p><div class="filters"><label class="input">'+ic('find')+'<input type="search" placeholder="如　善化寺 斜栱、梁思成、Z137、材分" aria-label="研究资料检索" id="query"></label><select class="filter" id="building" aria-label="建筑筛选"><option value="all">全部板块</option><option value="liao">八大辽构</option><option value="tang">唐构</option><option value="song">走入宋画</option><optgroup label="单座辽构">'+join(order.map(id=>'<option value="'+id+'">'+C[id].name+'</option>'))+'</optgroup></select><select class="filter" id="type" aria-label="资料类型">'+join(Object.entries(lists).map(([k,v])=>'<option value="'+k+'">'+v+'</option>'))+'</select></div><div class="pills" id="topics"></div><div class="libSum"><span aria-live="polite" id="count"></span><button id="clear" class="jump">重置筛选</button></div><div class="libraryRows" id="results"></div>'+h2('研究表格')+downloads()+'</article>'
  const q=$('#query'),buildingEl=$('#building'),typeEl=$('#type')
  q.value=search||'';buildingEl.value=building;typeEl.value=topic
  function refresh(save=true){
   let term=normalize(q.value.trim()),parts=term.split(/\s+/),id=buildingEl.value
-  let eligible=entries.filter(r=>(id==='all'||r.b.includes(id))&&parts.every(s=>r.hay.includes(s)))
+  let eligible=entries.filter(r=>(id==='all'||(id==='liao'?!['song','tang'].includes(r.kind):r.b.includes(id)))&&parts.every(s=>r.hay.includes(s)))
   let tag=typeEl.value
   let visible=eligible.filter(r=>tag==='all'||tag===r.kind).sort((a,b)=>Number(normalize(b.id)===term)-Number(normalize(a.id)===term))
   $('#topics').innerHTML=join(Object.entries(lists).map(([k,v])=>{
    let n=eligible.filter(r=>k==='all'||r.kind===k).length
-   return '<button data-t="'+esc(k)+'"'+active(tag,k)+'>'+esc(k==='all'||k==='part'||k==='fig'||k==='photo'?v:k)+' '+n+'</button>'
+   return '<button data-t="'+esc(k)+'"'+active(tag,k)+'>'+esc(k==='all'||k==='part'||k==='fig'||k==='photo'||k==='tang'||k==='song'?v:k)+' '+n+'</button>'
   }))
   $('#count').textContent='找到 '+visible.length+' 项'+(id==='all'?'':' · '+first(id))
   $('#results').innerHTML=join(visible.map(a=>a.render()))||'<p class="empty">没有符合条件的记录。可减少关键词或重置筛选。</p>'
@@ -277,7 +356,7 @@ function method(section){
  table(['建筑','铺作组','接触异常','含门窗实体','连通分量','檐面','穿出','外伸最大 m'],groups,'tight')+
  '<p>分解视图人为拉开间距，接触检查只针对合拢状态。铺作组含隐出和模型化附角。实体检查只纳入有体积的建模件，外伸值记录超出投影边界的水平距离。连通不证明内部没有搭接，也不能证明榫卯、承载、安全或修缮方案成立。</p>'+
  '<h2>四　表格和引用</h2><p>资料索引包含图版题名和原站链接、构件说明、采用值、点位分组及计算结果。引用时请保留单体、构件、资料版本和判定性质，直接链接可用页面的复制按钮获取。</p>'+downloads()+
- '<h2 id="rights">五　使用范围与署名</h2><p>项目图录、模型推演和页面设计由 Nankong 整理。文献链接指向外部网站，全文获取遵守各发布方规则。图谱仅作引文定位，未将原书图版、受限全文或完整模型复制到本站。研究和图像的原作者与许可可从各建筑的“全部建模依据”查阅。</p><p>'+T.public+' 张公开照片经等比缩放和 WebP 转码，部分在页面中叠加标点和模型。照片与相关合成视图沿用各图标明的许可。其他图像仅链接原站。'+jump('#/library/all/photo','逐图查看作者与许可')+'</p><p>合作与下载申请可联系 <a href="mailto:archseuyang@163.com">archseuyang@163.com</a>。</p></article>'
+ '<h2 id="rights">五　使用范围与署名</h2><p>项目图录、模型推演和页面设计由 Nankong 整理。文献链接指向外部网站，全文获取遵守各发布方规则。两幅宋画封面取自 Nankong 已公开的《走入宋画》场景，唐构仅作分间示意。图谱仅作引文定位，未将原书图版、受限全文或完整模型复制到本站。研究和图像的原作者与许可可从各建筑的“全部建模依据”查阅。</p><p>'+T.public+' 张公开照片经等比缩放和 WebP 转码，部分在页面中叠加标点和模型。照片与相关合成视图沿用各图标明的许可。其他图像仅链接原站。'+jump('#/library/all/photo','逐图查看作者与许可')+'</p><p>合作与下载申请可联系 <a href="mailto:archseuyang@163.com">archseuyang@163.com</a>。</p></article>'
  el.innerHTML=s
  if(section==='rights')$('#rights').scrollIntoView()
 }
@@ -286,16 +365,20 @@ function navigate(){
  if(dialog.open)dialog.close()
  let [view,k,part,n]=location.hash.replace(/^#\/?/,'').split('/').map(t=>{try{return decodeURIComponent(t)}catch{return ''}})
  if(view==='content'){$('#content').focus();return}
- const nav=view==='method'?'navMethod':['library','search','source'].includes(view)?'navLibrary':'navCase'
+ const nav=view==='method'?'navMethod':['library','search','source'].includes(view)?'navLibrary':view==='tang'?'navTang':view==='song'?'navSong':['liao','case'].includes(view)?'navCase':'navHome'
  for(let a of $$('nav a')){if(a.id===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
 
  window.scrollTo(0,0)
- if(view==='method')method(k)
+ if(view==='liao')liaoPage()
+ else if(view==='song')songPage(k)
+ else if(view==='tang')tangPage(k)
+ else if(view==='method')method(k)
  else if(view==='search'||view==='library')library(k,part,n,view==='search')
  else if(view==='source')sourceView(k)
- else showCase(order.includes(k)?k:'guan',part,n)
+ else if(view==='case')showCase(order.includes(k)?k:'guan',part,n)
+ else home()
 }
-$('#version').textContent='v'+version
+$('#version').textContent='v'+window.YZ.siteVersion
 $('.dismiss').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 document.addEventListener('click',async e=>{

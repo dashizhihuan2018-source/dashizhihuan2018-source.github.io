@@ -314,3 +314,197 @@ dialog::backdrop{background:rgba(17,33,27,.78)}
 }
 
 #notice{max-width:90vw;overflow-wrap:anywhere}.stackPhoto img{object-fit:fill}.rail .action+.action{margin-top:9px}
+
+/* 中式营造 · 总目与专题 */
+header nav{gap:clamp(19px,2.7vw,44px)}
+.mast{gap:clamp(32px,5.1vw,88px)}
+.portal,.folio{max-width:1440px;margin:30px auto 0}
+.portal{max-width:1480px}
+.go{width:26px;height:26px;display:inline-block;flex:none;color:var(--moss);transition:transform .2s}
+a:hover .go{transform:translateX(1px);color:var(--accent)}
+.panorama{isolation:isolate;background:#f6eedf;min-height:clamp(245px,24vw,366px);padding:45px 6%;display:flex;align-items:center;position:relative;overflow:hidden;border:1px solid #e0ddce}
+.panorama>img{position:absolute;inset:0 0 0 auto;width:74%;height:100%;object-fit:cover;object-position:50% 31%;z-index:-2}
+.panorama:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f7f1e3 0%,#f7f1e3 26%,rgba(247,241,227,.9) 34%,rgba(247,241,227,.24) 58%,rgba(247,241,227,0) 69%);z-index:-1}
+.headingArt h1{font:700 clamp(52px,5.15vw,83px)/1.26 var(--song);letter-spacing:.135em;color:#183c33;margin:14px 0 13px}
+.headingArt p{font:500 clamp(15px,1.28vw,20px)/1.7 var(--song);color:#34443b;letter-spacing:.04em}
+.headingArt .folioLine{display:flex;align-items:center;gap:12px;font:500 13px/1.7 "PingFang SC","Microsoft Yahei",sans-serif;color:#863b29;letter-spacing:.22em}
+.folioLine:before{content:"";display:block;width:37px;height:2px;background:var(--accent)}
+.sceneLabel{position:absolute;bottom:12px;right:16px;padding:3px 10px;background:#fdf9e9da;font-size:12px;color:#373e33;letter-spacing:.06em}
+.volumes,.deskLinks,.monumentShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.5vw,42px)}
+.volumes{margin-top:clamp(25px,2.65vw,39px)}
+.folioTile{display:block;min-width:0}
+.cover{aspect-ratio:2.19;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.cover img{height:100%;width:100%;object-fit:cover;transition:transform .5s ease}
+.folioTile:hover .cover img,.plate a:hover img,.scrollImage:hover img{transform:scale(1.035)}
+.tile-liao .cover,.plateImg{background:radial-gradient(ellipse at 40% 53%,#f9f8f3,#e2e7df)}
+.tile-liao .cover img{object-fit:contain;height:96%}
+.coverNote{position:absolute;bottom:7px;left:13px;color:#54645c;font-size:11px;writing-mode:vertical-rl;letter-spacing:.14em}
+.tile-tang .cover{background:#254c43;color:#ebebd9}
+.tangInk{height:99%;width:100%;font-family:var(--song)}
+.tile-song .cover img{object-position:center 62%}
+.tileName,.plate h2,.songTitle,.folioHead,.folioTrail,.issue{display:flex;align-items:center;gap:13px}
+.tileName{margin:18px 0 8px}
+.tileName h2{font-size:clamp(25px,2vw,32px);letter-spacing:.09em}
+.tileName span{font:550 16px/1.4 var(--song);color:#9f3926;display:flex;align-items:center;gap:12px}
+.tileName span:after{content:"";width:1px;height:17px;background:#c7c5b2}
+.tileName .go,.plate .go,.deskLinks .go{margin-left:auto;margin-right:2px}
+.folioTile p,.plate p{font-size:15px;line-height:1.7;color:#34483f}
+.folioMeta{color:var(--dim);letter-spacing:.025em;font-size:13px;margin-top:5px}
+.deskLinks{border-top:1px solid var(--line);padding-top:23px;margin-top:35px}
+.deskLinks a{display:flex;align-items:center;gap:14px}
+.deskLinks .svg{width:24px;height:24px;flex:none;color:var(--moss)}
+.deskLinks small{display:block;font:13px/1.65 "PingFang SC",sans-serif;color:var(--dim)}
+.deskLinks b{font:600 19px/1.6 var(--song)}
+.deskLinks .go{width:19px;height:19px}
+.folio{margin-top:38px}
+.folioHead,.songTitle{justify-content:space-between}
+.folioHead{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.folioHead .action{flex-shrink:0}
+.folioHead h1{margin:6px 0 8px;font-size:clamp(33px,3vw,53px)}
+.folioHead p,.paperList p,.period{color:var(--dim)}
+.monumentShelf{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px clamp(16px,2vw,30px)}
+.plateImg{aspect-ratio:1.58;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.plateImg span{position:absolute;top:9px;left:13px;font:13px var(--mono);color:#41564d}
+.plateImg img{width:96%;height:91%;object-fit:contain;transition:transform .45s}
+.plate h2{font-size:clamp(18px,1.55vw,25px);margin:14px 0 3px;justify-content:space-between;gap:6px}
+.plate p{font-size:13px;color:var(--dim)}
+.plate .row{display:flex;gap:18px;font-size:13px;margin-top:7px;flex-wrap:wrap}
+.folioTrail{display:flex;gap:26px;justify-content:flex-end;border-top:1px solid var(--line);margin-top:36px;padding-top:24px}
+.tabStrip{display:flex;align-items:stretch;gap:12px;margin-bottom:19px}
+.tabStrip a{padding:9px 19px;border:1px solid #bdc9bf;color:var(--moss);display:flex;align-items:center;gap:14px;font-size:15px}
+.tabStrip a:hover{background:var(--mist)}
+.tabStrip a[aria-current]{background:var(--moss);border-color:var(--moss);color:white}
+.tabStrip a span{font:12px/1.5 var(--mono)}
+.tangPlate{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(310px,1fr);gap:clamp(24px,4vw,70px);align-items:center}
+.bayArt{background:#244a41;min-height:390px;color:#f3edda;padding:22px 26px;display:flex;flex-flow:column;justify-content:center;position:relative}
+.issue{font-size:13px;letter-spacing:.07em}
+.issue span{font:14px/1 var(--mono);color:#f5c7a9}
+.issue i{height:1px;width:30px;background:#b7b493}
+.baySketch{width:100%;max-height:360px;font-family:var(--mono);display:block;margin:auto}
+.bayArt p{font-size:12px;line-height:1.6;color:#d6e2d8;text-align:center}
+.bayNotes h2,.songTitle h2{font-size:clamp(25px,2.16vw,36px);margin:6px 0}
+.period{margin-bottom:12px;font-size:13px}
+.bayNotes dl{margin:13px 0}
+.caveat{font-size:14px;color:#59675e;line-height:1.75}
+.paperList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 38px}
+.paperList article{display:flex;gap:15px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.paperList h3{font-size:18px;line-height:1.55}
+.paperList article>span{font:13px/2.2 var(--mono);color:var(--accent)}
+.paperList p{margin-top:4px;font-size:14px}
+.paperList .subtle{margin-top:4px}
+.folioRefs{display:flex;flex-direction:column;align-items:start;gap:5px;font-size:14px;overflow-wrap:anywhere;margin:10px 0}
+.songPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(25px,4vw,70px)}
+.scrollImage{display:block;position:relative;overflow:hidden;background:#f5f0e0}
+.scrollImage>img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .55s}
+.scrollImage>span{position:absolute;right:16px;bottom:16px;background:#fcfaf0eb;letter-spacing:.07em;padding:7px 14px;font-size:13px}
+.songTitle{margin:23px 0 7px}
+.songTitle .action{flex-shrink:0}
+.scrollPlate>.caveat{margin-top:10px}
+.scrollPlate .sectionBar{margin:24px 0 0}
+.scrollPlate .sectionBar h2{font-size:20px}
+.scrollPlate .paperList{display:block}
+.scrollPlate{scroll-margin-top:16px}
+@media(max-width:1100px){
+ .mast{gap:22px}header nav{gap:19px}
+ .searchLink kbd{display:none}
+ .monumentShelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .folioTile p{font-size:14px}
+ .folioMeta{font-size:12px}
+ .deskLinks small{font-size:12px}
+ .panorama{min-height:270px}
+}
+@media(max-width:930px){
+ .mast{gap:21px}.mast nav{gap:15px}.mast nav a{font-size:13px}
+ .mast .searchLink span{display:none}
+ .brand b{font-size:22px}.brand{gap:7px}
+ .volumes,.deskLinks{gap:18px}
+ .cover{aspect-ratio:1.78}
+ .tileName{gap:9px}.tileName span{gap:8px}
+ .tileName h2{font-size:24px}
+ .tangPlate{gap:24px;grid-template-columns:1fr 1fr}
+ .bayArt{padding:18px;min-height:340px}
+ .bayNotes .kv>div{padding:5px 0}
+ .tabStrip a{padding:8px 13px}
+ .songTitle .action{font-size:13px;padding:7px 11px;min-height:33px}
+ .headingArt p{font-size:14px}.panorama{min-height:240px}
+ .deskLinks .go{display:none}
+}
+@media(max-width:755px){
+ .mast{height:auto;min-height:56px;flex-wrap:wrap;gap:0 18px;padding-top:12px}
+ .mast nav{order:3;width:100%;height:45px;gap:0;justify-content:space-between}
+ .mast .searchLink span{display:inline;font-size:13px}
+ .mast nav a{font-size:14px}
+ .panorama{padding-inline:25px}
+ .headingArt h1{font-size:45px}
+ .volumes{gap:15px}
+ .cover{aspect-ratio:1.45}
+ .tileName span{display:none}
+ .tileName h2{font-size:21px}
+ .tileName .go{width:21px}
+ .coverNote{display:none}
+ .deskLinks{display:flex;flex-wrap:wrap;justify-content:space-between}
+ .deskLinks a{gap:8px}.deskLinks small{display:none}
+ .deskLinks b{font-size:16px}
+ .monumentShelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tangPlate,.songPair,.paperList{grid-template-columns:1fr}
+ .bayArt{min-height:unset}
+ .baySketch{max-height:275px}
+ .tabStrip a{display:block;text-align:center;flex:1;font-size:14px;padding:8px 4px}
+ .tabStrip a span{display:block}
+ .folioHead{align-items:start;margin-bottom:19px;position:relative}
+ .folioHead>.action{position:absolute;top:22px;right:0}
+ .folio,.portal{margin-top:18px}
+ .tabStrip{gap:7px}
+ .scrollPlate+.scrollPlate{margin-top:19px}
+ footer>div{flex-wrap:wrap;gap:9px 18px;padding-block:15px}
+}
+@media(max-width:610px){
+ .mast #navMethod{display:none}
+ .panorama{min-height:218px;padding:22px 20px 46px;align-items:flex-start}
+ .panorama:before{background:linear-gradient(90deg,#f7f1e3 0%,#f7f1e3c7 36%,#f7f1e340 79%),linear-gradient(180deg,#f7f1e3ac,transparent 82%)}
+ .panorama>img{width:100%;object-position:44% 55%}
+ .headingArt h1{font-size:clamp(38px,10vw,52px);margin:9px 0}
+ .headingArt .folioLine{font-size:12px}
+ .headingArt p:last-child{font-size:13px;max-width:15em;line-height:1.75;font-weight:600}
+ .sceneLabel{font-size:10px;right:8px;bottom:9px}
+ .volumes{grid-template-columns:1fr;gap:0;margin-top:10px}
+ .folioTile{display:grid;grid-template-columns:40% minmax(0,1fr);column-gap:15px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+ .folioTile .cover{grid-row:1/4;aspect-ratio:1.28;align-self:center}
+ .tileName{margin:0 0 4px;align-self:end}
+ .tileName h2{font-size:23px}
+ .tileName span{display:flex;font-size:13px;gap:6px}
+ .folioMeta{margin:3px 0 0;font-size:11px;align-self:start;line-height:1.55}
+ .folioTile p{font-size:13px;line-height:1.65}
+ .deskLinks{display:grid;grid-template-columns:1fr;border:none;margin-top:12px;padding-top:0;gap:0}
+ .deskLinks a{padding:10px 0;gap:13px}
+ .deskLinks small,.deskLinks .go{display:block}
+ .deskLinks .svg{width:20px}
+ .plate h2{font-size:17px;gap:2px}
+ .plate .go{display:none}.plate .row{gap:0 12px;font-size:12px;line-height:1.9}
+ .plate .row a{font-size:12px}
+ .plate .plateImg{aspect-ratio:1.23}
+ .plate .plateImg span{font-size:10px;left:6px;top:6px}
+ .folioHead p{font-size:14px}
+ .folioHead h1{font-size:31px}
+ .bayArt{padding:15px 9px}
+ .bayArt p{font-size:11px}
+ .issue{margin-left:5px}
+ .tabStrip a{font-size:13px}
+ .bayNotes>.caveat,.scrollPlate>.caveat{font-size:13px}
+ .monumentShelf{gap:25px 14px}
+}
+@media(max-width:370px){
+ .mast nav a{font-size:13px;letter-spacing:0}
+ .tileName span{display:none}
+ .tileName h2{font-size:21px}
+ .tileName .go{width:19px}
+ .tabStrip a{font-size:12px}
+ .folioTile{column-gap:12px}
+ .folioMeta{font-size:10px}
+ .monumentShelf{grid-template-columns:1fr}
+ .plate .plateImg{aspect-ratio:1.8}
+ .plate .go{display:block}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:610px){.folioMeta{letter-spacing:0;text-wrap:pretty}.folioTile p{text-wrap:pretty}.folioTile .tileName{align-self:center}.headingArt p:last-child{max-width:14em}.folioTile .cover{align-self:center}}

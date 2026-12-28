@@ -11111,6 +11111,167 @@
   "wall": "门窗"
  },
  "version": "0.4.0",
+ "siteVersion": "0.5.0",
+ "collections": {
+  "tang": [
+   {
+    "id": "nanchan",
+    "name": "南禅寺大殿",
+    "addr": "山西 · 五台",
+    "date": "782",
+    "era": "唐建中三年",
+    "event": "重建",
+    "width": 3,
+    "depth": 3,
+    "form": "单檐歇山",
+    "feature": "四椽栿通搭前后檐",
+    "body": "由檐柱围合三间见方的殿身。殿内没有落地的内柱，梁栿横跨前后檐。读图时可先看柱间，再看屋内怎样留出完整的空间。",
+    "limit": "年代据平梁墨书所记重建年。三个开间只表达数量，间广、修缮后的举折与各朵铺作尺度待核。",
+    "sources": [
+     {
+      "name": "《南禅寺大殿》",
+      "who": "《山西地震》1986 年第 3 期，第 30 页",
+      "scope": "知网公开摘要与题录。核重建年、分间、屋顶和内柱。",
+      "url": "https://sxdz.cbpt.cnki.net/portal/journal/portal/client/paper/3ba04ff03cfca65291754bd725a52df6"
+     },
+     {
+      "name": "南禅寺大殿正面",
+      "who": "Patrick20242023 · Wikimedia Commons",
+      "scope": "原照说明页。仅链接，供核对现状外檐。",
+      "url": "https://commons.wikimedia.org/wiki/File:南禅寺大殿正面.jpg"
+     }
+    ]
+   },
+   {
+    "id": "guangren",
+    "name": "广仁王庙正殿",
+    "addr": "山西 · 芮城",
+    "date": "831",
+    "era": "唐大和五年",
+    "event": "文旅资料记年",
+    "width": 5,
+    "depth": 3,
+    "form": "五铺作双杪偷心",
+    "feature": "五间正面，柱间不设补间铺作",
+    "body": "正面分为五间，进深三间。观察檐下时，先找到柱头上方的斗栱，再沿阑额查看两柱间的留空。殿内无内柱，梁架露明。",
+    "limit": "公元 831 年沿用文旅资料的纪年，尚待与碑记和修缮报告核对。分间示意不表示每跳的实际长度。",
+    "sources": [
+     {
+      "name": "山西·运城「巧夺天工 古建艺游」",
+      "who": "文化和旅游部专题 · 芮城县广仁王庙",
+      "scope": "核纪年口径、面宽进深、铺作和内柱。",
+      "url": "https://zhuanti.mct.gov.cn/xcss2024_xcygj/shanxi/detail/7210.html"
+     },
+     {
+      "name": "芮城广仁王庙正殿",
+      "who": "猫猫的日记本 · Wikimedia Commons",
+      "scope": "原照说明页。广仁王庙亦称五龙庙。仅链接。",
+      "url": "https://commons.wikimedia.org/wiki/File:Five_Dragons_Temple_in_Ruicheng_2011-07.JPG"
+     }
+    ]
+   },
+   {
+    "id": "foguang",
+    "name": "佛光寺东大殿",
+    "addr": "山西 · 五台",
+    "date": "857",
+    "era": "唐大中十一年",
+    "event": "重建",
+    "width": 7,
+    "depth": 4,
+    "form": "单檐四阿顶",
+    "feature": "七间面阔，前檐居中五间开门",
+    "body": "把外檐分为七间，沿中轴向两侧辨认前檐的五个门间。再对读殿内梁架照片，区分门窗所在的檐柱列和屋盖下的承托构件。",
+    "limit": "重建纪年据石幢与梁架题记的公开记载。现状存在变形，三维扫描的报道未给出可供本图复算的逐件坐标。",
+    "sources": [
+     {
+      "name": "大光《佛光寺东大殿》",
+      "who": "《山西地震》1986 年第 4 期，第 48 页",
+      "scope": "知网公开摘要与题录。核纪年、分间和屋顶。",
+      "url": "https://sxdz.cbpt.cnki.net/portal/journal/portal/client/paper/cd23eaa5448f8a628a0509fb775baf96"
+     },
+     {
+      "name": "精准测量，给古建筑做个“透视”",
+      "who": "清华大学 · 佛光寺东大殿测绘",
+      "scope": "测绘报道。核扫描、控制点和手工量测的配合方式。",
+      "url": "https://www.tsinghua.edu.cn/info/1182/35343.htm"
+     },
+     {
+      "name": "佛光寺东大殿正面",
+      "who": "Angus Cepka · Wikimedia Commons",
+      "scope": "原照说明页。仅链接，供辨认前檐。",
+      "url": "https://commons.wikimedia.org/wiki/File:Foguang_Temple_8.JPG"
+     },
+     {
+      "name": "佛光寺东大殿梁架",
+      "who": "Angus Cepka · Wikimedia Commons",
+      "scope": "原照说明页。仅链接，供辨认梁架。",
+      "url": "https://commons.wikimedia.org/wiki/File:Foguang_Temple_7.JPG"
+     }
+    ]
+   }
+  ],
+  "song": [
+   {
+    "id": "xishan",
+    "name": "溪山行旅图",
+    "artist": "范宽",
+    "format": "立轴",
+    "cover": "peak",
+    "alt": "溪山行旅图漫游中的云雾和主峰",
+    "feature": "循溪桥入山，寻林间寺宇",
+    "body": "从溪边的桥和驮队入画，越过近处的岩石与树木，循山寺与飞瀑望向主峰。留意树梢遮住了哪一段屋檐，又露出了几层屋顶。",
+    "limit": "馆藏题作《谿山行旅圖》。山寺背面、隐蔽柱列和屋内梁架无法从画面直接量取。板块封面为项目公开场景。",
+    "entry": "https://dashizhihuan2018-source.github.io/song-paintings/?project=xishan",
+    "sources": [
+     {
+      "name": "谿山行旅圖",
+      "who": "台北故宫博物院 · 典藏赏析",
+      "scope": "馆藏题名、作者与画面构图。",
+      "url": "https://theme.npm.edu.tw/selection/Article.aspx?sNo=04000959"
+     },
+     {
+      "name": "谿山行旅圖 · 展览解读",
+      "who": "台北故宫博物院 · 展览专题",
+      "scope": "主山、行旅与前中远景的关系。",
+      "url": "https://theme.npm.edu.tw/EnduringLegacyS203/page-2"
+     },
+     {
+      "name": "主峰场景",
+      "who": "走入宋画 · 范宽卷",
+      "scope": "项目公开封面。场景为画意推演。",
+      "url": "https://dashizhihuan2018-source.github.io/song-paintings/covers/xishan/peak.webp"
+     }
+    ]
+   },
+   {
+    "id": "qingming",
+    "name": "清明上河图",
+    "artist": "张择端",
+    "format": "手卷",
+    "cover": "hongqiao",
+    "alt": "清明上河图漫游中的虹桥、船只和临河街市",
+    "feature": "随汴河过虹桥，沿街市入城",
+    "body": "从郊野沿河入市。看桥下行船怎样通过桥孔，再沿街面走到城门，比较桥面、铺面与城楼这三种不同的空间尺度。",
+    "limit": "故宫著录将虹桥又称作上土桥。画中视角随手卷展开而变化，桥梁节点和城楼背面仍需文献与实物旁证。板块封面为项目公开场景。",
+    "entry": "https://dashizhihuan2018-source.github.io/song-paintings/?project=qingming",
+    "sources": [
+     {
+      "name": "张择端清明上河图卷",
+      "who": "故宫博物院 · 绘画藏品",
+      "scope": "作者、卷式、画面分段和虹桥释名。",
+      "url": "https://www.dpm.org.cn/collection/paint/228226.html"
+     },
+     {
+      "name": "虹桥场景",
+      "who": "走入宋画 · 张择端卷",
+      "scope": "项目公开封面。场景为画意推演。",
+      "url": "https://dashizhihuan2018-source.github.io/song-paintings/covers/qingming/hongqiao.webp"
+     }
+    ]
+   }
+  ]
+ },
  "stats": {
   "total": {
    "fit": {
