@@ -1,0 +1,1 @@
+"use strict";const copyButton=document.querySelector("[data-copy-hash]");copyButton&&copyButton.addEventListener("click",async()=>{const t=document.querySelector("[data-copy-status]");try{await navigator.clipboard.writeText(document.querySelector("#sha256").textContent.trim()),t.textContent="SHA-256 已复制"}catch{t.textContent="请选中上方校验值手动复制"}});

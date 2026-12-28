@@ -13,7 +13,7 @@ SM0006  满觉陇桂花
 代码生成世界 contributors；叶片影像 Juni (jam343)
 https://commons.wikimedia.org/wiki/File:Osmanthus_fragrans.jpg
 南空原创部分保留所有权利，使用须联系作者授权。第三方材料沿用原许可 叶片影像 CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
-https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+https://github.com/dashizhihuan2018-source/code-generated-world/blob/main/MODEL-LICENSE.md
 桂花原始叶面照片：Juni（jam343），Osmanthus fragrans，京都，2004-10-17；CC BY 2.0。已裁切、重投影、转换色彩与法线。几何与代码：代码生成世界 contributors，原创部分保留权利。
 按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
 
@@ -21,7 +21,7 @@ SM0054  杭州紫薇 · 秋季果序
 代码生成世界 contributors
 https://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200014643
 南空原创部分保留所有权利，使用须联系作者授权
-https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+https://github.com/dashizhihuan2018-source/code-generated-world/blob/main/MODEL-LICENSE.md
 原创树形、果壳、枝叶与树皮纹理，原创部分保留权利。
 按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
 
@@ -29,23 +29,23 @@ SM0066  疏竹十竿
 代码生成世界 contributors
 https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/3fdb8e8723cc4a8a88f3e912d0c48af4.shtml
 南空原创部分保留所有权利，使用须联系作者授权
-https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+https://github.com/dashizhihuan2018-source/code-generated-world/blob/main/MODEL-LICENSE.md
 
 按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
 
 SM0071  红叶石楠绿篱
 代码生成世界 contributors
-https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+https://github.com/dashizhihuan2018-source/code-generated-world/blob/main/credits/housing-photinia.md
 南空原创部分保留所有权利，使用须联系作者授权
-https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+https://github.com/dashizhihuan2018-source/code-generated-world/blob/main/MODEL-LICENSE.md
 
 按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
 
 SM0072  金叶灌木丛
 代码生成世界 contributors
-https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+https://github.com/dashizhihuan2018-source/code-generated-world/blob/main/credits/housing-shrub.md
 南空原创部分保留所有权利，使用须联系作者授权
-https://dashizhihuan2018-source.github.io/code-generated-world/#rights
+https://github.com/dashizhihuan2018-source/code-generated-world/blob/main/MODEL-LICENSE.md
 
 按项目校准原点、合并同材质，网页选用场景档并精简枝叶与纹理。
 

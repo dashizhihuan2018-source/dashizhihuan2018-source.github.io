@@ -1,1 +1,109 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081f37" name="theme-color"/><meta content="Nankong" name="author"/><meta content="冰之女皇的三维建模手记。从立绘定姿到肩绒、脸发、手形、靴跟与裙摆，滑动比较六组实渲，读懂 Blender 模型的返修与复验。" name="description"/><title>原神建模手记 · 冰之女皇 | Nankong</title><link href="crystal.svg" rel="icon"/><link as="image" href="assets/r23-cover.webp" rel="preload"/><link href="style.css?v=r23" rel="stylesheet"/><style>#work-contact{box-sizing:border-box!important;background:#f4f7fb;color:#102343;font:15px/1.65 -apple-system,PingFang SC,sans-serif;text-align:center;padding:36px 6vw;position:relative;z-index:2;clear:both}#work-contact div{display:flex;align-items:center;justify-content:center;gap:12px 28px;flex-wrap:wrap}#work-contact a,#work-contact a:hover{display:inline-flex;align-items:center;gap:8px;color:#174cc7;text-decoration:none}#work-contact a:hover{text-decoration:underline}#work-contact img{width:23px;height:23px}#work-contact small{display:block;margin:18px auto 0;color:#4b6179;font-size:12px}@media(max-width:600px){#work-contact div{flex-direction:column}}</style><meta name="distribution" content="Nankong Preview"></head><body><header><div class="wrap bar"><a class="brand" href="#cover"><img alt="" height="40" src="crystal.svg" width="40"/>原神建模手记</a><button aria-controls="nav" aria-expanded="false" aria-label="打开导航" id="menu">☰</button><nav aria-label="主导航" id="nav"><a aria-current="location" href="#cover">序章</a><a href="#study">角色图鉴</a><a href="#compare">滑动对照</a><a href="#workshop">制作手记</a><a href="#checks">复验记录</a><a href="#rights">版权声明</a></nav></div></header><main><section id="cover"><img alt="冰之女皇 R23 展示姿，画面左侧为 H01 近手" class="hero" fetchpriority="high" src="assets/r23-cover.webp"/><div class="wrap opening"><div class="title"><p class="kicker">GENSHIN IMPACT　 /　 CHARACTER STUDY</p><h1>原神建模手记</h1><div class="signature">Nankong</div><p class="subtitle">冰之女皇 <i></i> 从立绘到三维</p><div class="actions"><a class="primary" href="#compare"><span aria-hidden="true">◀│▶</span> 滑动看返修</a><a class="link" href="#study">查看全身　↘</a><a class="link" href="#handview" id="showHand">手部特写　↘</a></div></div><div class="bottom"><a class="down" href="#study">向下浏览　↓</a><nav aria-label="章节索引" class="quick"><a href="#study"><small>01</small>角色图鉴</a><a href="#compare"><small>02</small>滑动对照</a><a href="#workshop"><small>03</small>制作手记</a><a href="#motion"><small>04</small>过渡试姿</a><a href="#checks"><small>05</small>复验记录</a><a href="#rights"><small>06</small>版权声明</a></nav></div></div></section><section class="paper section" id="study"><div class="wrap study"><div class="notes"><p class="kicker">01　 /　 CHARACTER　 ·　 R23</p><h2>从一张立绘，<br/>看见四面。</h2><p>冰之女皇的姿态，藏在几条线里。近肩抬起，手臂与腰间留出一道空隙。两腿交叉，前靴把视线带到画面下方。先让这几条线在缩小的画面里读得清，再做冠尖、发丝和胸针。</p><p>制作时保留两套姿态。展示姿用来对齐立绘，基姿用来绕到侧面与背面，检查发根、披风内衬和靴跟。看不见的结构按体积与穿着关系推定。</p><div aria-label="选择实渲视角" class="switches" id="angles" role="group"><button aria-pressed="true">展示姿</button><button>正面</button><button>斜侧</button><button>侧面</button><button>背面</button><button>近手</button><button>远手</button></div><p aria-live="polite" class="caption" id="angleInfo">展示姿 · 画面左侧是角色右手。远手藏在身后，可切换到特写查看。</p></div><button aria-label="放大当前视角" class="portrait zoom" id="handview"><img alt="冰之女皇 R23 展示姿全身" id="pose" src="assets/r23-portrait.webp"/><span>＋ 放大</span></button></div></section><section class="night section" id="compare"><div class="wrap"><p class="kicker">02　 /　 BEFORE &amp; AFTER</p><div class="row"><h2>滑动对照</h2><p>左右拖动分界线，或用方向键微调。Home 和 End 可查看单侧。</p></div><div aria-label="选择返修部位" class="switches" id="topics" role="group"><button aria-pressed="true">肩绒</button><button>脸发</button><button>近手</button><button>后脚</button><button>裙摆</button><button>披风</button></div><div class="example"><div class="stage"><div id="split"><img alt="梳理后的肩绒" id="after" src="assets/fur1.webp"/><img alt="原肩绒" id="before" src="assets/fur0.webp"/><div aria-hidden="true" class="handle"><span>‹　›</span></div><input aria-label="左右滑动对照，调整原版可见比例" max="100" min="0" type="range" value="50"/></div><span class="tag left">原版</span><span class="tag right">返修</span></div><div aria-live="polite" class="case"><small id="part"></small><h3 id="question"></h3><p id="diagnose"></p><h4>怎么改</h4><p id="fix"></p><h4>怎么验</h4><p id="test"></p><div class="arrows"><button aria-label="上一组" id="prev">←</button><span id="count"></span><button aria-label="下一组" id="next">→</button></div></div></div></div></section><section class="paper section" id="workshop"><div class="wrap"><p class="kicker">03　 /　 WORKSHOP</p><h2>制作手记</h2><article><div><h3>先定机位，再改骨架</h3><p>一张全身图定构图，一张特写看近肩，另一张补足衣装。按参考画幅锁定相机，把冠尖、双眼、肩星、手腕和鞋尖标出来。若左右眼基本贴合，近手却缩进腰际，先看胸廓的扭转，再沿锁骨、肘、腕逐段调整。</p><p>一次试装里，肩星偏差达到 14.81 像素。检查发现，新加的底托占了原先的顶点编号。重新选取正面切面的中心，偏差就回到 0.68 像素。模型没动，变的是测量位置。</p></div><figure><button class="zoom"><img alt="白绒、蓝色晶星和星托的接合处" loading="lazy" src="assets/fur1.webp"/></button><figcaption>肩饰特写　/　先找晶星正面，再看毛尖有没有挡住星芒。</figcaption></figure></article><article><div><h3>从掌弓开始做一双手</h3><p>把两张手部图的指尖遮住。旧手从腕口到指根几乎只有一条直边，拇指像多出来的长指。重建时先从腕口逐圈展开掌面，做出大小鱼际，再从掌侧开出虎口。四个指根沿弧线错开，小指侧略低。</p><p>拇指掌骨埋在掌内，外露的是两节指骨。本例把外露两节的合计长度从约 74.8 调到 55.2 模型毫米。只看指尖位置，很难发现掌内段和外露段分配错了。</p><p>换手后，两侧长袖、护腕和袖口仍受腕骨影响。六件衣饰的原网格没改，展示时却移动了最多约 5.51 模型毫米。复验要比较骨架驱动后的表面。</p></div><figure><div class="tiles"><button class="zoom"><img alt="掌心和虎口" loading="lazy" src="assets/palm.webp"/></button><button class="zoom"><img alt="指根与指蹼" loading="lazy" src="assets/web.webp"/></button><button class="zoom"><img alt="屈指压力测试" loading="lazy" src="assets/curl.webp"/></button></div><figcaption>掌心、指缝、屈指　/　点图放大。指节没有相交时，也要看内侧有没有挤扁。</figcaption></figure></article><article><div><h3>让鞋跟落地，给裙摆留量</h3><p>悬浮姿追求从小腿到足背的连贯。检查站姿时，另存一份，分别测两只靴的前掌和跟垫。鞋尖略翘很自然，强行压平会改变鞋楦。</p><p>腿姿改完，回头看裙口。试装前，裙身与左大腿有 371 对相交三角面，其中 253 对来自一块横跨双腿的封面。沿裙尖逐段向内回折，内衬向上收回，后侧增加布量，正面的裙尖就能留在原处。</p><p>独立试装中，这组相交降到零。内衬离左大腿最近仍只有约 1.08 模型毫米。换一套腿姿，还得重新量。</p></div><figure><div class="two"><button class="zoom"><img alt="前掌和跟垫双点支撑" loading="lazy" src="assets/support.webp"/></button><button class="zoom"><img alt="单独显示沿裙口回折的内衬" loading="lazy" src="assets/lining.webp"/></button></div><figcaption>两项独立试装　/　左图查触地，右图暂时隐藏外层，检查内衬。</figcaption></figure></article></div></section><section class="night section" id="motion"><div class="wrap"><p class="kicker">04　 /　 POSE TEST</p><h2>两端都对，中间呢？</h2><p class="lede">从基姿到展示姿，左手要越过披风。把这段路等分为 20 份，连同起点共取 21 个姿态。第一个发生接触的采样在进度 15%，碰到披风的是左手套。</p><figure class="chart"><div aria-label="直接过渡的 21 个采样" id="points"></div><figcaption><span>0%　基姿</span><span>100%　展示姿</span></figcaption></figure><p aria-live="polite" id="sample"></p><p class="caption">金色表示检出接触，蓝色表示该采样未检出。点选任一采样查看部位。</p><p class="lede">直接过渡时，21 个采样里有 15 个出现接触。给左上臂增加三个绕行位置，再让长发暂时避开肩袖。沿新路线加密检查 161 个姿态，指定接触和手部自交都未检出。这次测试覆盖离散姿态，完整表演还要逐帧复验。</p></div></section><section class="paper section" id="checks"><div class="wrap"><p class="kicker">05　 /　 VERIFICATION</p><h2>复验记录</h2><p class="lede">同一机位、同一灯光，分别重开源工程和交换文件。每个结论都跟着它对应的版本走。</p><dl><dt>静态本体 · R14</dt><dd>186 个网格，70 根骨骼。按 750 × 1900 的参考画幅估读 12 个标记点，原始投影均方根偏差约 2.73 像素，最大值在近腕。静态模型通过阶段复验，神态与手形另看实渲。</dd><dt>手部接入 · R22</dt><dd>每只手在源工程里有 11,730 个顶点。交换时按 UV 接缝拆分，左手变成 13,621 个，右手 13,619 个。先按坐标与 UV 找回对应点，再逐骨比较权重，才能查出被裁掉的微小影响。</dd><dt>足踝与裙摆 · F01 / C1</dt><dd>足踝站姿检查触地，裙摆检查两套姿态的间距和穿插。两项数据分别来自独立试装，文中的尺寸和角度仅用于本例。</dd><dt>整合展示 · R23</dt><dd>首图和图鉴取自同一版工程，合入了 H01 双手、F01 足踝与 C1 裙摆。两只手各有 11,730 个顶点，展示姿下逐点与 H01 对照，位置一致。近手沿用立绘方向，远手特写从背侧拍摄。</dd></dl></div></section></main><footer id="rights"><div class="wrap"><p class="kicker">06　 /　 NANKONG</p><h2>版权声明与素材来源</h2><p>《原神》非官方同人建模研究。原作、角色、商标及相关美术权益归米哈游及相应权利人。页面图像均为本项目的三维模型实渲，遮挡处与背面结构含制作推定。</p><p>本站原创部分归 Nankong 个人所有，仅供在线浏览，禁止商用。未经书面许可，禁止下载、提取、复制、转载、改编或分发。本站不提供模型、工程及原始素材下载。</p><div class="legal"><span>Copyright © 2026 Nankong. 保留所有权利</span><a href="#cover">回到顶部 ↑</a></div></div></footer><dialog aria-label="查看实渲大图"><button aria-label="关闭大图" id="close">×</button><img alt=""/><p></p></dialog><script>"use strict";const $=t=>document.querySelector(t),all=t=>Array.from(document.querySelectorAll(t)),choices=(t,e)=>all(t+" button").forEach((n,o)=>n.setAttribute("aria-pressed",String(o===e))),views=[["portrait","展示姿","画面左侧是角色右手。远手藏在身后，可切换到特写查看。"],["front","基姿正面","从发冠中心向下看，检查胸饰、前裙和双脚的中轴。"],["view34","基姿斜侧","看发辫和肩绒之间的空隙，留意前裙尖的层次。"],["side","基姿侧面","顺着后脑、披风和靴跟看轮廓，检查身体前后厚度。"],["back","基姿背面","看银发末端、披风内外层和雪花纹样的明暗关系。"],["near","近手 · 角色右手","食指舒展，中指稍弯，无名指和小指向掌心收拢。注意虎口与拇指的朝向。"],["far","远手 · 角色左手","从背侧看原画中被身体挡住的手。对照指根的高差、分开的指尖和腕饰。"]];all("#angles button").forEach((t,e)=>t.onclick=()=>{const[n,o,s]=views[e];choices("#angles",e),$("#pose").src="assets/r23-"+n+".webp",$("#pose").alt="冰之女皇 R23 "+o,$("#angleInfo").textContent=o+" · "+s});function showNearHand(){all("#angles button")[5].click()}$("#showHand").onclick=showNearHand,location.hash==="#handview"&&showNearHand(),window.addEventListener("hashchange",()=>{location.hash==="#handview"&&showNearHand()}),$('.actions a[href="#study"]:not(#showHand)').onclick=()=>all("#angles button")[0].click();const cases=[["fur","肩绒","初版","重新梳理","为什么白绒像一块圆垫？","原来的肩饰外缘过于整齐。缩回全身看，绒毛和包边几乎合成了一个硬壳。","用承托体定厚度，把毛束分成外翻、贴肩和下垂三种方向。最后补散丝，让绒根埋进蓝袖，晶星露出尖端。","这次用了 47 束主绒和 6,552 根散丝。缩小看外缘，放大看绒根的冷色暗部，最后转到侧面查星托。"],["face","脸发","初版","返修","眼神太硬，先看眼睑","虹膜上方露得太多，睫线和双颊又重，脸上几处高对比细节同时吸引视线。","让上眼睑压住虹膜上缘，减薄睫线，收敛腮红。发束从头皮分缝长出，先隐藏发冠检查发底。","把检查从四组主发束扩大到全部 21 个头发对象，才发现发底和衣领相交。调整后，基姿与展示姿的这组相交都归零。"],["hand","近手","原手","H01","指尖位置接近，手为什么像爪子？","腕口和指尖都接近目标，掌面却窄成了一条边，拇指直直地挂在掌外。","先转前臂，展开掌弓，让拇指从掌侧长出，再错开四指的指根和弯曲深度。","从掌心、掌背和指缝分别看。双手各试九档张合，最紧一档近手最短边长比降至约 0.44。即使没有相交，局部仍可能挤压。"],["foot","后脚","原姿态","F01 试装","鞋尖下垂，动作从哪里开始？","侧视画面右侧是角色左脚。原姿态中，后脚朝前伸，鞋底接近水平，小腿和足背的方向断开了。","保持上身和相机不动。先调大腿方向和屈膝角度，再转足骨。回到静置姿，沿踝窝检查靴口和长袜。","悬浮姿看足背线，站姿另看前掌与跟垫。换腿姿后要重测内衬和裙口的空间。"],["hem","裙摆","R22","C1 试装","裙尖下多出的蓝面从哪来？","深蓝滚边下面有一片蓝面切进大腿。右侧还有一粒白点。沿视线追踪，白点属于后方披风的刺绣，可以保留。","取消裙底横跨双腿的平面，沿尖角回折做内衬。后侧增加布量，保持正面裙尖不动。","在展示姿下，从八个方向复查裙底，可见命中从 190 次降至 0。再看两侧斜下方，检查滚边和内衬。"],["cape","披风","回导失色","恢复渐变","披风变白，先别急着降曝光","看背面中央的雪花。头发、手臂和背景亮度都没变，只有披风的蓝色底纹消失了。","逐个检查材质分区。53 个使用顶点色的图元中有 5 个变成纯白。按位置、材质与 UV 找回原始渐变。","在空场回导，用同一台相机和同一套灯光重渲。8 位图像的平均每通道绝对差从 9.841 降至 0.071，再放大检查边缘。"]];let current=0;const bar=$("#split input");function divide(){$("#split").style.setProperty("--pct",bar.value+"%"),bar.setAttribute("aria-valuetext","原版 "+bar.value+"%，返修版 "+(100-bar.value)+"%")}function compare(t){current=(t+cases.length)%cases.length;const[e,n,o,s,i,l,r,u]=cases[current];choices("#topics",current),["#before","#after"].forEach((c,a)=>{$(c).src="assets/"+e+a+".webp",$(c).alt=n+" · "+[o,s][a]});for(const[c,a]of Object.entries({".left":o,".right":s,"#question":i,"#diagnose":l,"#fix":r,"#test":u,"#part":"局部研究　 /　 "+n,"#count":"0"+(current+1)+" / 06"}))$(c).textContent=a;bar.value=50,divide()}bar.oninput=divide,all("#topics button").forEach((t,e)=>t.onclick=()=>compare(e)),$("#prev").onclick=()=>compare(current-1),$("#next").onclick=()=>compare(current+1),compare(0);const hits=["","左手套与披风","左手套、袖口与披风","左手套与披风，长发与肩袖","左手套、长袖、袖口与披风","左手套、长袖、袖口、护腕与披风","袖口、护腕与披风"];[0,0,0,2,1,1,1,1,0,3,1,1,1,1,1,4,4,5,6,0,0].forEach((t,e)=>{const n=document.createElement("button"),o="进度 "+5*e+"%　·　"+(t?hits[t]+"接触":"未检出指定接触");n.title=o,n.setAttribute("aria-label",o),t&&(n.className="hit"),n.onclick=()=>{choices("#points",e),$("#sample").textContent=o},$("#points").append(n)}),all("#points button")[3].click();const modal=$("dialog");all(".zoom").forEach(t=>t.onclick=()=>{const e=t.querySelector("img");$("dialog img").src=e.src,$("dialog img").alt=e.alt,$("dialog p").textContent=e.alt,modal.showModal()}),$("#close").onclick=()=>modal.close(),modal.onclick=t=>{t.target===modal&&modal.close()};function menu(t){$("#nav").classList.toggle("open",t),$("#menu").setAttribute("aria-expanded",String(t)),$("#menu").setAttribute("aria-label",t?"关闭导航":"打开导航"),$("#menu").textContent=t?"×":"☰",scrollState()}const links=all("#nav a");function scrollState(){$("header").classList.toggle("solid",scrollY>40||$("#nav").classList.contains("open"));const t=scrollY+innerHeight>=document.documentElement.scrollHeight-2?links.at(-1):links.filter(e=>$(e.hash).getBoundingClientRect().top<innerHeight*.32).at(-1);links.forEach(e=>e===t?e.setAttribute("aria-current","location"):e.removeAttribute("aria-current"))}$("#menu").onclick=()=>menu(!$("#nav").classList.contains("open")),all("header a").forEach(t=>t.onclick=()=>menu(!1)),document.addEventListener("keydown",t=>{t.key==="Escape"&&$("#nav").classList.contains("open")&&menu(!1)}),window.addEventListener("scroll",scrollState,{passive:!0}),scrollState();</script><aside aria-label="合作与下载申请" id="work-contact"><div><a class="nk-brand" href="/#sites"><img alt="" height="23" src="/folio/mark.svg" width="23"/> 天问研究所 · 作品目录</a><strong>合作与下载申请</strong><a href="mailto:archseuyang@163.com?subject=%E5%90%88%E4%BD%9C%E4%B8%8E%E4%B8%8B%E8%BD%BD%E7%94%B3%E8%AF%B7%20%C2%B7%20%E5%8E%9F%E7%A5%9E%E5%BB%BA%E6%A8%A1%E6%89%8B%E8%AE%B0&amp;body=%E5%8D%97%E7%A9%BA%E4%BD%A0%E5%A5%BD%EF%BC%8C%0A%0A%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8C%E5%8E%9F%E7%A5%9E%E5%BB%BA%E6%A8%A1%E6%89%8B%E8%AE%B0%E3%80%8D%E3%80%82%0A%E7%94%A8%E9%80%94%E5%8F%8A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%EF%BC%9A%0A%E5%B8%8C%E6%9C%9B%E8%8E%B7%E5%BE%97%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%EF%BC%9A%0A">archseuyang@163.com ↗</a></div><small>Copyright © 2026 Nankong. 保留所有权利</small></aside></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081f37">
+<meta name="author" content="Nankong">
+<meta name="description" content="冰之女皇的三维建模手记。从立绘定姿到肩绒、脸发、手形、靴跟与裙摆，滑动比较六组实渲，读懂 Blender 模型的返修与复验。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>原神建模手记 · 冰之女皇 | Nankong</title>
+<link rel="icon" href="crystal.svg">
+<link rel="preload" as="image" href="assets/r23-cover.webp">
+<link rel="stylesheet" href="style.css?v=r23">
+<script src="site.js?v=r23" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#cover"><img src="crystal.svg" width="40" height="40" alt="">原神建模手记</a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="打开导航">☰</button>
+<nav id="nav" aria-label="主导航">
+<a href="#cover" aria-current="location">序章</a><a href="#study">角色图鉴</a><a href="#compare">滑动对照</a><a href="#workshop">制作手记</a><a href="#checks">复验记录</a><a href="#rights">版权声明</a>
+</nav></div></header>
+<main>
+<section id="cover">
+<img class="hero" src="assets/r23-cover.webp" alt="冰之女皇 R23 展示姿，画面左侧为 H01 近手" fetchpriority="high">
+<div class="wrap opening">
+<div class="title">
+<p class="kicker">GENSHIN IMPACT　 /　 CHARACTER STUDY</p>
+<h1>原神建模手记</h1>
+<div class="signature">Nankong</div>
+<p class="subtitle">冰之女皇 <i></i> 从立绘到三维</p>
+<div class="actions"><a class="primary" href="#compare"><span aria-hidden="true">◀│▶</span> 滑动看返修</a><a class="link" href="#study">查看全身　↘</a><a class="link" id="showHand" href="#handview">手部特写　↘</a></div>
+</div>
+<div class="bottom">
+<a href="#study" class="down">向下浏览　↓</a>
+<nav class="quick" aria-label="章节索引">
+<a href="#study"><small>01</small>角色图鉴</a><a href="#compare"><small>02</small>滑动对照</a><a href="#workshop"><small>03</small>制作手记</a><a href="#motion"><small>04</small>过渡试姿</a><a href="#checks"><small>05</small>复验记录</a><a href="#rights"><small>06</small>版权声明</a>
+</nav></div></div>
+</section>
+<section class="paper section" id="study"><div class="wrap study">
+<div class="notes"><p class="kicker">01　 /　 CHARACTER　 ·　 R23</p>
+<h2>从一张立绘，<br>看见四面。</h2>
+<p>冰之女皇的姿态，藏在几条线里。近肩抬起，手臂与腰间留出一道空隙。两腿交叉，前靴把视线带到画面下方。先让这几条线在缩小的画面里读得清，再做冠尖、发丝和胸针。</p>
+<p>制作时保留两套姿态。展示姿用来对齐立绘，基姿用来绕到侧面与背面，检查发根、披风内衬和靴跟。看不见的结构按体积与穿着关系推定。</p>
+<div class="switches" id="angles" aria-label="选择实渲视角" role="group"><button aria-pressed="true">展示姿</button><button>正面</button><button>斜侧</button><button>侧面</button><button>背面</button><button>近手</button><button>远手</button></div>
+<p class="caption" id="angleInfo" aria-live="polite">展示姿 · 画面左侧是角色右手。远手藏在身后，可切换到特写查看。</p>
+</div>
+<button class="portrait zoom" id="handview" aria-label="放大当前视角"><img src="assets/r23-portrait.webp" id="pose" alt="冰之女皇 R23 展示姿全身"><span>＋ 放大</span></button>
+</div></section>
+<section class="night section" id="compare"><div class="wrap">
+<p class="kicker">02　 /　 BEFORE &amp; AFTER</p>
+<div class="row"><h2>滑动对照</h2><p>左右拖动分界线，或用方向键微调。Home 和 End 可查看单侧。</p></div>
+<div class="switches" id="topics" role="group" aria-label="选择返修部位"><button aria-pressed="true">肩绒</button><button>脸发</button><button>近手</button><button>后脚</button><button>裙摆</button><button>披风</button></div>
+<div class="example">
+<div class="stage"><div id="split">
+<img id="after" alt="梳理后的肩绒" src="assets/fur1.webp">
+<img id="before" alt="原肩绒" src="assets/fur0.webp">
+<div class="handle" aria-hidden="true"><span>‹　›</span></div>
+<input type="range" min="0" max="100" value="50" aria-label="左右滑动对照，调整原版可见比例">
+</div><span class="tag left">原版</span><span class="tag right">返修</span></div>
+<div class="case" aria-live="polite"><small id="part"></small><h3 id="question"></h3><p id="diagnose"></p><h4>怎么改</h4><p id="fix"></p><h4>怎么验</h4><p id="test"></p>
+<div class="arrows"><button id="prev" aria-label="上一组">←</button><span id="count"></span><button id="next" aria-label="下一组">→</button></div></div>
+</div></div></section>
+<section class="paper section" id="workshop"><div class="wrap">
+<p class="kicker">03　 /　 WORKSHOP</p><h2>制作手记</h2>
+<article><div><h3>先定机位，再改骨架</h3>
+<p>一张全身图定构图，一张特写看近肩，另一张补足衣装。按参考画幅锁定相机，把冠尖、双眼、肩星、手腕和鞋尖标出来。若左右眼基本贴合，近手却缩进腰际，先看胸廓的扭转，再沿锁骨、肘、腕逐段调整。</p>
+<p>一次试装里，肩星偏差达到 14.81 像素。检查发现，新加的底托占了原先的顶点编号。重新选取正面切面的中心，偏差就回到 0.68 像素。模型没动，变的是测量位置。</p></div>
+<figure><button class="zoom"><img loading="lazy" src="assets/fur1.webp" alt="白绒、蓝色晶星和星托的接合处"></button><figcaption>肩饰特写　/　先找晶星正面，再看毛尖有没有挡住星芒。</figcaption></figure>
+</article>
+<article><div><h3>从掌弓开始做一双手</h3>
+<p>把两张手部图的指尖遮住。旧手从腕口到指根几乎只有一条直边，拇指像多出来的长指。重建时先从腕口逐圈展开掌面，做出大小鱼际，再从掌侧开出虎口。四个指根沿弧线错开，小指侧略低。</p>
+<p>拇指掌骨埋在掌内，外露的是两节指骨。本例把外露两节的合计长度从约 74.8 调到 55.2 模型毫米。只看指尖位置，很难发现掌内段和外露段分配错了。</p>
+<p>换手后，两侧长袖、护腕和袖口仍受腕骨影响。六件衣饰的原网格没改，展示时却移动了最多约 5.51 模型毫米。复验要比较骨架驱动后的表面。</p></div>
+<figure><div class="tiles"><button class="zoom"><img loading="lazy" src="assets/palm.webp" alt="掌心和虎口"></button><button class="zoom"><img loading="lazy" src="assets/web.webp" alt="指根与指蹼"></button><button class="zoom"><img loading="lazy" src="assets/curl.webp" alt="屈指压力测试"></button></div><figcaption>掌心、指缝、屈指　/　点图放大。指节没有相交时，也要看内侧有没有挤扁。</figcaption></figure>
+</article>
+<article><div><h3>让鞋跟落地，给裙摆留量</h3>
+<p>悬浮姿追求从小腿到足背的连贯。检查站姿时，另存一份，分别测两只靴的前掌和跟垫。鞋尖略翘很自然，强行压平会改变鞋楦。</p>
+<p>腿姿改完，回头看裙口。试装前，裙身与左大腿有 371 对相交三角面，其中 253 对来自一块横跨双腿的封面。沿裙尖逐段向内回折，内衬向上收回，后侧增加布量，正面的裙尖就能留在原处。</p>
+<p>独立试装中，这组相交降到零。内衬离左大腿最近仍只有约 1.08 模型毫米。换一套腿姿，还得重新量。</p></div>
+<figure><div class="two"><button class="zoom"><img loading="lazy" src="assets/support.webp" alt="前掌和跟垫双点支撑"></button><button class="zoom"><img loading="lazy" src="assets/lining.webp" alt="单独显示沿裙口回折的内衬"></button></div><figcaption>两项独立试装　/　左图查触地，右图暂时隐藏外层，检查内衬。</figcaption></figure>
+</article>
+</div></section>
+<section class="night section" id="motion"><div class="wrap">
+<p class="kicker">04　 /　 POSE TEST</p><h2>两端都对，中间呢？</h2>
+<p class="lede">从基姿到展示姿，左手要越过披风。把这段路等分为 20 份，连同起点共取 21 个姿态。第一个发生接触的采样在进度 15%，碰到披风的是左手套。</p>
+<figure class="chart"><div id="points" aria-label="直接过渡的 21 个采样"></div><figcaption><span>0%　基姿</span><span>100%　展示姿</span></figcaption></figure>
+<p id="sample" aria-live="polite"></p>
+<p class="caption">金色表示检出接触，蓝色表示该采样未检出。点选任一采样查看部位。</p>
+<p class="lede">直接过渡时，21 个采样里有 15 个出现接触。给左上臂增加三个绕行位置，再让长发暂时避开肩袖。沿新路线加密检查 161 个姿态，指定接触和手部自交都未检出。这次测试覆盖离散姿态，完整表演还要逐帧复验。</p>
+</div></section>
+<section class="paper section" id="checks"><div class="wrap"><p class="kicker">05　 /　 VERIFICATION</p><h2>复验记录</h2>
+<p class="lede">同一机位、同一灯光，分别重开源工程和交换文件。每个结论都跟着它对应的版本走。</p>
+<dl>
+<dt>静态本体 · R14</dt><dd>186 个网格，70 根骨骼。按 750 × 1900 的参考画幅估读 12 个标记点，原始投影均方根偏差约 2.73 像素，最大值在近腕。静态模型通过阶段复验，神态与手形另看实渲。</dd>
+<dt>手部接入 · R22</dt><dd>每只手在源工程里有 11,730 个顶点。交换时按 UV 接缝拆分，左手变成 13,621 个，右手 13,619 个。先按坐标与 UV 找回对应点，再逐骨比较权重，才能查出被裁掉的微小影响。</dd>
+<dt>足踝与裙摆 · F01 / C1</dt><dd>足踝站姿检查触地，裙摆检查两套姿态的间距和穿插。两项数据分别来自独立试装，文中的尺寸和角度仅用于本例。</dd>
+<dt>整合展示 · R23</dt><dd>首图和图鉴取自同一版工程，合入了 H01 双手、F01 足踝与 C1 裙摆。两只手各有 11,730 个顶点，展示姿下逐点与 H01 对照，位置一致。近手沿用立绘方向，远手特写从背侧拍摄。</dd>
+</dl></div></section>
+</main>
+<footer id="rights"><div class="wrap">
+<p class="kicker">06　 /　 NANKONG</p>
+<h2>版权声明与素材来源</h2>
+<p>《原神》非官方同人建模研究。原作、角色、商标及相关美术权益归米哈游及相应权利人。页面图像均为本项目的三维模型实渲，遮挡处与背面结构含制作推定。</p>
+<p>本站原创部分归 Nankong 个人所有，仅供在线浏览，禁止商用。未经书面许可，禁止下载、提取、复制、转载、改编或分发。本站不提供模型、工程及原始素材下载。</p>
+<div class="legal"><span>Copyright © 2026 Nankong. 保留所有权利</span><a href="#cover">回到顶部 ↑</a></div>
+</div></footer>
+<dialog aria-label="查看实渲大图"><button id="close" aria-label="关闭大图">×</button><img alt=""><p></p></dialog>
+</body></html>

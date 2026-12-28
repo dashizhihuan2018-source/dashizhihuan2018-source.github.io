@@ -1,0 +1,1 @@
+const controls=document.querySelector("#angle-buttons"),portrait=document.querySelector("#portrait");controls.addEventListener("click",r=>{const t=r.target.closest("button[data-frame]");if(t){portrait.src=`images/${t.dataset.frame}.webp`,portrait.alt=t.dataset.alt;for(const e of controls.querySelectorAll("button"))e.setAttribute("aria-pressed",String(e===t))}});
