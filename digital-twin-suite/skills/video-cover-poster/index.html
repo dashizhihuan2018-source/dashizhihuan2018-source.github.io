@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>视频封面海报：长丰数字孪生案例｜数字孪生 Skill</title><link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../fonts.css"></head><body><header class="site-header doc-header"><a class="brand" href="../../index.html">数字孪生 Skill<small>从模型到交付</small></a></header><main class="doc-shell"><nav class="doc-tools" aria-label="文档工具"><a href="../../index.html">← 返回首页</a><a href="mailto:archseuyang@163.com?subject=%E7%94%B3%E8%AF%B7%E8%8E%B7%E5%8F%96%20%C2%B7%20digital-twin-suite%20%C2%B7%20SKILL.md">申请 UTF-8 原文 ↓</a></nav><article class="doc-article"><h1>视频封面海报：长丰数字孪生案例</h1>
+<p>先确定封面在哪里使用，再选同版真实画面与文案。影片内开场、平台封面、竖版宣传海报和末帧截图是四种产物，不互相冒充。</p>
+<p>长丰案例先读<a href="references/changfeng-cover.html">版本、画幅与素材边界</a>。它提供最终产品的制作经验，不提供私有影片或HUMAN-ONLY画面的AI加工许可。</p>
+<h2>输出契约</h2>
+<table><thead><tr><th>用途</th><th>需要锁定</th><th>验证方式</th></tr></thead><tbody>
+<tr><td>视频内开场</td><td>画幅、持续帧数、旁白起点、是否替换已批准开头</td><td>实际成片首帧与时间轴，不仅独立PNG</td></tr>
+<tr><td>平台上传封面</td><td>对应影片、平台当前画幅/安全区、标题和裁切</td><td>单独图片及平台预览；未上传不称平台通过</td></tr>
+<tr><td>宣传封面海报</td><td>受众、横竖版、信息层级、CTA</td><td>完整图与手机缩小阅读</td></tr>
+<tr><td>实际末帧</td><td>最终编码版本与解码总帧数N</td><td>从该片N−1帧取得，不能用独立海报替代</td></tr>
+</tbody></table>
+<p>平台规格随时间变化，按官方说明或当前上传界面核实；没有平台要求时可先给与影片同比例候选，不声称符合某平台最新规范。</p>
+<h2>制作</h2>
+<ol>
+<li>锁定final/selected源片、源网页、标题、画幅与允许变化范围，分别记录各自版本。私有片可在原授权本地制作范围内使用，不能因要写公共skill就转公；只读源文件，不覆盖批准片。</li>
+<li>选择能说明影片主体的一幅真实构图。相机眼点/目标/FOV、主体位置、文字留白和最终显示尺寸共同决定构图；不要为了装饰另造建筑、加树或用概念场景替代最终成果。若真实画面禁止AI看图/加工，保留人工选帧与原生工具处理路径，暂停该受限像素步骤；不擅自用文字网格封面替代用户要求的真实项目成品。可继续交不含受限像素的版式/文字候选，并明确不是最终封面。</li>
+<li>产品名＋一个清楚主张＋必要属性组成文案；大标题不遮主要建筑/设备。保持选定日夜/scan等风格，不凭工具默认值换材质；非必要不把调试、哈希和pending写进主画面。必须来源、AI标识与使用限制按实际许可保留。</li>
+<li>本用户标题默认真实思源宋体，作者默认Nankong；记录字体/字重、文件来源与许可。背景需要生成或编辑时使用当前图像工具，并仅处理已授权的范围，真实UI/模型和码不被生成图替换。</li>
+<li>依用途导出。替换视频开头时重新计算封面占帧和后续词点，保持不应改变的音轨与帧区间；仅要平台封面时不重剪整片。源图放大输出必须说明来源尺寸，不能把1080p放大称原生4K。</li>
+</ol>
+<h2>验收与交付</h2>
+<p>实际看允许审阅的整图与缩小图：标题、裁切、对比、主体身份、版本和版权。禁止AI看图的画面由人工检查，机器只核尺寸、帧数、哈希与解码。首帧、上传封面和末帧分别给文件，只有实际接入最终片后才称影片内开场已更新。</p>
+<p>交付请求范围内的PNG/JPEG、按需分层源、输入/输出版本与SHA、用途、裁切/时间轴记录。已有封面只需小修时不强制重做全海报；未获公开许可的结果留本地，公开技术文档只保留方法与公开来源。</p>
+<p>示例：<code>使用 $video-cover-poster，为最终影片制作平台封面。沿用已批准真实画面与标题，先核素材允许范围；不替换片内开头、不上传。</code></p></article></main></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长丰最终版：复用契约｜数字孪生 Skill</title><link rel="icon" href="../../../favicon.svg"><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../../fonts.css"></head><body><header class="site-header doc-header"><a class="brand" href="../../../index.html">数字孪生 Skill<small>从模型到交付</small></a></header><main class="doc-shell"><nav class="doc-tools" aria-label="文档工具"><a href="../../../index.html">← 返回首页</a><a href="changfeng-final.html" download>申请 UTF-8 原文 ↓</a></nav><article class="doc-article"><h1>长丰最终版：复用契约</h1>
+<p>用户指定最终入口：<a href="https://szls-changfeng.maip.top/EMS-changfeng/?twin=1#/page/ems-overview">长丰数字孪生</a>。<a href="https://szls-changfeng.maip.top/version.json">公开版本清单</a>与2026-10-28最新入口响应头均为 <code>V1.4.12</code>；本版移除了用户不需要的7组装饰树，普通行道树和车辆保留。网址会变化；新任务先回读，不能永久假定仍是该版。</p>
+<h2>可移植的方法</h2>
+<ol>
+<li><strong>增强而非替换旧业务</strong>：保留原页面运行壳，只新增入口；twin=1在已有三维视口原位全屏，不用iframe或第二套园区。返回恢复业务布局。</li>
+<li><strong>保留原模型</strong>：建筑、环境、语义代理分层；源GLB不改，局部法线/停车线/光伏顶面问题用小范围可回退补丁，不重建园区掩盖原问题。</li>
+<li><strong>身份层分离</strong>：最终01来自旧04，02来自旧02+05，03来自旧01，04来自旧03，05来自旧06。合并02只是导航凸包，不是BIM边界；旧入口保留兼容。</li>
+<li><strong>同一scene/renderer/camera/canvas</strong>：借用源geometry/texture，临时材质和渲染节点单独拥有；退出按对象身份恢复可见性、材质、灯光、环境、曝光、相机、controls和回调。不要dispose借用资源。</li>
+<li><strong>功能如实命名</strong>：XYZ正反剖切是网格裁剪，高度带不是BIM楼层；补建办公室/能碳大厅为概念内景，按代理位置与尺度绑定，家具按需加载。</li>
+<li><strong>数据与业务隔离</strong>：最终清单写明模拟数据、未连接现场设备。隔离副本拒绝旧API/写请求，不伪造云保存成功。只读演示不代表设备接入、生产告警闭环或全部业务已验。</li>
+<li><strong>预算与低动效</strong>：扫描、能流、选区揭示与可中断巡演应共用现有时钟和渲染循环；声明预算必须附设备/版本与本轮测量，发布清单中的增量draw数不是所有GPU的性能保证。</li>
+<li><strong>发布分层</strong>：用户最终入口+HTTP头+根version清单+源模型哈希共同定位版本；实验dist不含完整运行壳时绝不能直接覆盖原站。</li>
+</ol>
+<h2>本轮证据边界</h2>
+<p>V1.4.12公网214文件逐项核对字节数和SHA256；原GLB字节不变。1920×1080浏览器等待增强场景真正loaded后，五栋标签、一个三维canvas、7组装饰树去除均已核对，退出后重进未重新生成，零pageerror。只读检查阻止了访客草稿写请求，不是业务保存通过。具体按钮效果、五栋逐项功能、三轮完整复位、移动端和性能尚未全部重测，不能把代码存在当运行验收。</p>
+<p>最终影片V3.5.5的4K/帧时钟/音画同步是单独的影片工艺证据，不是最终网站版本号，也不是现场实时性能证明。作者于2026-10-28追加要求公开今天这份<a href="mailto:archseuyang@163.com?subject=%E7%94%B3%E8%AF%B7%E8%8E%B7%E5%8F%96%20%C2%B7%20digital-twin-suite%20%C2%B7%20changfeng-film-v3.5.5">完整4K成片</a>，覆盖此前仅该成片的私有限制；原工程仓库、模型和声音参考不转公。影片不是去树更新后网站的新录屏，不授权AI审片、截帧或加工。公开示例必须出自核对后的最终项目，不再用新建程序化园区替代。无法确认最终版或公开权限时列缺口，不用过程片、待审FPV或受限封面补位。</p>
+<h2>已发布技术示例不等于正式验收</h2>
+<p>2026-10-28追溯原始发布授权后确认，<a href="mailto:archseuyang@163.com?subject=%E7%94%B3%E8%AF%B7%E8%8E%B7%E5%8F%96%20%C2%B7%20digital-twin-suite%20%C2%B7%20fpv-video-skill">原FPV公有仓库</a>提交<code>f1e49e3cb38ac001433db2244c905d77f5598881</code>提供真实项目海报V1.3.0与R5分享版。这两份指定渲染媒体按原许可非商业公开展示，原发布工作树干净，本机SHA与发布回执一致；不采用旧V1.1.0概念海报。新增4K成片使用上文单独的作者公开要求，不混用许可依据。</p>
+<p>它们仍为“技术演示，非正式验收作品”，不是V1.4.12新录屏。完整画面HUMAN-ONLY，禁止AI审片；不以公开展示许可扩大源模型、贴图、音乐、商用或AI权利。新项目依旧分别核对版本、技术检查、公开许可和人类验收，不把该案例授权泛化为所有媒体默认许可。</p></article></main></body></html>

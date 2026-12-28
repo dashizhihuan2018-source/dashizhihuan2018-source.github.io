@@ -1,0 +1,221 @@
+{
+  "version": "1.0.0",
+  "entry": "song-A3DEW4MX.js",
+  "projects": {
+    "xishan": {
+      "films": [
+        {
+          "id": "wide",
+          "label": "横版",
+          "title": "溪山行旅 · 横版",
+          "shape": "16∶9",
+          "note": "循溪入林，随驮队找到山寺。雁群越过飞瀑，主峰从云中显现。",
+          "chapters": [
+            [
+              0,
+              "溪桥"
+            ],
+            [
+              4.433333333333334,
+              "行旅"
+            ],
+            [
+              10.733333333333333,
+              "山寺"
+            ],
+            [
+              16.3,
+              "飞瀑"
+            ],
+            [
+              22.2,
+              "主峰"
+            ]
+          ],
+          "duration": 30,
+          "sub": "虚幻引擎 5 · 30 秒",
+          "streams": [
+            {
+              "src": "../nankong-web-media/song-paintings/film/wide.mp4",
+              "label": "1080p",
+              "width": 1920,
+              "height": 1080,
+              "hevc": false
+            },
+            {
+              "src": "../nankong-web-media/song-paintings/film/wide-4k.mp4",
+              "label": "4K",
+              "width": 3840,
+              "height": 2160,
+              "hevc": false
+            }
+          ],
+          "poster": "covers/film/wide.webp"
+        },
+        {
+          "id": "portrait",
+          "label": "竖版",
+          "title": "溪山行旅 · 立轴",
+          "shape": "9∶16",
+          "note": "以独立竖幅机位重拍，沿飞瀑向上看主峰，保留立轴的高远。",
+          "chapters": [
+            [
+              0,
+              "溪桥"
+            ],
+            [
+              4.433333333333334,
+              "行旅"
+            ],
+            [
+              10.733333333333333,
+              "山寺"
+            ],
+            [
+              16.3,
+              "飞瀑"
+            ],
+            [
+              22.2,
+              "主峰"
+            ]
+          ],
+          "duration": 30,
+          "sub": "虚幻引擎 5 · 30 秒",
+          "streams": [
+            {
+              "src": "../nankong-web-media/song-paintings/film/portrait.mp4",
+              "label": "1080p",
+              "width": 1080,
+              "height": 1920,
+              "hevc": false
+            },
+            {
+              "src": "../nankong-web-media/song-paintings/film/portrait-4k.mp4",
+              "label": "4K",
+              "width": 2160,
+              "height": 3840,
+              "hevc": false
+            }
+          ],
+          "poster": "covers/film/portrait.webp"
+        },
+        {
+          "id": "walk",
+          "label": "过桥步行",
+          "title": "过桥 · 一镜到底",
+          "shape": "16∶9",
+          "note": "从石岸踏上木桥，一路走到对岸。沿途能听到溪水、蹄声和脚步。",
+          "chapters": [
+            [
+              0,
+              "桥头"
+            ],
+            [
+              10,
+              "桥上"
+            ],
+            [
+              20,
+              "对岸"
+            ]
+          ],
+          "duration": 30,
+          "sub": "虚幻引擎 5 · 30 秒",
+          "streams": [
+            {
+              "src": "../nankong-web-media/song-paintings/film/walk.mp4",
+              "label": "1080p",
+              "width": 1920,
+              "height": 1080,
+              "hevc": false
+            },
+            {
+              "src": "../nankong-web-media/song-paintings/film/walk-4k.mp4",
+              "label": "4K",
+              "width": 3840,
+              "height": 2160,
+              "hevc": false
+            }
+          ],
+          "poster": "covers/film/walk.webp"
+        }
+      ],
+      "defaultQuality": "1080p"
+    },
+    "qingming": {
+      "films": [
+        {
+          "id": "qingming",
+          "label": "汴河行舟",
+          "title": "清明上河图",
+          "duration": 60,
+          "shape": "16∶9",
+          "note": "从春野驮队一路跟到汴河。漕船收桅穿过虹桥，岸上行人正往城里赶。",
+          "sub": "十二镜 · 60 秒",
+          "chapters": [
+            [
+              0,
+              "疏林晓雾"
+            ],
+            [
+              5.5,
+              "驮队过桥"
+            ],
+            [
+              10,
+              "舟楫满汴"
+            ],
+            [
+              15.5,
+              "柳岸泊舟"
+            ],
+            [
+              20,
+              "虹桥聚众"
+            ],
+            [
+              25,
+              "收桅穿拱"
+            ],
+            [
+              32,
+              "临流相呼"
+            ],
+            [
+              36.5,
+              "桥市过客"
+            ],
+            [
+              41.5,
+              "街头百业"
+            ],
+            [
+              46,
+              "驼铃入城"
+            ],
+            [
+              51.5,
+              "檐下酒香"
+            ],
+            [
+              56.5,
+              "长卷余韵"
+            ]
+          ],
+          "streams": [
+            {
+              "src": "../nankong-web-media/song-paintings/film/qingming.mp4",
+              "label": "1080p",
+              "width": 1920,
+              "height": 1080,
+              "hevc": false
+            }
+          ],
+          "poster": "covers/film/qingming.webp"
+        }
+      ],
+      "defaultQuality": "1080p"
+    }
+  }
+}

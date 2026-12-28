@@ -1,1 +1,44 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数字孪生 Skill · 天问研究所</title><meta name="robots" content="noindex"><link rel="canonical" href="https://dashizhihuan2018-source.github.io/digital-twin-suite/"><noscript><meta http-equiv="refresh" content="0;url=/digital-twin-suite/"></noscript><meta name="distribution" content="Nankong Preview"></head><body><p><a href="/digital-twin-suite/">数字孪生 Skill ↗</a></p><p><a href="mailto:archseuyang@163.com?subject=%E5%90%88%E4%BD%9C%E4%B8%8E%E4%B8%8B%E8%BD%BD%E7%94%B3%E8%AF%B7%20%C2%B7%20%E6%95%B0%E5%AD%97%E5%AD%AA%E7%94%9F%20Skill&amp;body=%E5%8D%97%E7%A9%BA%E4%BD%A0%E5%A5%BD%EF%BC%8C%0A%0A%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E3%80%8C%E6%95%B0%E5%AD%97%E5%AD%AA%E7%94%9F%20Skill%E3%80%8D%E3%80%82%0A%E7%94%A8%E9%80%94%E5%8F%8A%E4%BD%BF%E7%94%A8%E8%8C%83%E5%9B%B4%EF%BC%9A%0A%E5%B8%8C%E6%9C%9B%E8%8E%B7%E5%BE%97%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%EF%BC%9A%0A">合作与下载申请</a></p><script>location.replace("/digital-twin-suite/"+location.search+location.hash)</script></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>默认配音参考｜数字孪生 Skill</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../fonts.css"></head><body><header class="site-header doc-header"><a class="brand" href="../index.html">数字孪生 Skill<small>从模型到交付</small></a></header><main class="doc-shell"><nav class="doc-tools" aria-label="文档工具"><a href="../index.html">← 返回首页</a><a href="voice-reference.md">查看 Markdown 原文 ↓</a></nav><article class="doc-article"><h1>默认配音参考</h1>
+<p>记录日期：2026-10-28。</p>
+<h2>已确认的声音基线</h2>
+<p>本套件的默认参考是 PDFMaster 公开演示片中的<strong>同一款合成清晰年轻女声</strong>。这是用户对既有长丰成片音色身份的确认，不代表未来每段新生成内容都已通过自然度、发音或最终听审。</p>
+<ul>
+<li>公开试听：<a href="https://dashizhihuan2018-source.github.io/PDFMaster/media/pdfmaster-demo.mp4">PDFMaster 演示视频</a></li>
+<li>参考区间：<code>00:10.65–00:21.45</code></li>
+<li>参考文本：<code>无限画布，图片、视频和灵感自由铺开。无边记，便笺、手绘和资料随手串联。</code></li>
+<li>本地历史生成条件：MLX-Audio + <code>Qwen3-TTS-12Hz-0.6B-Base</code></li>
+<li>随机种子：<code>24</code></li>
+<li><code>temperature</code>：<code>0.65</code></li>
+<li><code>top_p</code>：<code>0.9</code></li>
+<li>后处理约束：不变速、不变调、不加背景音乐</li>
+</ul>
+<p>2026-10-28 以 HTTP Range 请求复核该公开 URL，响应为 <code>206 Partial Content</code>、<code>Content-Type: video/mp4</code>；这证明当时可访问，不保证永久在线。</p>
+<h2>正确复现方式</h2>
+<ol>
+<li>只在你拥有参考声音和素材使用权时，从公开演示片的上述时间段制作<strong>本地临时参考</strong>。</li>
+<li>转写必须与参考片段逐字匹配，使用 Base 模型的 <code>ref_audio + ref_text</code> 克隆路径。</li>
+<li>固定模型版本／revision、seed、temperature 和 top_p；分段生成时保存每段文本、参数与音频哈希。</li>
+<li>保持原速、原调、无 BGM；裁静音也应记录规则，不能悄悄改变节奏。</li>
+<li>对姓名、楼号、设备名和英文缩写做正常音量人工听审；技术生成成功不等于听感通过。</li>
+</ol>
+<p>安装与 API 示例见 <a href="local-models.html">本地模型安装与离线运行</a>。历史工程使用的是当时本地接口；新环境应按当前 MLX-Audio 文档验证接口，不能把旧调用参数未经测试地套到未来版本。</p>
+<h2>身份与授权边界</h2>
+<ul>
+<li>仓库只保存公开试听链接、时间区间、文字和参数，<strong>不打包</strong>从视频裁出的 WAV、模型缓存、克隆提示或任何私人声音素材。</li>
+<li><code>CustomVoice</code> 的 <code>Vivian</code> 是 Qwen 官方内置 speaker。即使描述相近，也不能称为本参考的“同一声音”；需要复现本基线时应使用已授权参考片段和 <strong>Base</strong> 模型。</li>
+<li>不把其他项目、同事或私人声音并入本公共默认参考。</li>
+<li>“同款已确认”只适用于已有基线的音色身份；新脚本、新模型版本、新文本或新成片仍需另行听审。</li>
+<li>公开发布前再次确认参考素材、模型和输出的许可条件；不得暗示现实人物背书。</li>
+</ul>
+<h2>交付记录模板</h2>
+<p>每次生成至少记录：</p>
+<pre><code>模型与 revision：
+运行库与版本：
+参考来源：公开 URL + 10.65–21.45 秒
+参考文本：无限画布，图片、视频和灵感自由铺开。无边记，便笺、手绘和资料随手串联。
+seed：24
+temperature：0.65
+top_p：0.9
+速度／音调／BGM：原速／原调／无
+分段文本与输出哈希：
+人工听审：待审／通过／退回，审阅人和日期</code></pre></article></main></body></html>
