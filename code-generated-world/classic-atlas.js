@@ -7,9 +7,9 @@ function button(text,onclick){const b=node('button',text);b.type='button';b.oncl
 function external(text,href){const a=node('a',text+' ↗');a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
 const topic=document.body.dataset.topic||'';
 const projects={JZ:'world-building-atlas',SM:'world-plant-atlas',CL:'world-vehicle-studio'};
-function folder(id){const prefix=id.slice(0,2);return !topic&&Object.hasOwn(projects,prefix)?'/'+projects[prefix]+'/':'./'}
-async function load(path){const r=await fetch(folder(path)+'data/'+path+'.json?v=2');if(!r.ok)throw Error(path);return r.json()}
-const fmt=n=>n.toLocaleString('zh-CN'), categories={buildings:'建筑',people:'人物',vehicles:'车辆',trees:'树木',roads:'道路与地形',props:'街道配景',animals:'动物',water:'水体',weather:'天气'};
+function folder(id){if(SimReady.is(items.get(id)))return "./";const prefix=id.slice(0,2);return !topic&&Object.hasOwn(projects,prefix)?'/'+projects[prefix]+'/':'./'}
+async function load(path){const r=await fetch(folder(path)+'data/'+path+'.json?v=4.5-nv1');if(!r.ok)throw Error(path);return r.json()}
+const fmt=n=>n.toLocaleString('zh-CN'), categories={buildings:'建筑',people:'人物',vehicles:'车辆',trees:'树木',roads:'道路与地形',props:'配景',animals:'动物',water:'水体',weather:'天气'};
 const dialog=$('detail'),hero=$('exhibit-video'),items=new Map(),cache=new Map();
 let catalog=[],scenes={},aliases={},cases=[],paint={},list=[],pages=1,current=null,revision=0,slide=0,mode='',state={},timer;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,6 +19,8 @@ const canvas=$('paint'),ctx=canvas.getContext('2d',{willReadFrequently:true});
 let pixels,limits,selected='',compare=false;
 function notice(text){$('busy').textContent=text;$('busy').hidden=!text}
 function open(a,type){
+ $('actions').querySelector('.nv-original')?.remove();$('ask').hidden=false;
+
  ++revision;mode=type;current=a;slide=0;pixels=limits=null;compare=false;selected='';
  $('image').hidden=type!=='still';canvas.hidden=type!=='car';$('film').hidden=type!=='movie';
  $('colors').hidden=type!=='car';$('actions').hidden=type==='movie';
@@ -51,6 +53,11 @@ function addNotes(line){
 function fact(label,value,unit=''){if(value!=null&&value!=='')$('facts').append(node('dt',label),node('dd',value+unit))}
 async function openItem(id){
  const n=aliases[id]||id,r=items.get(n);if(!r){$('notice').hidden=false;$('notice').textContent='此编号已停用或未收录。';jump('library');return}
+ if(SimReady.is(r)){
+  SimReady.details(r,{open,setView,fact,addNotes,external});
+
+  return;
+ }
  const k=n.slice(0,4),rev=++revision;
  try{
   if(!cache.has(k))cache.set(k,await load(k));
@@ -129,8 +136,8 @@ $('original').onclick=()=>{apply('');$('hint').textContent='已恢复原色。�
 $('save').onclick=()=>{try{const k='world.paint.'+current.number;if(selected)localStorage.setItem(k,selected);else localStorage.removeItem(k);$('hint').textContent=selected?'配色已保存在当前浏览器。':'已清除保存的配色。'}catch{$('hint').textContent='浏览器未允许保存，可继续试色。'}};
 
 const pageSize=32;
-const labels={trees:'树木',vehicles:'车辆',people:'人物',props:'街道配景',weather:'天气',water:'水体',animals:'动物',buildings:'建筑',roads:'道路与地形'};
-const keys=['collection','category','source','set','place','sort','q','page'];
+const labels={trees:'树木',vehicles:'车辆',people:'人物',props:'配景',weather:'天气',water:'水体',animals:'动物',buildings:'建筑',roads:'道路与地形'};
+const keys=['family','subtype','display','collection','category','source','set','place','sort','q','page'];
 let ready=false,anchor='library';
 function jump(id){$(id)?.scrollIntoView({behavior:'instant',block:'start'})}
 function syncURL(){
@@ -151,13 +158,13 @@ function readURL(){
  state.page=Number(state.page)||1;
  const moved={'digital-twin':'seu',cities:'hangzhou'};
  if(Object.hasOwn(moved,state.collection))state.collection=moved[state.collection];
- if(!Object.hasOwn(scenes,state.collection))state.collection='';
+ if(!Object.hasOwn(scenes,state.collection)||state.source==='nvidia')state.collection='';
  if(!Object.hasOwn(categories,state.category))state.category='';
  if(state.sort!=='number')state.sort='';
  $('order').value=state.sort;$('q').value=state.q;$('special').value=state.source;state.source=$('special').value;
  anchor=location.hash.slice(1)||(location.search?'library':'');
 }
-function imagePath(r,i=0){return (!r[3]&&/^(DW|PJ|ST|DL|TQ)/.test(r[0])?'/world-field-guide/':folder(r[0]))+(r[3]?'views/'+r[0].slice(0,4)+'/'+r[0]+'-'+i+(r[2]==='people'?'.webp':'.avif'):'plates/'+r[0]+'.webp')}
+function imagePath(r,i=0){if(SimReady.is(r))return SimReady.photo(r);return (!r[3]&&/^(DW|PJ|ST|DL|TQ)/.test(r[0])?'/world-field-guide/':folder(r[0]))+(r[3]?'views/'+r[0].slice(0,4)+'/'+r[0]+'-'+i+(r[2]==='people'?'.webp':'.avif'):'plates/'+r[0]+'.webp')}
 function activate(e,on){e.classList.toggle('active',on);e.setAttribute('aria-pressed',String(on))}
 function setOptions(id,field,label,names){
  const el=$(id);el.replaceChildren(new Option(label,''),...names.map(k=>new Option(k,k)));
@@ -186,7 +193,7 @@ function actions(){
  }
  $('q').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{state.q=$('q').value;state.place='';update()},130)};
  $('clear').onclick=()=>{reset();$('q').focus({preventScroll:true})};
- for(const [id,key]of Object.entries({housingSet:'set',place:'place',special:'source',order:'sort'}))$(id).onchange=()=>{state[key]=$(id).value;if(key!=='place'&&key!=='sort')state.place='';update()};
+ for(const [id,key]of Object.entries({housingSet:'set',place:'place',special:'source',order:'sort'}))$(id).onchange=()=>{state[key]=$(id).value;if(key==='source')SimReady.select(state);if(key!=='place'&&key!=='sort')state.place='';update()};
  for(const [id,fn]of Object.entries({first:()=>1,prev:()=>state.page-1,next:()=>state.page+1,last:()=>pages}))$(id).onclick=()=>go(fn());
  $('page').onchange=()=>go($('page').valueAsNumber);
  $('page').onkeydown=e=>{if(e.key==='Enter')$('page').blur()};
@@ -200,16 +207,19 @@ function update(first=true,write=true){
  setOptions('housingSet','set','全部组合',names);
  const group=sc?new Set(state.set?sc.sets[state.set]:sc.numbers):null;
  const pool=group?catalog.filter(r=>group.has(r[0])):catalog;
- const tally={};for(const r of pool)tally[r[2]]=(tally[r[2]]||0)+1;
+ const counted=state.source==='nvidia'?pool.filter(SimReady.is):pool;
+ const tally={};for(const r of counted)tally[r[2]]=(tally[r[2]]||0)+1;
  if(state.category&&!tally[state.category])state.category='';
  for(const b of $('projects').children)activate(b,b.dataset.project===state.collection);
  for(const b of $('categories').children){
-  const k=b.dataset.value,n=k?(tally[k]||0):pool.length;
+  const k=b.dataset.value,n=k?(tally[k]||0):counted.length;
   activate(b,k===state.category);b.disabled=!n;b.lastElementChild.textContent=String(n);
  }
  const raw=state.q.trim().toUpperCase(),old=Object.hasOwn(aliases,raw)?aliases[raw]:'';
  const terms=(old||raw).split(/\s+/).filter(Boolean);
- list=pool.filter(r=>(!state.category||state.category===r[2])&&(!state.source||(state.source==='atlas'?!!r[3]:state.source==='people'?r[2]==='people':r[3]===state.source))&&terms.every(t=>r.search.includes(t)));
+ list=pool.filter(r=>(!state.category||state.category===r[2])&&(!state.source||(state.source==='atlas'?!!r[3]&&!SimReady.is(r):state.source==='people'?r[2]==='people':r[3]===state.source)));
+ list=SimReady.filter(list,state,update);
+ if(terms.length)list=list.filter(r=>terms.every(t=>r.search.includes(t)));
  const cities=[...new Set(list.filter(r=>r[3]==='3DBAG'&&r[4]).map(r=>r[4]))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
  setOptions('place','place','全部城市',cities);$('placeFilter').hidden=!cities.length;
  if(state.place)list=list.filter(r=>r[4]===state.place);
@@ -229,10 +239,10 @@ function modelCard(r){
  if(linked)card.href=folder(id)+'?asset='+id+(cat==='vehicles'?'&paint=1':'')+'#library';
  card.className='card';card.dataset.id=id;card.dataset.faces=faces;
  const art=node('span',null,'art'),img=new Image();img.loading='lazy';img.decoding='async';img.alt='';img.src=imagePath(r);
- const type=cat==='vehicles'&&Object.hasOwn(paint,id)?'试色 ↗':linked?'分站预览 ↗':source?'多角度预览':'在线预览';
+ const type=SimReady.is(r)?SimReady.kind(r):cat==='vehicles'&&Object.hasOwn(paint,id)?'试色 ↗':linked?'分站预览 ↗':source?'多角度预览':'在线预览';
  art.append(img,node('span',type,'type'));
  const header=node('span',null,'cardhead');header.append(node('strong',name),node('small',id+' · '+labels[cat]));
- const extra=[place,source||author,faces?fmt(faces)+' 面':'体积素材'].filter(Boolean).join(' · ');
+ const extra=SimReady.is(r)?[r[5],r[6],'NVIDIA'].join(' · '):[place,source||author,faces?fmt(faces)+' 面':'体积素材'].filter(Boolean).join(' · ');
  card.append(art,header,node('span',extra,'summary'));return card;
 }
 function render(write=true){
@@ -262,7 +272,7 @@ async function startAtlas(){
  for(const [key,sc]of Object.entries(scenes)){
   for(const k of sc.numbers){const r=items.get(k);if(r)r.tags=(r.tags||'')+' '+sc.label+(key==='seu'?' 东大':key==='tuisi'?' 苏园':'')}
  }
- for(const r of catalog)r.search=(r.slice(0,8).join(' ')+' '+categories[r[2]]+' '+labels[r[2]]+' '+(r.tags||'')).toUpperCase();
+ for(const r of catalog)r.search=SimReady.keywords(r)+' '+(r.slice(0,8).join(' ')+' '+categories[r[2]]+' '+labels[r[2]]+' '+(r.tags||'')).toUpperCase();
  const records=catalog.map(r=>({number:r[0],name:r[1],preview:imagePath(r),label:Object.hasOwn(paint,r[0])?'车漆试色':'查看素材'}));
  mountExhibit(records,labels,a=>{anchor='featured';openItem(a.number)});
  actions();enableCases();readURL();ready=true;update(false,false);

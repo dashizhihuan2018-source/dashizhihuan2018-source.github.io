@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="Nankong"><meta name="referrer" content="no-referrer">
-<meta name="description" content="代码生成世界，南空的三维素材图鉴。按场景、类别和编号检索建筑、植被、人物与车辆，浏览多视角实渲与车漆配色。">
+<meta name="description" content="代码生成世界，南空的三维素材图鉴。按场景、类别和编号检索建筑、植被、人物与车辆，浏览 NVIDIA SimReady 模型、实渲与车漆配色。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; frame-src 'self'; worker-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <title>代码生成世界 · 三维素材图鉴</title>
 <link rel="canonical" href="https://dashizhihuan2018-source.github.io/code-generated-world/">
 <link rel="icon" href="../folio/mark.svg"><link rel="stylesheet" href="./world.css?v=4.3">
-<script src="./world.js?v=4.4" defer></script>
+<script src="./world.js?v=4.5-nv1" defer></script>
+<link rel="stylesheet" href="./simready.css?v=1">
+<script src="./simready.js?v=1"></script>
 </head>
 <body data-screen="top">
 <header><a class="mark" href="../"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle cx="24" cy="24" r="20"/><ellipse cx="24" cy="24" rx="10" ry="20"/><path d="M4 24h40M24 4v40M8 12q16 11 32 0M8 36q16-11 32 0"/><path d="M40 1l1.8 5.2L47 8l-5.2 1.8L40 15l-1.8-5.2L33 8l5.2-1.8Z" fill="currentColor" stroke="#0c3026"/></svg><span>天问研究所</span></a>
@@ -17,14 +19,20 @@
 <section id="top" aria-labelledby="name">
  <img id="cover" class="landscape" hidden alt=""><video id="plume" class="landscape" loop muted playsinline preload="none" poster="/code-generated-world/cases/plates/12.webp" src="/code-generated-world/motion/12.mp4" aria-label="蜂鸟羽冠"></video>
  <div class="intro"><small>NANKONG　 /　 3D ATLAS</small>
- <h1 id="name">代码生成世界</h1><div class="sub">11,107 件三维素材</div><p>从一棵树的冠幅，到一座城的屋顶。</p>
+ <h1 id="name">代码生成世界</h1><div class="sub">14,392 件三维素材</div><p>从一棵树的冠幅，到一座城的屋顶。</p>
  <div class="buttons"><button class="primary" id="explore">全屏拖动　⛶</button><a class="more" href="#library">浏览图鉴　↓</a></div><div class="free-note"><span data-offer>限时免费 1 年</span><a id="collectionLink" hidden></a></div></div>
  <div class="byline"><div class="carousel"><div id="scenes" aria-label="首页场景"></div><button id="auto" aria-label="暂停轮播">Ⅱ</button></div><a class="credit" id="sceneLabel" href="#library"></a></div>
- <div class="directories" aria-label="专题索引"><a href="/world-building-atlas/"><span>01<i>↗</i></span><strong>建筑图鉴</strong></a><a href="?category=people#library" data-pick="people"><span>02<i>↘</i></span><strong>人物图鉴</strong></a><a href="/world-plant-atlas/"><span>03<i>↗</i></span><strong>植被图鉴</strong></a><a href="/world-vehicle-studio/"><span>04<i>↗</i></span><strong>车辆试色</strong></a><a href="#cases"><span>05<i>↘</i></span><strong>动态案例</strong></a></div>
+ <div class="directories" aria-label="专题索引"><a href="/world-building-atlas/"><span>01<i>↗</i></span><strong>建筑图鉴</strong></a><a href="?category=people#library" data-pick="people"><span>02<i>↘</i></span><strong>人物图鉴</strong></a><a href="/world-plant-atlas/"><span>03<i>↗</i></span><strong>植被图鉴</strong></a><a href="/world-vehicle-studio/"><span>04<i>↗</i></span><strong>车辆试色</strong></a><a class="sim-link" href="?source=nvidia#library" aria-label="英伟达 NVIDIA SimReady，3,285 件"><span>05<i>↘</i></span><strong>英伟达</strong></a><a href="#cases"><span>06<i>↘</i></span><strong>动态案例</strong></a></div>
 </section>
 <section id="library" aria-label="素材图鉴">
  <div class="heading"><h2>素材图鉴</h2><output id="count" aria-live="polite">读取中…</output>
  <div class="tools"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="名称、编号、学名或城市" aria-label="搜索素材"></label><select id="order" aria-label="排序" title="按网格三角面数降序，重复实例只计一次。面数用于衡量几何细节，不代表实测准确度。"><option value="">高精度优先</option><option value="number">按编号排序</option></select><button id="filter" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h6m4 0h8M1 14h9m4 0h5"/><circle cx="9" cy="6" r="2"/><circle cx="12" cy="14" r="2"/></svg>筛选<span></span></button><button id="clear">重置</button></div></div>
+ <div id="sim-filter" role="group" aria-label="NVIDIA SimReady 分类" hidden>
+<strong><i></i>NVIDIA SimReady</strong>
+<select id="family" aria-label="模型大类"></select>
+<select id="subtype" aria-label="模型子类"></select>
+<select id="display" aria-label="三维预览类型"></select>
+<a href="https://huggingface.co/datasets/nvidia/simready-assets" target="_blank" rel="noopener noreferrer">NVIDIA · CC BY 4.0 ↗</a></div>
  <p id="notice" role="status" hidden></p>
  <div id="grid"></div>
  <div class="foot"><a href="#top">↑ <span>回到</span>首页</a>
@@ -47,7 +55,7 @@
 <div class="bar"><h2 id="filter-title">筛选素材</h2><button id="cancel" aria-label="关闭筛选">关闭　×</button></div>
 <div class="fields"><h3>类别</h3><div class="row" id="categories" aria-label="按类别筛选"></div>
 <h3>场景</h3><div class="row" id="collections" aria-label="按场景筛选"></div>
-<div class="row selects"><select id="special" aria-label="按专题筛选"><option value="">全部专题</option><option value="atlas">万件专题</option><option value="Tallo">单株实测</option><option value="3DBAG">荷兰建筑</option><option value="people">真人实扫</option></select><select id="set" hidden aria-label="按用途筛选"></select><select id="place" hidden aria-label="按城市筛选"></select></div>
+<div class="row selects"><select id="special" aria-label="按专题筛选"><option value="">全部专题</option><option value="nvidia">NVIDIA SimReady</option><option value="atlas">万件专题</option><option value="Tallo">单株实测</option><option value="3DBAG">荷兰建筑</option><option value="people">真人实扫</option></select><select id="set" hidden aria-label="按用途筛选"></select><select id="place" hidden aria-label="按城市筛选"></select></div>
 <div class="buttons"><button id="reset">重置</button><button id="apply" class="primary">查看结果</button></div></div></dialog>
 <dialog id="detail" aria-labelledby="title">
 <div class="bar"><span id="number"></span><button id="open3d">全屏 GLB ⛶</button><button id="close" aria-label="关闭">关闭　×</button></div>

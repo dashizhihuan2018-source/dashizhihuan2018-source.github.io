@@ -65,8 +65,23 @@ export async function show(el,url,id,onMove){
  const box=new T.Box3().setFromObject(root,true),size=box.getSize(new T.Vector3());
  const k=4/Math.max(size.x,size.y,size.z);
  if(!Number.isFinite(k))throw Error('空模型');
+ const white=url.includes('/simready/geometry/');
+ render.toneMappingExposure=white ? .71:1.06;
+ if(white){
+  const parts=[];
+  root.traverse(o=>{if(o.isMesh)parts.push(o)});
+  for(const mesh of parts){
+   mesh.material.color.setHex(0xb7c3bd);
+   mesh.material.roughness=.63;
+   if(mesh.geometry.index?.count<360000){
+    const edge=new T.LineSegments(new T.EdgesGeometry(mesh.geometry,38),
+      new T.LineBasicMaterial({color:0x1b3633,transparent:true,opacity:.22,depthWrite:false}));
+    mesh.add(edge);
+   }
+  }
+ }
  model=new T.Group();model.add(root);root.position.sub(box.getCenter(new T.Vector3()));model.scale.setScalar(k);
  place=size.multiplyScalar(k*.5);
- frame=id==='tank'?[-4,1.7,4.6]:id.startsWith('JZ')?[.6,.59,1]:id.startsWith('RW')?[.08,.07,1]:id.startsWith('SM')?[.32,.14,1]:id.startsWith('CL')?[.9,.44,1]:[.62,.47,1];
+ frame=white?[1,.44,.56]:id==='tank'?[-4,1.7,4.6]:id.startsWith('JZ')?[.6,.59,1]:id.startsWith('RW')?[.08,.07,1]:id.startsWith('SM')?[.32,.14,1]:id.startsWith('CL')?[.9,.44,1]:[.62,.47,1];
  scene.add(model);fit();return true;
 }

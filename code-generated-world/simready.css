@@ -1,0 +1,40 @@
+/* Copyright © 2026 Nankong. 保留所有权利 */
+#sim-filter{display:flex;flex:none;min-width:0;align-items:center;gap:clamp(12px,1.6vw,28px);border-block:1px solid #d1dbcf;padding-block:9px;color:#12372c;font-size:14px}
+#sim-filter[hidden]{display:none}
+#sim-filter strong{font-weight:600;letter-spacing:.02em}
+#sim-filter strong i{display:inline-block;width:8px;height:8px;background:#7c9a30;border-radius:50%;margin-right:9px;vertical-align:2px}
+#sim-filter a{margin-left:auto;color:#536756;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#sim-filter select{color:inherit;background:transparent;border:0;border-left:1px solid #c9d4c7;padding:4px 8px;min-width:0;max-width:28%;font:inherit;cursor:pointer;text-overflow:ellipsis;appearance:auto}
+#sim-filter select:focus-visible{outline:2px solid #537450;outline-offset:2px}
+#sim-filter select:has(option:checked:not([value=""])){color:#305f27;font-weight:600}
+#grid .card[data-nv]:after,body.ended #grid .card[data-nv]:after{content:attr(data-nv) '　⛶';display:block;background:#173a30de;font:12px/1.25 "PingFang SC",sans-serif}
+#grid .card[data-nv] .still{background:#f0f1e9}
+#grid .card[data-nv] img{object-fit:contain;mix-blend-mode:normal}
+#grid .card[data-nv] .still img{padding:4px}
+#grid .card[data-nv] small{width:100%}
+#detail .nv-original{color:#fff8df;text-decoration:none;background:#0c3026;display:inline-flex;align-items:center;padding:8px 13px}
+#detail .panel dd{overflow-wrap:anywhere}
+#library:has(#sim-filter:not([hidden])){gap:clamp(8px,1.8vh,21px)}
+#top .directories{grid-template-columns:repeat(6,minmax(0,1fr))}
+#top .directories strong{white-space:nowrap}
+#top .directories .sim-link strong{color:#f7db95}
+@media(max-width:980px){
+ #sim-filter{gap:8px;font-size:13px}#sim-filter a{display:none}
+ #sim-filter strong{margin-right:auto}
+ #top .directories a{padding-inline:1vw}
+}
+@media(max-width:760px),(max-height:500px){
+ #sim-filter{display:grid;grid-template-columns:1fr 1.1fr .93fr;gap:1px;padding:4px 0;font-size:12px}
+ #sim-filter strong{display:none}#sim-filter select{width:100%;max-width:100%;padding:4px 2px}
+ #sim-filter select:first-of-type{border:0}
+ #top .directories strong{font-size:clamp(11px,3vw,16px)}
+ #top .directories a{padding-inline:0}
+ #grid .card[data-nv]:after{font-size:10px;top:5px;right:5px;padding:3px 5px}
+ #library:has(#sim-filter:not([hidden])){gap:8px}
+}
+@media(max-height:500px) and (min-width:600px){
+ #top .directories a{justify-content:center}
+ #top .directories strong{font-size:13px}
+ #sim-filter{padding-block:1px}
+ #library:has(#sim-filter:not([hidden])){gap:5px}
+}
