@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>住宅设计 App 交互教程 · 从一块地，到一把椅子</title>
+<meta name="description" content="跟随 12 幢住宅的实测样例学习强排、立面、街道、户型、家具、手动存版和改窗日照。用同机位对照看懂 300 毫米的变化。">
+<meta name="theme-color" content="#0b302a">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://dashizhihuan2018-source.github.io/housing-design/tutorial/">
+<meta property="og:title" content="住宅设计 App 交互教程 · 从一块地，到一把椅子">
+<meta property="og:description" content="从 12 幢住宅走进三楼 01 户。七章实测图解，跟着界面一步步操作。">
+<meta property="og:url" content="https://dashizhihuan2018-source.github.io/housing-design/tutorial/">
+<meta property="og:image" content="https://dashizhihuan2018-source.github.io/housing-design/tutorial/media/plate.webp">
+<link rel="stylesheet" href="./guide.css">
+<script defer src="./course.js"></script>
+<script defer src="./guide.js"></script>
+</head>
+<body id="top">
+<header>
+ <div class="wrap bar">
+  <a href="#top" class="brand"><img src="./mark.svg" width="39" height="39" alt="">住宅设计<span>交互教程</span></a>
+  <nav aria-label="主导航">
+   <button class="directory openIndex"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg>课程目录</button>
+   <a href="#versions" class="versionLink">版本对照</a>
+   <a class="appLink" href="https://housingdesign.maip.top/" target="_blank" rel="noopener">打开正式版 <span>↗</span></a>
+  </nav>
+ </div>
+</header>
+<main>
+ <section class="hero" aria-label="教程首页">
+  <div class="wrap cover">
+   <div class="scene">
+    <img alt="七层住宅与林荫路轴测插画，三层左侧亮窗标出本课位置" fetchpriority="high" src="./media/plate.webp" width="2100" height="1680">
+    <a class="target" href="#unit-1" aria-label="进入户型课，查看三层 01 户"><i></i><span>3 层 · 01 户　↗</span></a>
+   </div>
+   <div class="lead">
+    <div class="eyebrow"><i></i>住宅设计 APP　/　全流程图解</div>
+    <h1>从一块地，<br><em>到一把椅子</em></h1>
+    <p>从 12 幢住宅中选一幢，沿地块南侧布路。<br>走进三楼 01 户，挪一扇窗，把沙发换成单椅。</p>
+    <div class="calls">
+     <a id="start" class="gold" href="#layout-1">开始学习 <span>→</span></a>
+     <a href="#furniture-3" class="trial">跟练正式网页 <span>↘</span></a>
+    </div>
+    <div class="caption">主课使用 R6 试用版实测画面，<a href="#versions">查看版本差异</a></div>
+   </div>
+   <nav class="quick" aria-label="七章快捷入口">
+    <a href="#layout-1"><b>01</b>强排</a><a href="#facade-1"><b>02</b>立面</a><a href="#street-1"><b>03</b>街道</a><a href="#unit-1"><b>04</b>户型</a><a href="#furniture-1"><b>05</b>家具</a><a href="#save-1"><b>06</b>手动存版</a><a href="#sun-1"><b>07</b>改窗日照</a>
+   </nav>
+  </div>
+ </section>
+ <section id="reader" class="wrap" aria-label="分步教程">
+  <noscript>请启用 JavaScript 查看分步图解。下方版本对照列出了正式网页的跟练路径。</noscript>
+  <nav id="rail" aria-label="切换章节"></nav>
+  <div class="row breadcrumb"><button class="openIndex" id="location"></button><button id="copy">复制本步链接</button></div>
+  <div class="lesson">
+   <div id="stage"></div>
+   <article>
+    <div id="label"></div>
+    <h2 id="title" tabindex="-1"></h2>
+    <div id="instructions"></div>
+    <div id="check"></div>
+    <div id="extra"></div>
+    <nav class="row actions" aria-label="步骤翻页"><a id="prev"></a><a id="next"></a></nav>
+   </article>
+  </div>
+  <nav id="steps" aria-label="本章步骤"></nav>
+  <p class="advice">学习记录仅存在此浏览器。图中操作请在对应版本中完成，教程不会读取或修改你的项目。</p>
+ </section>
+ <section id="versions">
+  <div class="wrap">
+   <div class="eyebrow"><i></i>动手之前</div>
+   <h2>找到你正在用的版本</h2>
+   <div class="versionRows">
+    <div><h3>正式网页<small>1.2.1-101</small></h3><p>可跟练强排、选层分户、家具与存版。从「宁波长丰二村」选拟建 16 幢、4 层，进「户型生成 → 户型库 → G2」试放家具。访客练习请在同一浏览器重开。</p><a href="#furniture-3">跟练家具替换 →</a></div>
+    <div><h3>Mac 应用<small>1.2.1-111 历史对照</small></h3><p>从「楼栋属性」选择样板间楼层，点「户型生成」。普通项目可用 ⌘S 存版。本机版本和网页版本各自更新，项目记录分开保存。</p><a href="#save-1">学习手动存版 →</a></div>
+    <div><h3>全流程 R6<small>1.2.1-104 独立试用</small></h3><p>主课的五项设计入口、沿边布路、墙门窗拖动和逐户窗位联动在这套样例中演示。已有试用版可从「项目中心 → 住宅设计 · 全流程样例」打开，先看三份手动版本。也可直接在本站读图。</p><a href="#layout-1">从强排开始 →</a></div>
+    <div><h3>Mac 日照窗位<small>1.2.1-113 候选</small></h3><p>在支持的板式户型里，点「户型生成 → 日照窗位」，输入窗中心距本户左边界的毫米数。应用本户后，在「楼栋属性」复核当前日照。该流程已在候选包验证，正式网页 101、Mac 111 / 112 及原 R6 均无此入口。墙和门的直接拖动仅在 R6 演示。</p><a href="#sun-2">查看验证流程 →</a></div>
+   </div>
+   <p class="stamp">以上按 2026 年 12 月 30 日核对的版本编写。<a href="https://housingdesign.maip.top/release.json" target="_blank" rel="noopener">查看正式网页当前版本 ↗</a></p>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap row"><span>Copyright © 2026 Nankong. 保留所有权利</span><a href="#top">回到顶部 ↑</a></div></footer>
+<dialog id="catalog" aria-labelledby="indexTitle">
+ <div class="row dialogBar"><h2 id="indexTitle">课程目录</h2><button class="close" aria-label="关闭目录">×</button></div>
+ <div class="search"><input type="search" placeholder="查找步骤，如「移窗」「存版本」" aria-label="查找步骤" autocomplete="off"><button id="clear">清空</button></div>
+ <div id="results"></div>
+ <div class="row indexFoot"><a href="#versions">版本对照</a><a href="https://housingdesign.maip.top/" target="_blank" rel="noopener">打开正式网页 ↗</a></div>
+</dialog>
+<dialog id="zoom" aria-labelledby="zoomTitle">
+ <div class="row dialogBar"><span id="zoomTitle"></span><div class="zoomTools"><button id="minus" aria-label="缩小">−</button><button id="fit">适应</button><button id="plus" aria-label="放大">＋</button><button class="close" aria-label="关闭大图">×</button></div></div>
+ <div id="pane" tabindex="0" aria-label="可滚动查看大图"></div>
+</dialog>
+<div id="status" role="status"></div>
+</body>
+</html>
