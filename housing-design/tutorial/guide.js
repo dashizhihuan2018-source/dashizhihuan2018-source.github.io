@@ -23,7 +23,7 @@ function pageLink(sel,target,label){
 }
 function tag(s){
  if(s.id==='furniture-3')return '正式网页 · 101'
- if(s.id==='sun-2')return 'Mac 113 候选 · 教学示意'
+ if(s.id==='sun-2')return 'Mac 113 本机版 · 教学示意'
  if(s.id==='sun-3')return '专项验证 · 逐户复核'
  if(s.id==='sun-4')return '独立复算 · 设计筛选'
  return '全流程 R6 · 独立试用'
