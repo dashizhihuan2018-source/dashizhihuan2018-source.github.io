@@ -241,3 +241,74 @@ footer a{color:var(--gold)}
  .intro{padding-top:15px}
  .actions{margin-top:15px}
 }
+h1{font:600 clamp(40px,4.48vw,78px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.045em;white-space:nowrap;margin:.38em 0 .42em}
+h1 em{font-weight:400;font-style:normal;font-size:.78em}
+.eyebrow{letter-spacing:.08em}
+.intro p{font-size:clamp(15px,1.24vw,21px)}
+.lanes{margin:44px 0 34px}
+.lanes article,.lanehead{display:grid;grid-template-columns:15fr 42fr 43fr;gap:3%;border-bottom:1px solid var(--rule);padding:24px 2%}
+.lanehead{font-size:16px;background:#113e34;color:#f4dda4;border-radius:6px 6px 0 0;padding-block:14px}
+.lanes h3{font-size:21px;margin:4px 0}
+.lanes p{margin:0}
+.lesson{max-width:1000px}
+.equation{border-left:3px solid #cdb06c;margin-top:18px;background:#efece0;padding:15px 20px;font-weight:600}
+details{max-width:1000px}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:38px;align-items:start}
+.review-grid p{margin:12px 0}
+.review-demo{background:#f3f3e9;padding:clamp(20px,3.2vw,45px);border-radius:8px}
+.review-demo small{color:#78602b}
+.review-demo td,.review-demo th{font:inherit;font-size:15px}
+.review-demo button{font-size:15px;min-height:44px}
+#verdict{font-size:14px;margin:16px 0 0}
+.issue{font-weight:700!important;color:#a5431d}
+.takeaway{border-top:1px solid var(--rule);padding-top:15px}
+#turn{margin:24px 0 0;width:100%;accent-color:#11624d;height:32px}
+.examples{margin:26px 0 19px}
+.examples div{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--rule)}
+.examples b{font-size:15px;margin-right:auto}
+.examples span{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:39px;aspect-ratio:1}
+.examples i{background:#dfe7e0;border-radius:1px}
+.examples i.on{background:#1b6a56}
+.examples div:last-child .on{background:#ac7a26}
+#mean{font-family:var(--mono);font-size:clamp(28px,3.8vw,58px)}
+#formula{min-height:0}
+#loss{font-size:14px;color:#c3dbcf;margin-top:6px}
+#accepted{white-space:nowrap;margin-left:6px}
+.expected pre{font-size:clamp(13px,1.02vw,16px);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1150px){.wide{display:none}.intro p{max-width:23em}.lanehead{font-size:15px}}
+@media(max-width:940px){
+ h1{font-size:clamp(38px,8.4vw,75px)}
+ .wide{display:block}.intro p{max-width:none}
+ .review-grid{grid-template-columns:1fr;gap:20px}
+ .intro{padding-top:3vh}
+ .lanehead{display:none}
+ .lanes{margin:32px 0}
+ .lanes article{display:block;padding:20px 0;border-top:1px solid var(--rule);border-bottom:0}
+ .lanes h3{margin:0 0 16px}
+ .lanes p+p{margin-top:16px}
+ .lanes p:before{display:block;color:#926820;font:600 14px/1.8 var(--mono)}
+ .lanes p:first-of-type:before{content:"Mac · 总控与 MPS"}
+ .lanes p:last-of-type:before{content:"Windows · RTX 5090"}
+}
+@media(max-width:600px){
+ h1{font-size:10.4vw;letter-spacing:-.038em}
+ .intro p{font-size:clamp(12px,3.48vw,16px)}
+ .intro{padding-top:4svh}
+ .actions{gap:14px}
+ .actions .primary{padding-inline:13px}
+ .lanes article,.review-grid,.lesson{font-size:15px}
+ .review-demo{padding:16px}
+ .review-demo td,.review-demo th{font-size:13px}
+ .examples div{gap:8px}
+ .examples span{width:29px}
+ .examples b{font-size:13px}
+ .bench-head{font-size:15px}
+ #formula{font-size:13px}
+ .expected pre{font-size:clamp(11.3px,3.15vw,14px)}
+ .result .bench-head{flex-wrap:wrap}
+}
+@media(max-height:540px) and (min-width:660px){
+ h1{font-size:4.9vw;margin:8px 0 10px}
+ .intro p{font-size:12px;line-height:1.7}
+ .intro{padding:10px 0}
+}

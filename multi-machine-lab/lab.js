@@ -53,106 +53,151 @@ async function copyCode() {
 }
 all('.copy').forEach(button => { button.onclick = copyCode; });
 
-const values = Array.from({length:12}, (_,i) => i+1);
-const sum = xs => xs.reduce((s,x) => s+x,0);
-const cases = all('[data-mode]');
-let mode = 'ok', tick = 0, events = [], parts;
-function packet(key, attempt = 1, error = 0) {
-  return {key, attempt, count:parts[key].length, total:sum(parts[key])+error};
-}
-function scenario() {
-  const a = packet('A'), b = packet('B');
-  const flows = {
-    ok: [a, b],
-    retry: [a, a, {retry:true}, b, packet('B',2)],
-    lost: [a, {timeout:true}],
-    bad: [a, packet('B',1,1)]
-  };
-  const active = {A:1,B:1}, accepted = new Map();
-  return flows[mode].map(p => {
-    let message, problem;
-    if (p.retry) {
-      active.B++;
-      message = '查明 B 的尝试 1 已失效，重试一次';
-    } else if (p.timeout) {
-      message = '等不到 B，停止本轮汇总';
-      problem = '缺少 B 的结果。只查原任务，保留上次通过验收的版本。';
-    } else if (p.attempt !== active[p.key]) {
-      message = 'B 的尝试 1 迟到，已过期';
-    } else if (accepted.has(p.key)) {
-      message = 'A 重复返回，不再计数';
-    } else if (p.total !== sum(parts[p.key]) || p.count !== parts[p.key].length) {
-      message = 'B 交回 ' + p.total + '，复算应为 ' + sum(parts.B);
-      problem = 'B 的小计与基准不符。隔离这份结果，保留上次通过验收的版本。';
-    } else {
-      accepted.set(p.key,p);
-      message = p.key + ' 的尝试 ' + p.attempt + ' 通过，采纳小计 ' + p.total;
+const toy = [
+  [['010010010',-1],['111001010',1]],
+  [['110010010',-1],['111001001',1],['111010100',1]],
+  [['010010011',-1],['111001100',1]]
+];
+const titles = ['Mac · 本地分片','5090 · 远端分片','Mac · 留出测试'];
+toy.forEach((part,i)=>{
+  const line = document.createElement('div');
+  const title = document.createElement('b');
+  title.textContent=titles[i];
+  line.append(title);
+  part.forEach(([pixels,label])=>{
+    const glyph=document.createElement('span');
+    glyph.setAttribute('role','img');
+    glyph.setAttribute('aria-label','合成点阵数字'+(label===1 ? '7' : '1'));
+    for (const bit of pixels){
+      const dot=document.createElement('i');
+      if (bit==='1') dot.className='on';
+      glyph.append(dot);
     }
-    return {message,problem,snapshot:[...accepted.values()]};
+    line.append(glyph);
   });
+  $('samples').append(line);
+});
+const value = n => (n>=0 ? '+' : '')+n.toFixed(4);
+function score(w,x) {
+  return w.reduce((s,v,i)=>s+v*Number(x[i]),0);
+}
+function update(start,part) {
+  return part.reduce((w,[x,y])=>{
+    const err=y-score(w,x);
+    return w.map((v,i)=>v+0.1*err*Number(x[i]));
+  },start);
+}
+const rounds=[];
+let w=Array(9).fill(0);
+for(let i=1;i<=3;i++){
+  const mac=update(w,toy[0]), gpu=update(w,toy[1]);
+  const merged=mac.map((v,j)=>(v*toy[0].length+gpu[j]*toy[1].length)/(toy[0].length+toy[1].length));
+  const loss=toy[2].reduce((s,[x,y])=>s+(score(merged,x)-y)**2,0)/toy[2].length;
+  rounds.push({start:w[0],mac:mac[0],gpu:gpu[0],merged:merged[0],loss});
+  w=merged;
+}
+let mode='normal', tick=0, events=[];
+function story(n) {
+  const r=rounds[n-1];
+  const seq=[
+    ['Mac 下发同版参数，起点 '+value(r.start),0],
+    ['Mac 本地片完成，左上角 '+value(r.mac),1]
+  ];
+  if(n===2){
+    if(mode==='stale')return [...seq,['5090 返回第 1 轮的旧结果，拒绝合并',1,'stop']];
+    if(mode==='missing')return [...seq,['未收到 5090 的更新，按原任务 ID 查收',1,'stop']];
+    if(mode==='retry')seq.push(['Mac 本地片重复到达，只保留一份',1],['确认远端旧尝试失效，只重试远端片',1],['5090 旧尝试迟到，忽略',1]);
+  }
+  seq.push(['5090 '+(n===2 && mode==='retry'?'重试':'更新')+'通过，左上角 '+value(r.gpu),2],['Mac 加权合并全部参数，独立测试',2,'done']);
+  return seq;
 }
 function show(i) {
-  tick = i;
-  const {snapshot,problem} = events[i];
-  const ok = snapshot.length === 2;
-  $('accepted').textContent = '已采纳 ' + snapshot.length + ' / 2 片';
-  $('mean').textContent = ok ? sum(snapshot.map(p=>p.total))/sum(snapshot.map(p=>p.count)) : problem ? '停止汇总' : '等待 B';
-  $('mobile-status').textContent = ok ? '加权均值 6.5' : $('mean').textContent;
-  $('formula').textContent = ok
-    ? '(' + snapshot.map(p=>p.total).join(' + ') + ') ÷ (' + snapshot.map(p=>p.count).join(' + ') + ') = 6.5，与单机基准一致。'
-    : problem || '目前只有 A 通过。收齐两片后才能计算总体均值。';
-  [...$('track').children].forEach((b,j) => {
+  tick=i;
+  const n=Number($('turn').value),r=rounds[n-1];
+  const [,count,state]=events[i];
+  const done=state==='done', stopped=state==='stop';
+  $('accepted').textContent='已收 '+count+'/2';
+  $('mean').textContent=done ? value(r.merged) : stopped ? '暂停合并' : '待合并';
+  $('mobile-status').textContent=done ? '合并值 '+value(r.merged) : $('mean').textContent;
+  $('formula').textContent=done
+    ? '('+r.mac.toFixed(4)+' × 2 + '+r.gpu.toFixed(4)+' × 3) ÷ 5'
+    : stopped ? '保留第 1 轮的 '+value(r.start)+'，不启动第 3 轮。'
+    : count===2 ? '两片都已通过，下一步按各片样本数逐项合并。' : '从 '+value(r.start)+' 起步，等待本轮两份有效更新。';
+  $('loss').textContent=done?'合成测试误差 '+r.loss.toFixed(4)+' · 显示值已四舍五入':stopped?'切换至正常联训或重试，比较结果。':'';
+  [...$('track').children].forEach((b,j)=>{
     b.classList.toggle('pending',j>i);
-    if (j === i) b.setAttribute('aria-current','step');
+    if(j===i)b.setAttribute('aria-current','step');
     else b.removeAttribute('aria-current');
   });
-  $('step').textContent = (i+1) + ' / ' + events.length;
-  $('prev').disabled = !i;
-  $('next').disabled = i === events.length-1;
+  $('step').textContent=(i+1)+' / '+events.length;
+  $('prev').disabled=i===0;
+  $('next').disabled=i===events.length-1;
 }
-function calculate() {
-  const cut = Number($('cut').value);
-  parts = {A:values.slice(0,cut),B:values.slice(cut)};
-  $('cells').replaceChildren(...values.map(n => {
-    const cell = document.createElement('span');
-    cell.textContent = n;
-    if (n > cut) cell.className = 'b';
-    return cell;
-  }));
-  $('left').textContent = 'A · ' + cut + ' 个数';
-  $('right').textContent = 'B · ' + (12-cut) + ' 个数';
-  $('cut').setAttribute('aria-valuetext','A 分到 '+cut+' 个，B 分到 '+(12-cut)+' 个');
-  $('parts').replaceChildren(...Object.entries(parts).map(([key,xs])=>{
-    const row = document.createElement('tr');
-    [key,xs.length,sum(xs),sum(xs)/xs.length].forEach((v,k) => {
-      const cell = document.createElement(k ? 'td' : 'th');
-      if (!k) cell.scope='row';
-      cell.textContent = v;
-      row.append(cell);
-    });
-    return row;
-  }));
-  const a = sum(parts.A)/cut, b = sum(parts.B)/(12-cut);
-  $('tip').textContent = '直接平均两片均值，(' + a + ' + ' + b + ') ÷ 2 = ' + (a+b)/2 +
-    (cut === 6 ? '。两片一样大，恰好与加权结果相同。' : '。两片大小不同，应按各片数量加权。');
-  cases.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.mode === mode)));
-  events = scenario();
-  $('track').replaceChildren(...events.map(({message},i) => {
-    const b = document.createElement('button'), n = document.createElement('b');
-    n.textContent = String(i+1).padStart(2,'0');
-    b.type = 'button';
-    b.append(n,message);
-    b.onclick = () => show(i);
+function calculate(){
+  const n=Number($('turn').value);
+  $('round').textContent=n;
+  $('turn').setAttribute('aria-valuetext','第 '+n+' 轮');
+  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  events=story(n);
+  $('track').replaceChildren(...events.map(([text],i)=>{
+    const b=document.createElement('button'),num=document.createElement('b');
+    num.textContent=String(i+1).padStart(2,'0');
+    b.type='button';
+    b.append(num,text);
+    b.onclick=()=>show(i);
     return b;
   }));
   show(events.length-1);
 }
-cases.forEach(b=> { b.onclick=()=>{mode=b.dataset.mode;calculate();}; });
+function choose(name) {
+  mode=name;
+  const stopped=mode==='stale'||mode==='missing';
+  $('turn').max=stopped?2:3;
+  $('turn').value=2;
+  document.querySelector('.split-labels span:last-child').hidden=stopped;
+  $('tip').textContent=stopped?'第 2 轮缺少有效更新，无法进入第 3 轮。可以拖回第 1 轮看上次通过的模型。':'每行是一组独立点阵。测试点阵始终留在 Mac，不参加训练。异常场景从第 2 轮开始。';
+  calculate();
+}
+all('[data-mode]').forEach(b=>{ b.onclick=()=>choose(b.dataset.mode); });
 $('prev').onclick=()=>show(tick-1);
 $('next').onclick=()=>show(tick+1);
-$('cut').oninput=calculate;
-$('reset').onclick=()=>{mode='ok';$('cut').value=4;calculate();};
-calculate();
-$('static-lab').hidden = true;
-document.querySelector('.interactive').hidden = false;
+$('turn').oninput=calculate;
+$('reset').onclick=()=>choose('normal');
+choose('normal');
+$('static-lab').hidden=true;
+document.querySelector('.interactive').hidden=false;
+const items=[['杉',0,['内含']],['竹',2,['明显']],['榆',13,['内含','明显']]];
+let revised=false;
+function review(){
+  const problems=[];
+  $('review-rows').replaceChildren(...items.map(([key,pct,tags])=>{
+    const expected=pct===0?'内含':pct<5?'轻微':'明显';
+    const answers=revised && key!=='杉' ? [key==='竹'?'轻微':'明显'] : tags;
+    const verdict=answers.length!==1?'重复':answers[0]!==expected?'错分':'通过';
+    if(verdict!=='通过')problems.push(key);
+    const row=document.createElement('tr');
+    [key,pct+'%',answers.join('、'),verdict].forEach((text,j)=>{
+      const cell=document.createElement(j?'td':'th');
+      cell.textContent=text;
+      if(j===3 && verdict!=='通过') cell.className='issue';
+      row.append(cell);
+    });
+    return row;
+  }));
+  $('verdict').textContent=problems.length?'保留「杉」，只复核「'+problems.join('」和「')+'」。':'复核通过。「杉」未重算，「竹」改为轻微，「榆」只保留明显。';
+  $('patch').textContent=revised?'回看首轮建议':'只复核异常项';
+}
+$('patch').onclick=()=>{revised=!revised;review();};
+$('patch').hidden=false;
+review();
 position();
+// Keep a freshly opened chapter clear of the fixed header after the examples render.
+window.addEventListener('pageshow',e=>{
+  if(e.persisted || !location.hash) return;
+  const section=$(location.hash.slice(1));
+  if (!section) return;
+  requestAnimationFrame(()=>{
+    const y=section.getBoundingClientRect().top;
+    if (y>=-8 && y<header.offsetHeight-1) section.scrollIntoView({block:'start'});
+  });
+});

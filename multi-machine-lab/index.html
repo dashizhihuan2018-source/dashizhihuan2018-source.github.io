@@ -4,193 +4,218 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#082b26">
-<meta name="description" content="用 12 个数理解多机协同。拖动分片，模拟重试、重复与迟到，核对加权均值，一键复制独立的 Python 示例。">
+<meta name="description" content="Mac 和 RTX 5090 如何协同训练手写数字模型，又如何分工复核三维构件。按实际过程拆解，用合成点阵重放训练并复制 Python 示例。">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>多机协同 · 分布式算法实验室</title>
+<title>Mac × RTX 5090 双机协同实战 · 算法实验室</title>
 <link rel="canonical" href="https://dashizhihuan2018-source.github.io/multi-machine-lab/">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css">
-<script defer src="./lab.js"></script>
+<link rel="stylesheet" href="./site.css?v=mac2">
+<script defer src="./lab.js?v=mac2"></script>
 </head>
 <body>
-<a href="#lab" class="skip">跳到实验</a>
+<a href="#notes" class="skip">跳到双机训练</a>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#home"><img src="./mark.svg" alt="" width="34" height="34">算法实验室</a>
     <button type="button" id="menu" aria-expanded="false" aria-controls="nav">目录 <span></span></button>
-    <nav id="nav" aria-label="章节"><a href="#home" aria-current="location">首页</a><a href="#lab">交互实验</a><a href="#notes">实战笔记</a><a href="#code">示例代码</a><a href="#check">验收与回退</a></nav>
+    <nav id="nav" aria-label="章节"><a href="#home" aria-current="location">首页</a><a href="#notes">双机训练</a><a href="#review">构件复核</a><a href="#lab">训练模拟</a><a href="#code">示例代码</a><a href="#check">验收与回退</a></nav>
   </div>
 </header>
 <main>
 <section id="home" class="night">
   <div class="wrap cover">
     <div class="intro">
-      <div class="eyebrow"><i></i>分布式算法<span>/</span> LAB 01</div>
-      <h1>多机协同</h1>
-      <p>把 12 个数分给两台机器，怎么算出正确的均值？<br class="wide">拖动分片，试试重复和迟到的结果该怎么处理。</p>
+      <div class="eyebrow"><i></i>多机协同手记<span>/</span>MPS × CUDA</div>
+      <h1>Mac <em>×</em> RTX 5090</h1>
+      <p>训练手写数字模型时，两台机器各算一片，<br class="wide">Mac 还负责合并和验收。<br>复核三维构件时，Mac 算几何，5090 做分组。</p>
       <div class="actions">
-        <a href="#lab" class="primary">开始实验 <span aria-hidden="true">→</span></a>
+        <a href="#notes" class="primary">看双机分工 <span aria-hidden="true">↓</span></a>
         <button type="button" class="copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg><span>复制 Python 示例</span></button>
       </div>
     </div>
-    <div class="hero-art"><img src="./flow.svg" alt="12 个方块分给计算节点 A 和 B，两个节点的结果流向同一个汇总点。" width="800" height="630"></div>
+    <div class="hero-art"><img src="./flow.svg?v=mac2" alt="Mac 准备分片并下发同版模型。Mac 的 MPS 和 Windows 上的 RTX 5090 分别训练，Mac 收齐两份参数后加权合并。" width="800" height="630"></div>
     <div class="quick">
-      <a href="#lab"><small>01</small>交互实验</a>
-      <a href="#notes"><small>02</small>实战笔记</a>
-      <a href="#code"><small>03</small>示例代码</a>
-      <a href="#check"><small>04</small>验收与回退</a>
+      <a href="#notes"><small>01</small>双机训练</a>
+      <a href="#review"><small>02</small>构件复核</a>
+      <a href="#lab"><small>03</small>训练模拟</a>
+      <a href="#code"><small>04</small>示例代码</a>
+    </div>
+  </div>
+</section>
+<section id="notes" class="paper section">
+  <div class="wrap">
+    <div class="label">01 <i></i> 手写数字识别 · 实际流程</div>
+    <h2>Mac 既当总控，也参加训练</h2>
+    <p class="lead">这次双机联训用的是公开手写数字数据集。Mac 上有两个角色，协调程序管整轮进度，本地训练程序用 Apple 的 MPS 做计算。另一片交给 Windows 上的 RTX 5090，用原生 CUDA 内核计算。两端各保留一份模型，各自使用本机内存或显存。</p>
+    <div class="lanes">
+      <div class="lanehead"><span>阶段</span><b>Mac · 总控与 MPS</b><b>Windows · RTX 5090</b></div>
+      <article><h3>准备数据</h3><p>按数字类别分层抽样，先留出独立测试集，再把训练样本分成互不重叠的两片。Mac 留一片，发给 5090 的只有另一片训练数据。</p><p>加载自己的分片，核对样本数和内容摘要，返回加载确认。分片只在开头传一次，随后留在本端复用。</p></article>
+      <article><h3>开始本轮</h3><p>给两端同一份起始参数。Mac 还为 5090 生成本轮样本顺序，让后续 CPU 复算能重放同样的批次。</p><p>核对任务 ID、轮次、起始参数摘要和样本顺序。检查通过后，把模型、分片和顺序装入显存。</p></article>
+      <article><h3>各自更新</h3><p>本地训练程序用 PyTorch 在 MPS 上分批做前向计算、反向传播和参数更新。总控等本地与远端都返回。</p><p>CUDA 内核按指定顺序完成本地训练。交回整套更新后的参数，同时报告样本数、更新步数、损失和显存使用情况。</p></article>
+      <article><h3>合并与续训</h3><p>核验两端是否从同一版出发，按各片样本数逐项加权合并。保存两端各自的更新和合并版，用留出的测试集评估。</p><p>等待 Mac 发来合并版。下一轮从合并版重新起步，不能沿用自己上轮结束时的私有副本。</p></article>
+    </div>
+    <div class="lesson">
+      <h3>跨机器传的是模型参数</h3>
+      <p>每个小批次的梯度只在本机用于更新参数。到一轮结束，Mac 才把两套参数按样本数合成一套。即使 5090 先交卷，它在合并时所占的比例也只取决于本片样本数。同步训练要等较晚的一端，要判断提速与否，还得计入传输、等待和验收时间。</p>
+      <p class="equation">合并参数 = (Mac 参数 × 本地样本数 + 5090 参数 × 远端样本数) ÷ 训练样本总数</p>
+    </div>
+    <details><summary>两端用不同计算后端，怎么检查有没有算偏？</summary><p>先核对参与计算的设备、分片和步数，再用 CPU 逐轮复算。每次都取当轮存档的起始参数、同一片数据和同样的样本顺序，比较参数变化的方向和相对误差。若从上一轮 CPU 自算的模型接着跑，误差就会累积，很难定位哪一轮出现了偏差。CPU 复算检查数值一致性，设备参与情况另看运行记录。</p></details>
+    <p class="fine">实测范围为一次独立的双机联训。后续单独交给 5090 的训练只算一片。我们没有做同条件单机测速，因此这里不报告加速比。下文所有样本、比例和成绩均为教学合成值。</p>
+  </div>
+</section>
+<section id="review" class="section">
+  <div class="wrap">
+    <div class="label">02 <i></i> 三维构件复核 · 实际流程</div>
+    <h2>几何由 Mac 算，5090 给分组建议</h2>
+    <p class="lead">这次需要判断构件是完全藏在主体内，还是有一部分伸到外面。Mac 先做双精度几何检查和布尔分离，算出外露体积占比，再打乱顺序，用临时编号替代原名。交给 5090 做推理的只有编号和比例，原模型留在 Mac。</p>
+    <div class="review-grid">
+      <div>
+        <h3>为什么还要逐件核对？</h3>
+        <p>首轮建议里，有构件分错了组，还有同一个编号落在了不同组。Mac 按原清单逐件查漏、查重，再用未舍入的体积、面和距离核实分组。通过的项保留，只把有疑问的项送回去重查。</p>
+        <p>复核结果用来编排查看图层，是否修改模型由 Mac 端另行判断。这次能确认 5090 参与了分组推理，没有证据表明它做了双精度几何复算。</p>
+        <p class="takeaway"><b>复盘</b>　如果只是按固定阈值分组，直接用程序判断就够了。让模型参与归类时，编号的唯一性和几何边界仍应由程序把关。</p>
+      </div>
+      <div class="review-demo">
+        <small>动手复核 · 合成构件</small>
+        <p>本例设定外露为零归「内含」，大于零且低于 5% 归「轻微」，其余归「明显」。这个阈值仅用于演示。</p>
+        <table><caption class="sr">合成构件分组核验</caption>
+        <thead><tr><th>代号</th><th>外露</th><th>分组建议</th><th>Mac 核查</th></tr></thead>
+        <tbody id="review-rows"><tr><th>杉</th><td>0%</td><td>内含</td><td>通过</td></tr><tr><th>竹</th><td>2%</td><td>明显</td><td>错分</td></tr><tr><th>榆</th><td>13%</td><td>内含、明显</td><td>重复</td></tr></tbody></table>
+        <button type="button" class="primary" id="patch" hidden>只复核异常项</button>
+        <p id="verdict" role="status">保留「杉」，只复核「竹」和「榆」。</p>
+      </div>
     </div>
   </div>
 </section>
 <section id="lab" class="paper section">
   <div class="wrap">
-    <div class="label">01 <i></i> 交互实验 · 合成数据</div>
-    <h2>改变分片，均值会变吗？</h2>
-    <p class="lead">从 1 加到 12，总和是 78，均值是 6.5。移动分界线，再换一个返回场景，看看哪一步会算错。</p>
-    <noscript><p>互动需要 JavaScript。你仍可阅读下方笔记，手动复制 Python 示例。</p></noscript>
+    <div class="label">03 <i></i> 动手训练 · 全部数值为合成示例</div>
+    <h2>跟着一个参数走完三轮</h2>
+    <p class="lead">把手写数字简化成 3 × 3 点阵，用一个线性模型区分「1」和「7」。每格对应一个参数。下面跟踪左上角那一格，看两端怎样从同一个值出发，再回到同一份合并模型。</p>
     <div class="interactive" hidden>
-      <div class="cases" role="group" aria-label="返回场景">
-        <button type="button" data-mode="ok" aria-pressed="true">正常返回</button>
-        <button type="button" data-mode="retry" aria-pressed="false">重复与迟到</button>
-        <button type="button" data-mode="lost" aria-pressed="false">缺少一片</button>
-        <button type="button" data-mode="bad" aria-pressed="false">结果有误</button>
+      <div class="cases" role="group" aria-label="模拟第二轮结果">
+        <button type="button" data-mode="normal" aria-pressed="true">正常联训</button>
+        <button type="button" data-mode="retry" aria-pressed="false">重复与重试</button>
+        <button type="button" data-mode="stale" aria-pressed="false">旧轮迟到</button>
+        <button type="button" data-mode="missing" aria-pressed="false">缺少回传</button>
       </div>
       <div class="bench">
         <div class="partition">
-          <div class="bench-head"><label for="cut">分片位置</label><button class="reset" type="button" id="reset">↺ 恢复默认</button></div>
-          <div id="cells" aria-hidden="true"></div>
-          <input id="cut" type="range" min="1" max="11" value="4" aria-describedby="tip">
-          <div class="split-labels"><span id="left"></span><span id="right"></span></div>
-          <a class="jump" href="#result"><span id="mobile-status"></span>查看过程 ↓</a>
-          <table><caption class="sr">两个节点各自的计算结果，尚未验收</caption>
-            <thead><tr><th>分片</th><th>数量</th><th>小计</th><th>均值</th></tr></thead>
-            <tbody id="parts"></tbody>
-          </table>
-          <p id="tip" class="hint"></p>
+          <div class="bench-head"><label for="turn">查看第 <span id="round">2</span> 轮</label><button class="reset" type="button" id="reset">↺ 恢复默认</button></div>
+          <input id="turn" type="range" min="1" max="3" value="2" aria-describedby="tip">
+          <div class="split-labels"><span>第 1 轮</span><span>第 2 轮</span><span>第 3 轮</span></div>
+          <a class="jump" href="#result"><span id="mobile-status"></span>看合并过程 ↓</a>
+          <div class="examples" id="samples"></div>
+          <p id="tip" class="hint">模型只用两片训练数据更新参数，测试点阵始终留在 Mac。异常场景从第 2 轮开始。</p>
         </div>
         <div class="night result" id="result" tabindex="-1">
-          <div class="bench-head"><span>汇总结果</span><span id="accepted"></span></div>
-          <div role="status" aria-atomic="true">
-            <div id="mean"></div><p id="formula"></p>
-          </div>
+          <div class="bench-head"><span>Mac · 合并后的左上角参数</span><span id="accepted"></span></div>
+          <div role="status" aria-atomic="true"><div id="mean"></div><p id="formula"></p><p id="loss"></p></div>
           <div id="track" class="track" aria-label="结果处理过程"></div>
           <div class="stepper"><button id="prev" type="button">← 上一步</button><span id="step"></span><button id="next" type="button">下一步 →</button></div>
         </div>
       </div>
-      <p class="fine">本页只在浏览器内模拟。表格显示两片应算出的值，汇总区只采纳通过检查的结果。点击任一步可回看当时的状态。</p>
     </div>
-    <p id="static-lab">例如，前 4 个数的均值是 2.5，后 8 个数的均值是 8.5。直接平均得到 5.5。还原两片小计再除以总数，才得到 (10 + 68) ÷ 12 = 6.5。</p>
-  </div>
-</section>
-<section id="notes" class="section">
-  <div class="wrap">
-    <div class="label">02 <i></i> 实战笔记</div>
-    <h2>一轮计算，三处容易出错</h2>
-    <p class="lead">以下经验来自异构双机训练和分项复核。上面的求均值实验只演示汇总规则，无法用来推算训练速度或精度。</p>
-    <div class="articles">
-      <article>
-        <small>01 / 分工</small><h3>谁算，谁验？</h3>
-        <p>让协调端保留原始输入、分片清单和独立测试集。两个计算端用各自的加速器处理本片，协调端也可以兼任其中一个计算端。</p>
-        <p>我们在训练前核对设备和输入，训练后检查计算步数、数值范围和资源使用记录。只看节点在线，无法确定这次计算由谁完成。</p>
-        <details><summary>改进建议 · 分片多大合适</summary><p>先用小批量记录计算、传输和等待用时。若总要等同一端，下一轮可给它少分一些。切分前检查样本分布，保留单机对照，按整轮耗时比较。</p></details>
-      </article>
-      <article>
-        <small>02 / 汇总</small><h3>每片各占一半吗？</h3>
-        <p>每轮从同一版参数出发，两端各自更新。协调端先检查轮次和初始参数摘要，再按各片样本数加权合并，下一轮用这份合并结果起步。</p>
-        <p>用数字举例，4 个样本的均值为 2.5，8 个样本的均值为 8.5。前一片只占三分之一，直接给一半权重，会把结果拉低到 5.5。</p>
-        <details><summary>适用边界 · 均值和训练的区别</summary><p>求总体均值时，分片互斥且完整就能用小计和数量精确还原。模型在各片上已独立走过若干步，合并参数与集中训练的轨迹可能不同，仍要在留出的测试集上评估。</p></details>
-      </article>
-      <article>
-        <small>03 / 复核</small><h3>回来了，能入账吗？</h3>
-        <p>一次分项复核中，返回清单同时出现错分和重复。我们逐项对照原始清单，保留已通过的项，只重查有疑问的部分，再用独立计算核实。</p>
-        <p>任务 ID 关联整次工作，轮次标识当前输入，分片 ID 标识应交的那一份。超时先查原任务，避免把等待中的工作再做一遍。</p>
-        <details><summary>改进建议 · 给重试编号</summary><p>把任务 ID、轮次、分片 ID 合为唯一入账键。确认旧尝试失效后，提升尝试号，写入时只认当前尝试。同键同内容重复可忽略，同键不同内容应隔离核查。</p></details>
-      </article>
-    </div>
+    <p id="static-lab">正常模拟中，两端从全零参数开始，在各自分片上训练，然后由 Mac 按样本数合并。下方完整代码可离线重放。</p>
+    <p class="fine">网页和 Python 使用同一组合成点阵。训练端只回传模型参数和核验信息，测试误差在合并后计算。重试策略用于教学，未连接任何设备。</p>
+    <details><summary>点阵怎么变成模型参数？</summary><p>把亮格记作 1、暗格记作 0，将每一格与对应参数相乘后求和，得到模型分数。目标分数设为「1」对应 −1，「7」对应 +1。逐张训练时，每个亮格的参数增加 0.1 ×（目标分数 − 当前分数）。两端各自更新，再把对应位置的参数加权合并。测试误差是测试点阵上分数与目标之差的平方平均值，越小越好。</p></details>
   </div>
 </section>
 <section id="code" class="section night">
   <div class="wrap code-layout">
     <div>
-      <div class="label">03 <i></i> 示例代码 · PYTHON</div>
-      <h2>复制，运行，核对</h2>
-      <p class="lead">在单个进程里重放「重复与迟到」。示例固定从第 4 个数后切开，不随网页滑块变化。</p>
+      <div class="label">04 <i></i> 示例代码 · PYTHON</div>
+      <h2>在本机重放双机流程</h2>
+      <p class="lead">这段代码用同一个进程扮演 Mac 和 5090。它保留分片、同步、合并和独立测试，采用简化的线性模型，不调用真实 GPU。</p>
       <ol class="steps">
-        <li>复制代码，按 UTF-8 保存为 <code>lab.py</code>。</li>
-        <li>在文件所在目录用 Python 3.8 或更高版本运行 <code>python3 lab.py</code>，也可用 <code>py -3 lab.py</code>。无需安装第三方包。</li>
-        <li>对照下方输出。A 的第二次返回被忽略，B 的旧尝试失效，重试结果通过。</li>
+        <li>复制完整代码，按 UTF-8 保存为 <code>lab.py</code>。使用 Python 3.8 或以上版本，无需安装第三方包。</li>
+        <li>在该目录运行 <code>python3 lab.py</code>，Windows 也可运行 <code>py -3 lab.py</code>。先对照默认输出。</li>
+        <li>把 <code>mode</code> 改成 <code>"retry"</code>。即使同一片重复到达，合并结果仍应相同。</li>
+        <li>再分别试 <code>"stale"</code> 和 <code>"missing"</code>。第 2 轮收不到有效的 5090 更新，应停止并保留第 1 轮。</li>
       </ol>
-      <div class="expected"><small>预期输出</small><pre id="output">A 采纳 重复
-B 过期 采纳
-均值 6.5</pre></div>
-      <p class="fine">只用合成整数和内存字典。为便于复核，协调端会把每片再算一遍。没有网络、持久化或真实的并发调度。</p>
+      <div class="expected"><small>正常联训 · 合成示例预期输出</small><pre id="output">第1轮  左上角 +0.1164  测试误差 0.6574
+第2轮  左上角 +0.1654  测试误差 0.4816
+第3轮  左上角 +0.1878  测试误差 0.3597</pre></div>
+      <p class="fine">代码只在内存中保留上一轮。网页按钮不修改复制内容，默认始终从正常联训开始。</p>
     </div>
     <div class="editor">
       <div class="file"><span>lab.py</span><button type="button" class="primary copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg><span>复制完整代码</span></button></div>
-      <pre tabindex="0" aria-label="Python 完整示例，可滚动"><code id="snippet"><span class="comment"># Python 3.8+ | 单进程模拟，输入固定为 1 到 12</span>
-data = list(range(<span class="num">1</span>, <span class="num">13</span>))
-cut = <span class="num">4</span>
-<span class="kw">if</span> <span class="kw">not</span> <span class="num">0</span> &lt; cut &lt; len(data):
-    <span class="kw">raise</span> ValueError(<span class="str">"分片不能为空"</span>)
-parts = {<span class="str">"A"</span>: data[:cut], <span class="str">"B"</span>: data[cut:]}
-job = (<span class="str">"demo"</span>, <span class="num">1</span>)  <span class="comment"># 任务 ID、轮次</span>
-active = {<span class="str">"A"</span>: <span class="num">1</span>, <span class="str">"B"</span>: <span class="num">1</span>}
-accepted = {}
+      <pre tabindex="0" aria-label="Python 完整示例，可滚动"><code id="snippet"><span class="comment"># 单进程教学模拟。每串代表一幅合成点阵，按行排列。</span>
+<span class="kw">from</span> math <span class="kw">import</span> isfinite
 
-<span class="kw">def</span> compute(key):
-    chunk = parts[key]
-    <span class="kw">return</span> job, key, active[key], len(chunk), sum(chunk)
+parts = {
+    <span class="str">"Mac"</span>: [(<span class="str">"010010010"</span>, -<span class="num">1</span>), (<span class="str">"111001010"</span>, <span class="num">1</span>)],
+    <span class="str">"5090"</span>: [(<span class="str">"110010010"</span>, -<span class="num">1</span>), (<span class="str">"111001001"</span>, <span class="num">1</span>),
+             (<span class="str">"111010100"</span>, <span class="num">1</span>)]
+}
+test = [(<span class="str">"010010011"</span>, -<span class="num">1</span>), (<span class="str">"111001100"</span>, <span class="num">1</span>)]
+mode = <span class="str">"normal"</span>  <span class="comment"># 可改为 retry、stale、missing</span>
+w = (<span class="num">0.0</span>,) * <span class="num">9</span>
 
-<span class="kw">def</span> receive(packet):
-    tag, key, attempt, count, total = packet
-    <span class="kw">if</span> tag != job <span class="kw">or</span> key <span class="kw">not</span> <span class="kw">in</span> active <span class="kw">or</span> active[key] != attempt:
-        <span class="kw">return</span> <span class="str">"过期"</span>
-    <span class="kw">if</span> key <span class="kw">in</span> accepted:
-        <span class="kw">if</span> accepted[key] != (count, total):
-            <span class="kw">raise</span> RuntimeError(<span class="str">"同一分片返回冲突，停止汇总"</span>)
-        <span class="kw">return</span> <span class="str">"重复"</span>
-    <span class="kw">if</span> count != len(parts[key]) <span class="kw">or</span> total != sum(parts[key]):
-        <span class="kw">return</span> <span class="str">"校验失败"</span>
-    accepted[key] = (count, total)
-    <span class="kw">return</span> <span class="str">"采纳"</span>
+<span class="kw">def</span> score(weights, pixels):
+    <span class="kw">return</span> sum(v * int(p) <span class="kw">for</span> v, p <span class="kw">in</span> zip(weights, pixels))
 
-a = compute(<span class="str">"A"</span>)
-late = compute(<span class="str">"B"</span>)  <span class="comment"># 模拟第一次返回延迟</span>
-print(<span class="str">"A"</span>, receive(a), receive(a))
-<span class="comment"># 模拟查询后确认 B 的第一次尝试已失效</span>
-active[<span class="str">"B"</span>] += <span class="num">1</span>
-print(<span class="str">"B"</span>, receive(late), receive(compute(<span class="str">"B"</span>)))
+<span class="kw">def</span> train(name, start, turn, attempt):
+    weights = start
+    <span class="kw">for</span> pixels, label <span class="kw">in</span> parts[name]:
+        err = label - score(weights, pixels)
+        weights = tuple(v + <span class="num">0.1</span> * err * int(p)
+                        <span class="kw">for</span> v, p <span class="kw">in</span> zip(weights, pixels))
+    <span class="kw">return</span> (<span class="str">"toy"</span>, turn, name, attempt, start,
+            len(parts[name]), weights)
 
-<span class="kw">if</span> accepted.keys() != parts.keys():
-    <span class="kw">raise</span> RuntimeError(<span class="str">"分片不全，保留上次结果"</span>)
-n = sum(c <span class="kw">for</span> c, s <span class="kw">in</span> accepted.values())
-total = sum(s <span class="kw">for</span> c, s <span class="kw">in</span> accepted.values())
-<span class="kw">if</span> (n, total) != (len(data), sum(data)):
-    <span class="kw">raise</span> RuntimeError(<span class="str">"与基准不符，停止汇总"</span>)
-print(<span class="str">"均值"</span>, total / n)
+<span class="kw">for</span> turn <span class="kw">in</span> range(<span class="num">1</span>, <span class="num">4</span>):
+    mac = train(<span class="str">"Mac"</span>, w, turn, <span class="num">1</span>)
+    gpu = train(<span class="str">"5090"</span>, w, turn, <span class="num">1</span>)
+    current = {<span class="str">"Mac"</span>: <span class="num">1</span>, <span class="str">"5090"</span>: <span class="num">1</span>}
+    inbox = [mac, gpu]
+    <span class="kw">if</span> turn == <span class="num">2</span> <span class="kw">and</span> mode == <span class="str">"retry"</span>:
+        <span class="comment"># 假设已查明旧尝试失效，原任务只补缺片</span>
+        current[<span class="str">"5090"</span>] = <span class="num">2</span>
+        inbox = [mac, mac, gpu, train(<span class="str">"5090"</span>, w, turn, <span class="num">2</span>)]
+    <span class="kw">if</span> turn == <span class="num">2</span> <span class="kw">and</span> mode == <span class="str">"stale"</span>:
+        inbox = [mac, old_gpu]
+    <span class="kw">if</span> turn == <span class="num">2</span> <span class="kw">and</span> mode == <span class="str">"missing"</span>:
+        inbox = [mac]
+    old_gpu = gpu
+    accepted = {}
+    <span class="kw">for</span> task, r, name, attempt, base, n, vec <span class="kw">in</span> inbox:
+        <span class="kw">if</span> (task, r, base) != (<span class="str">"toy"</span>, turn, w):
+            <span class="kw">continue</span>
+        <span class="kw">if</span> current.get(name) != attempt:
+            <span class="kw">continue</span>
+        <span class="kw">if</span> n != len(parts[name]) <span class="kw">or</span> len(vec) != len(w):
+            <span class="kw">raise</span> ValueError(<span class="str">"数量或维度有误"</span>)
+        <span class="kw">if</span> <span class="kw">not</span> all(map(isfinite, vec)):
+            <span class="kw">raise</span> ValueError(<span class="str">"参数异常"</span>)
+        <span class="kw">if</span> name <span class="kw">in</span> accepted <span class="kw">and</span> accepted[name] != vec:
+            <span class="kw">raise</span> ValueError(<span class="str">"同一片出现冲突"</span>)
+        accepted[name] = vec  <span class="comment"># 同一份只计一次</span>
+    <span class="kw">if</span> accepted.keys() != parts.keys():
+        print(<span class="str">"停止合并，保留第"</span>, turn - <span class="num">1</span>, <span class="str">"轮"</span>)
+        <span class="kw">break</span>
+    a, b = len(parts[<span class="str">"Mac"</span>]), len(parts[<span class="str">"5090"</span>])
+    w = tuple((a * x + b * y) / (a + b)
+              <span class="kw">for</span> x, y <span class="kw">in</span> zip(accepted[<span class="str">"Mac"</span>], accepted[<span class="str">"5090"</span>]))
+    loss = sum((score(w, x) - y)**<span class="num">2</span> <span class="kw">for</span> x, y <span class="kw">in</span> test) / len(test)
+    print(f"第{turn}轮  左上角 {w[<span class="num">0</span>]:+.4f}  测试误差 {loss:.4f}")
 </code></pre>
     </div>
   </div>
 </section>
 <section id="check" class="paper section">
   <div class="wrap checks">
-    <div><div class="label">04 <i></i> 验收与回退 · 改进建议</div>
-      <h2>怎样才算跑对了？</h2>
-      <p class="lead">先做三次小测试。每次从原始示例开始，只改一处。</p>
-      <a href="#code" class="back">回到示例代码 ↑</a>
+    <div><div class="label">05 <i></i> 验收与回退</div><h2>哪一轮可以留下？</h2>
+      <p class="lead">训练看合并模型能否重读、复算，构件分组看每件能否对应到几何事实。两类任务各有验收标准。</p>
+      <a href="#lab" class="back">回到训练模拟 ↑</a>
     </div>
     <div class="tests">
-      <article><small>测试 01</small><h3>换个分界点</h3><p>把 <code>cut = 4</code> 改成 <code>cut = 9</code>。A、B 的小计变成 45 和 33，均值仍应为 6.5。再试 <code>cut = 0</code>，程序应拒绝空片。</p></article>
-      <article><small>测试 02</small><h3>让旧结果最后才到</h3><p>交换最后一行 B 输出中两个 <code>receive</code> 调用的顺序。应看到「B 采纳 过期」，均值不变。旧尝试即使算得对，也不能覆盖新尝试。</p></article>
-      <article><small>测试 03</small><h3>拿掉一份结果</h3><p>注释掉以 <code>print("B",</code> 开头的整行。程序应报「分片不全，保留上次结果」，不输出均值。示例只停止计算，未保存历史版本。</p></article>
+      <article><small>实际做法</small><h3>重读最终模型</h3><p>Mac 从保存的文件重新加载模型，在同一套独立测试集上重跑。确认结果与末轮记录一致，准确率达到事先约定的标准，损失低于起始模型，再留作交付。</p></article>
+      <article><small>实际做法</small><h3>先查原任务</h3><p>有了任务 ID，等待超时就按原 ID 查收。分组复核保留已经通过的项。联训要等齐当前轮、相同起始参数的两份更新，不能拿上一轮的结果补位。</p></article>
+      <article><small>改进建议</small><h3>让重试可以追溯</h3><p>用任务 ID、轮次和分片 ID 确定一份有效结果，重试另记尝试号。确认旧尝试失效后再补发，有效性检查和写入放在同一事务。内容冲突时暂停合并。</p></article>
+      <article><small>改进建议</small><h3>回到上个通过点</h3><p>保留已通过的模型、分片清单和样本顺序。出现漏片、参数异常或重读失败时，隔离候选并停下后续轮次。恢复上一份已验模型，复测后再决定是否补算。</p></article>
     </div>
-  </div>
-  <div class="wrap advice">
-    <h3>从演示走向实际运行</h3>
-    <p><b>入账前</b>　冻结任务、输入版本和分片清单，核对覆盖范围、摘要和数值。真实并发时应将尝试号检查和唯一写入放进同一事务，设好重试上限，超限转人工复核。</p>
-    <p><b>替换前</b>　先写候选，重读后与单机基准或独立测试集核对。浮点结果提前约定误差范围。合格后再切换当前版本，保留上一份可用结果及对应输入。</p>
-    <p><b>发现异常</b>　暂停后续轮次，隔离异常结果，切回上一份通过验收的版本并复测。若输入或起始参数改变，用新任务重新计算受影响的轮次，避免沿用旧结果。</p>
   </div>
 </section>
 </main>

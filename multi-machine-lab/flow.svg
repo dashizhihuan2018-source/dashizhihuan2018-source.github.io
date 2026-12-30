@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 630" fill="none">
-<title>数据分成两片，在两个节点上分别计算，再按数量汇总</title>
+<title>Mac 和 RTX 5090 同步训练，Mac 加权合并模型参数</title>
 <style>
-text{font:500 15px "SFMono-Regular",Consolas,monospace;letter-spacing:2px;fill:#a8d7c6}
+text{font:600 20px "SFMono-Regular",Consolas,monospace;letter-spacing:2px;fill:#a8d7c6}
 .tag{fill:#fae3ab;font:600 20px "Songti SC",serif;letter-spacing:3px}
 .dash{stroke-dasharray:16 190;animation:flow 5s infinite linear}
 @keyframes flow{to{stroke-dashoffset:-412}}
@@ -90,8 +90,8 @@ text{font:500 15px "SFMono-Regular",Consolas,monospace;letter-spacing:2px;fill:#
  <use xlink:href="#node" x="145" y="293"/>
  <use xlink:href="#node" x="655" y="293"/>
  <g font-family="monospace" fill="#63421d" font-weight="bold" font-size="48" text-anchor="middle">
-  <text transform="translate(145 203) scale(1 .68) rotate(-32)" y="14" style="font:700 46px Georgia,serif;fill:inherit">A</text>
-  <text transform="translate(655 203) scale(1 .68) rotate(-32)" y="14" style="font:700 46px Georgia,serif;fill:inherit">B</text>
+  <text transform="translate(145 203) scale(1 .68) rotate(-32)" y="14" style="font:700 29px Georgia,serif;fill:inherit">MPS</text>
+  <text transform="translate(655 203) scale(1 .68) rotate(-32)" y="14" style="font:700 29px Georgia,serif;fill:inherit">CUDA</text>
  </g>
  <g transform="translate(400 453)">
   <use xlink:href="#floor"/>
@@ -105,7 +105,7 @@ text{font:500 15px "SFMono-Regular",Consolas,monospace;letter-spacing:2px;fill:#
  </g>
  <g stroke="#ecd793" stroke-width="1.2"><path d="M479 57 519 34H626M461 511 499 532H626M145 376v16m510-16v16"/>
   <circle cx="479" cy="57" r="3" fill="#ffeba4"/><circle cx="461" cy="511" r="3" fill="#ffeba4"/></g>
- <text x="528" y="23" class="tag">输入分片</text><text x="517" y="560" class="tag">加权汇总</text>
- <text x="145" y="418" text-anchor="middle">NODE A</text><text x="655" y="418" text-anchor="middle">NODE B</text>
+ <text x="528" y="23" class="tag">Mac 分片</text><text x="517" y="560" class="tag">Mac 合并</text>
+ <text x="145" y="418" text-anchor="middle">Mac</text><text x="655" y="418" text-anchor="middle">RTX 5090</text>
 </g>
 </svg>
