@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082b26">
+<meta name="description" content="用 12 个数理解多机协同。拖动分片，模拟重试、重复与迟到，核对加权均值，一键复制独立的 Python 示例。">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>多机协同 · 分布式算法实验室</title>
+<link rel="canonical" href="https://dashizhihuan2018-source.github.io/multi-machine-lab/">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+<script defer src="./lab.js"></script>
+</head>
+<body>
+<a href="#lab" class="skip">跳到实验</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><img src="./mark.svg" alt="" width="34" height="34">算法实验室</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="nav">目录 <span></span></button>
+    <nav id="nav" aria-label="章节"><a href="#home" aria-current="location">首页</a><a href="#lab">交互实验</a><a href="#notes">实战笔记</a><a href="#code">示例代码</a><a href="#check">验收与回退</a></nav>
+  </div>
+</header>
+<main>
+<section id="home" class="night">
+  <div class="wrap cover">
+    <div class="intro">
+      <div class="eyebrow"><i></i>分布式算法<span>/</span> LAB 01</div>
+      <h1>多机协同</h1>
+      <p>把 12 个数分给两台机器，怎么算出正确的均值？<br class="wide">拖动分片，试试重复和迟到的结果该怎么处理。</p>
+      <div class="actions">
+        <a href="#lab" class="primary">开始实验 <span aria-hidden="true">→</span></a>
+        <button type="button" class="copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg><span>复制 Python 示例</span></button>
+      </div>
+    </div>
+    <div class="hero-art"><img src="./flow.svg" alt="12 个方块分给计算节点 A 和 B，两个节点的结果流向同一个汇总点。" width="800" height="630"></div>
+    <div class="quick">
+      <a href="#lab"><small>01</small>交互实验</a>
+      <a href="#notes"><small>02</small>实战笔记</a>
+      <a href="#code"><small>03</small>示例代码</a>
+      <a href="#check"><small>04</small>验收与回退</a>
+    </div>
+  </div>
+</section>
+<section id="lab" class="paper section">
+  <div class="wrap">
+    <div class="label">01 <i></i> 交互实验 · 合成数据</div>
+    <h2>改变分片，均值会变吗？</h2>
+    <p class="lead">从 1 加到 12，总和是 78，均值是 6.5。移动分界线，再换一个返回场景，看看哪一步会算错。</p>
+    <noscript><p>互动需要 JavaScript。你仍可阅读下方笔记，手动复制 Python 示例。</p></noscript>
+    <div class="interactive" hidden>
+      <div class="cases" role="group" aria-label="返回场景">
+        <button type="button" data-mode="ok" aria-pressed="true">正常返回</button>
+        <button type="button" data-mode="retry" aria-pressed="false">重复与迟到</button>
+        <button type="button" data-mode="lost" aria-pressed="false">缺少一片</button>
+        <button type="button" data-mode="bad" aria-pressed="false">结果有误</button>
+      </div>
+      <div class="bench">
+        <div class="partition">
+          <div class="bench-head"><label for="cut">分片位置</label><button class="reset" type="button" id="reset">↺ 恢复默认</button></div>
+          <div id="cells" aria-hidden="true"></div>
+          <input id="cut" type="range" min="1" max="11" value="4" aria-describedby="tip">
+          <div class="split-labels"><span id="left"></span><span id="right"></span></div>
+          <a class="jump" href="#result"><span id="mobile-status"></span>查看过程 ↓</a>
+          <table><caption class="sr">两个节点各自的计算结果，尚未验收</caption>
+            <thead><tr><th>分片</th><th>数量</th><th>小计</th><th>均值</th></tr></thead>
+            <tbody id="parts"></tbody>
+          </table>
+          <p id="tip" class="hint"></p>
+        </div>
+        <div class="night result" id="result" tabindex="-1">
+          <div class="bench-head"><span>汇总结果</span><span id="accepted"></span></div>
+          <div role="status" aria-atomic="true">
+            <div id="mean"></div><p id="formula"></p>
+          </div>
+          <div id="track" class="track" aria-label="结果处理过程"></div>
+          <div class="stepper"><button id="prev" type="button">← 上一步</button><span id="step"></span><button id="next" type="button">下一步 →</button></div>
+        </div>
+      </div>
+      <p class="fine">本页只在浏览器内模拟。表格显示两片应算出的值，汇总区只采纳通过检查的结果。点击任一步可回看当时的状态。</p>
+    </div>
+    <p id="static-lab">例如，前 4 个数的均值是 2.5，后 8 个数的均值是 8.5。直接平均得到 5.5。还原两片小计再除以总数，才得到 (10 + 68) ÷ 12 = 6.5。</p>
+  </div>
+</section>
+<section id="notes" class="section">
+  <div class="wrap">
+    <div class="label">02 <i></i> 实战笔记</div>
+    <h2>一轮计算，三处容易出错</h2>
+    <p class="lead">以下经验来自异构双机训练和分项复核。上面的求均值实验只演示汇总规则，无法用来推算训练速度或精度。</p>
+    <div class="articles">
+      <article>
+        <small>01 / 分工</small><h3>谁算，谁验？</h3>
+        <p>让协调端保留原始输入、分片清单和独立测试集。两个计算端用各自的加速器处理本片，协调端也可以兼任其中一个计算端。</p>
+        <p>我们在训练前核对设备和输入，训练后检查计算步数、数值范围和资源使用记录。只看节点在线，无法确定这次计算由谁完成。</p>
+        <details><summary>改进建议 · 分片多大合适</summary><p>先用小批量记录计算、传输和等待用时。若总要等同一端，下一轮可给它少分一些。切分前检查样本分布，保留单机对照，按整轮耗时比较。</p></details>
+      </article>
+      <article>
+        <small>02 / 汇总</small><h3>每片各占一半吗？</h3>
+        <p>每轮从同一版参数出发，两端各自更新。协调端先检查轮次和初始参数摘要，再按各片样本数加权合并，下一轮用这份合并结果起步。</p>
+        <p>用数字举例，4 个样本的均值为 2.5，8 个样本的均值为 8.5。前一片只占三分之一，直接给一半权重，会把结果拉低到 5.5。</p>
+        <details><summary>适用边界 · 均值和训练的区别</summary><p>求总体均值时，分片互斥且完整就能用小计和数量精确还原。模型在各片上已独立走过若干步，合并参数与集中训练的轨迹可能不同，仍要在留出的测试集上评估。</p></details>
+      </article>
+      <article>
+        <small>03 / 复核</small><h3>回来了，能入账吗？</h3>
+        <p>一次分项复核中，返回清单同时出现错分和重复。我们逐项对照原始清单，保留已通过的项，只重查有疑问的部分，再用独立计算核实。</p>
+        <p>任务 ID 关联整次工作，轮次标识当前输入，分片 ID 标识应交的那一份。超时先查原任务，避免把等待中的工作再做一遍。</p>
+        <details><summary>改进建议 · 给重试编号</summary><p>把任务 ID、轮次、分片 ID 合为唯一入账键。确认旧尝试失效后，提升尝试号，写入时只认当前尝试。同键同内容重复可忽略，同键不同内容应隔离核查。</p></details>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="code" class="section night">
+  <div class="wrap code-layout">
+    <div>
+      <div class="label">03 <i></i> 示例代码 · PYTHON</div>
+      <h2>复制，运行，核对</h2>
+      <p class="lead">在单个进程里重放「重复与迟到」。示例固定从第 4 个数后切开，不随网页滑块变化。</p>
+      <ol class="steps">
+        <li>复制代码，按 UTF-8 保存为 <code>lab.py</code>。</li>
+        <li>在文件所在目录用 Python 3.8 或更高版本运行 <code>python3 lab.py</code>，也可用 <code>py -3 lab.py</code>。无需安装第三方包。</li>
+        <li>对照下方输出。A 的第二次返回被忽略，B 的旧尝试失效，重试结果通过。</li>
+      </ol>
+      <div class="expected"><small>预期输出</small><pre id="output">A 采纳 重复
+B 过期 采纳
+均值 6.5</pre></div>
+      <p class="fine">只用合成整数和内存字典。为便于复核，协调端会把每片再算一遍。没有网络、持久化或真实的并发调度。</p>
+    </div>
+    <div class="editor">
+      <div class="file"><span>lab.py</span><button type="button" class="primary copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg><span>复制完整代码</span></button></div>
+      <pre tabindex="0" aria-label="Python 完整示例，可滚动"><code id="snippet"><span class="comment"># Python 3.8+ | 单进程模拟，输入固定为 1 到 12</span>
+data = list(range(<span class="num">1</span>, <span class="num">13</span>))
+cut = <span class="num">4</span>
+<span class="kw">if</span> <span class="kw">not</span> <span class="num">0</span> &lt; cut &lt; len(data):
+    <span class="kw">raise</span> ValueError(<span class="str">"分片不能为空"</span>)
+parts = {<span class="str">"A"</span>: data[:cut], <span class="str">"B"</span>: data[cut:]}
+job = (<span class="str">"demo"</span>, <span class="num">1</span>)  <span class="comment"># 任务 ID、轮次</span>
+active = {<span class="str">"A"</span>: <span class="num">1</span>, <span class="str">"B"</span>: <span class="num">1</span>}
+accepted = {}
+
+<span class="kw">def</span> compute(key):
+    chunk = parts[key]
+    <span class="kw">return</span> job, key, active[key], len(chunk), sum(chunk)
+
+<span class="kw">def</span> receive(packet):
+    tag, key, attempt, count, total = packet
+    <span class="kw">if</span> tag != job <span class="kw">or</span> key <span class="kw">not</span> <span class="kw">in</span> active <span class="kw">or</span> active[key] != attempt:
+        <span class="kw">return</span> <span class="str">"过期"</span>
+    <span class="kw">if</span> key <span class="kw">in</span> accepted:
+        <span class="kw">if</span> accepted[key] != (count, total):
+            <span class="kw">raise</span> RuntimeError(<span class="str">"同一分片返回冲突，停止汇总"</span>)
+        <span class="kw">return</span> <span class="str">"重复"</span>
+    <span class="kw">if</span> count != len(parts[key]) <span class="kw">or</span> total != sum(parts[key]):
+        <span class="kw">return</span> <span class="str">"校验失败"</span>
+    accepted[key] = (count, total)
+    <span class="kw">return</span> <span class="str">"采纳"</span>
+
+a = compute(<span class="str">"A"</span>)
+late = compute(<span class="str">"B"</span>)  <span class="comment"># 模拟第一次返回延迟</span>
+print(<span class="str">"A"</span>, receive(a), receive(a))
+<span class="comment"># 模拟查询后确认 B 的第一次尝试已失效</span>
+active[<span class="str">"B"</span>] += <span class="num">1</span>
+print(<span class="str">"B"</span>, receive(late), receive(compute(<span class="str">"B"</span>)))
+
+<span class="kw">if</span> accepted.keys() != parts.keys():
+    <span class="kw">raise</span> RuntimeError(<span class="str">"分片不全，保留上次结果"</span>)
+n = sum(c <span class="kw">for</span> c, s <span class="kw">in</span> accepted.values())
+total = sum(s <span class="kw">for</span> c, s <span class="kw">in</span> accepted.values())
+<span class="kw">if</span> (n, total) != (len(data), sum(data)):
+    <span class="kw">raise</span> RuntimeError(<span class="str">"与基准不符，停止汇总"</span>)
+print(<span class="str">"均值"</span>, total / n)
+</code></pre>
+    </div>
+  </div>
+</section>
+<section id="check" class="paper section">
+  <div class="wrap checks">
+    <div><div class="label">04 <i></i> 验收与回退 · 改进建议</div>
+      <h2>怎样才算跑对了？</h2>
+      <p class="lead">先做三次小测试。每次从原始示例开始，只改一处。</p>
+      <a href="#code" class="back">回到示例代码 ↑</a>
+    </div>
+    <div class="tests">
+      <article><small>测试 01</small><h3>换个分界点</h3><p>把 <code>cut = 4</code> 改成 <code>cut = 9</code>。A、B 的小计变成 45 和 33，均值仍应为 6.5。再试 <code>cut = 0</code>，程序应拒绝空片。</p></article>
+      <article><small>测试 02</small><h3>让旧结果最后才到</h3><p>交换最后一行 B 输出中两个 <code>receive</code> 调用的顺序。应看到「B 采纳 过期」，均值不变。旧尝试即使算得对，也不能覆盖新尝试。</p></article>
+      <article><small>测试 03</small><h3>拿掉一份结果</h3><p>注释掉以 <code>print("B",</code> 开头的整行。程序应报「分片不全，保留上次结果」，不输出均值。示例只停止计算，未保存历史版本。</p></article>
+    </div>
+  </div>
+  <div class="wrap advice">
+    <h3>从演示走向实际运行</h3>
+    <p><b>入账前</b>　冻结任务、输入版本和分片清单，核对覆盖范围、摘要和数值。真实并发时应将尝试号检查和唯一写入放进同一事务，设好重试上限，超限转人工复核。</p>
+    <p><b>替换前</b>　先写候选，重读后与单机基准或独立测试集核对。浮点结果提前约定误差范围。合格后再切换当前版本，保留上一份可用结果及对应输入。</p>
+    <p><b>发现异常</b>　暂停后续轮次，隔离异常结果，切回上一份通过验收的版本并复测。若输入或起始参数改变，用新任务重新计算受影响的轮次，避免沿用旧结果。</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Copyright © 2026 Nankong. 保留所有权利</span><a href="#home">回到顶部 ↑</a></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
