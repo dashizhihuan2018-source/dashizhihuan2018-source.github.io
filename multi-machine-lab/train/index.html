@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082b26">
+<meta name="description" content="在 Mac 和 Windows 上分别运行可复制的 Python 训练代码，用共享目录同步神经网络，逐轮对照模型与测试结果。支持 MPS、CUDA 和纯 CPU。">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>双机训练 · Mac × Windows｜算法实验室</title>
+<link rel="canonical" href="https://dashizhihuan2018-source.github.io/multi-machine-lab/train/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./train.css?v=1">
+<script defer src="./train.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#run">跳到两端代码</a>
+<header>
+ <div class="width bar">
+  <a class="logo" href="../"><img src="../mark.svg" width="31" height="31" alt="">算法实验室</a>
+  <nav aria-label="实战导航"><a href="../#notes">← <span>回看</span>案例</a><a href="#run">复制代码</a><a href="#verify">验收</a><a href="#help">排错</a></nav>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="width intro">
+  <div>
+   <p class="tag">数字识别 &nbsp; / &nbsp; 双机实战</p>
+   <h1>Mac <i>×</i> Windows</h1>
+   <h2>两台电脑，训练同一个模型</h2>
+   <p class="desc">Mac 和 Windows 各自学习一组带噪点的数字。每轮结束，Mac 收齐两份参数，按样本数合并，再把新模型交给两端继续训练。</p>
+  </div>
+  <svg class="map" viewBox="0 0 520 253" role="img" aria-label="Mac 处理 160 张合成数字，Windows 处理 240 张。两端经共享目录同步参数，Mac 按 40% 与 60% 合并。">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#718e83" opacity=".42"/></pattern></defs>
+<rect width="520" height="253" fill="url(#dots)"/>
+<g text-anchor="middle"><text class="params" x="260" y="27">同步训练 · 8 轮</text>
+<path d="M155 126h61m88 0h61M161 120l-6 6 6 6m49-12 6 6-6 6m100-12-6 6 6 6m49-12 6 6-6 6" fill="none" stroke="#edc679" stroke-width="2"/>
+<g fill="#143f36" stroke="#badac6" stroke-width="1.6">
+<rect x="12" y="50" width="143" height="142" rx="9"/><rect x="365" y="50" width="143" height="142" rx="9"/>
+<path d="M216 107l44-23 44 23v39l-44 23-44-23Z" fill="#1b5344" stroke="#eac780"/><path d="M216 107l44 23 44-23m-44 23v39m-44-43 44 23 44-23" fill="none" stroke="#eac780"/>
+</g><rect x="61" y="66" width="7" height="7" rx="1" fill="#255448"/><rect x="70" y="66" width="7" height="7" rx="1" fill="#edcc86"/><rect x="79" y="66" width="7" height="7" rx="1" fill="#edcc86"/><rect x="88" y="66" width="7" height="7" rx="1" fill="#edcc86"/><rect x="97" y="66" width="7" height="7" rx="1" fill="#255448"/><rect x="61" y="75" width="7" height="7" rx="1" fill="#edcc86"/><rect x="70" y="75" width="7" height="7" rx="1" fill="#255448"/><rect x="79" y="75" width="7" height="7" rx="1" fill="#255448"/><rect x="88" y="75" width="7" height="7" rx="1" fill="#255448"/><rect x="97" y="75" width="7" height="7" rx="1" fill="#edcc86"/><rect x="61" y="84" width="7" height="7" rx="1" fill="#edcc86"/><rect x="70" y="84" width="7" height="7" rx="1" fill="#255448"/><rect x="79" y="84" width="7" height="7" rx="1" fill="#255448"/><rect x="88" y="84" width="7" height="7" rx="1" fill="#255448"/><rect x="97" y="84" width="7" height="7" rx="1" fill="#edcc86"/><rect x="61" y="93" width="7" height="7" rx="1" fill="#255448"/><rect x="70" y="93" width="7" height="7" rx="1" fill="#edcc86"/><rect x="79" y="93" width="7" height="7" rx="1" fill="#edcc86"/><rect x="88" y="93" width="7" height="7" rx="1" fill="#edcc86"/><rect x="97" y="93" width="7" height="7" rx="1" fill="#255448"/><rect x="61" y="102" width="7" height="7" rx="1" fill="#edcc86"/><rect x="70" y="102" width="7" height="7" rx="1" fill="#255448"/><rect x="79" y="102" width="7" height="7" rx="1" fill="#255448"/><rect x="88" y="102" width="7" height="7" rx="1" fill="#255448"/><rect x="97" y="102" width="7" height="7" rx="1" fill="#edcc86"/><rect x="61" y="111" width="7" height="7" rx="1" fill="#edcc86"/><rect x="70" y="111" width="7" height="7" rx="1" fill="#255448"/><rect x="79" y="111" width="7" height="7" rx="1" fill="#255448"/><rect x="88" y="111" width="7" height="7" rx="1" fill="#255448"/><rect x="97" y="111" width="7" height="7" rx="1" fill="#edcc86"/><rect x="61" y="120" width="7" height="7" rx="1" fill="#255448"/><rect x="70" y="120" width="7" height="7" rx="1" fill="#edcc86"/><rect x="79" y="120" width="7" height="7" rx="1" fill="#edcc86"/><rect x="88" y="120" width="7" height="7" rx="1" fill="#edcc86"/><rect x="97" y="120" width="7" height="7" rx="1" fill="#255448"/><text x="83" y="151" class="name">Mac</text><text x="83" y="177" class="small">MPS / CPU</text><text x="83" y="222" class="params">160 张 · 40%</text><rect x="414" y="66" width="7" height="7" rx="1" fill="#255448"/><rect x="423" y="66" width="7" height="7" rx="1" fill="#edcc86"/><rect x="432" y="66" width="7" height="7" rx="1" fill="#edcc86"/><rect x="441" y="66" width="7" height="7" rx="1" fill="#edcc86"/><rect x="450" y="66" width="7" height="7" rx="1" fill="#255448"/><rect x="414" y="75" width="7" height="7" rx="1" fill="#edcc86"/><rect x="423" y="75" width="7" height="7" rx="1" fill="#255448"/><rect x="432" y="75" width="7" height="7" rx="1" fill="#255448"/><rect x="441" y="75" width="7" height="7" rx="1" fill="#255448"/><rect x="450" y="75" width="7" height="7" rx="1" fill="#edcc86"/><rect x="414" y="84" width="7" height="7" rx="1" fill="#255448"/><rect x="423" y="84" width="7" height="7" rx="1" fill="#255448"/><rect x="432" y="84" width="7" height="7" rx="1" fill="#255448"/><rect x="441" y="84" width="7" height="7" rx="1" fill="#255448"/><rect x="450" y="84" width="7" height="7" rx="1" fill="#edcc86"/><rect x="414" y="93" width="7" height="7" rx="1" fill="#255448"/><rect x="423" y="93" width="7" height="7" rx="1" fill="#255448"/><rect x="432" y="93" width="7" height="7" rx="1" fill="#255448"/><rect x="441" y="93" width="7" height="7" rx="1" fill="#edcc86"/><rect x="450" y="93" width="7" height="7" rx="1" fill="#255448"/><rect x="414" y="102" width="7" height="7" rx="1" fill="#255448"/><rect x="423" y="102" width="7" height="7" rx="1" fill="#255448"/><rect x="432" y="102" width="7" height="7" rx="1" fill="#edcc86"/><rect x="441" y="102" width="7" height="7" rx="1" fill="#255448"/><rect x="450" y="102" width="7" height="7" rx="1" fill="#255448"/><rect x="414" y="111" width="7" height="7" rx="1" fill="#255448"/><rect x="423" y="111" width="7" height="7" rx="1" fill="#edcc86"/><rect x="432" y="111" width="7" height="7" rx="1" fill="#255448"/><rect x="441" y="111" width="7" height="7" rx="1" fill="#255448"/><rect x="450" y="111" width="7" height="7" rx="1" fill="#255448"/><rect x="414" y="120" width="7" height="7" rx="1" fill="#edcc86"/><rect x="423" y="120" width="7" height="7" rx="1" fill="#edcc86"/><rect x="432" y="120" width="7" height="7" rx="1" fill="#edcc86"/><rect x="441" y="120" width="7" height="7" rx="1" fill="#edcc86"/><rect x="450" y="120" width="7" height="7" rx="1" fill="#edcc86"/><text x="436" y="151" class="name">Windows</text><text x="436" y="177" class="small">CUDA / CPU</text><text x="436" y="222" class="params">240 张 · 60%</text><text x="260" y="193" class="small">共享目录</text><text x="260" y="215" class="small">交换参数</text></g></svg>
+ </div>
+</section>
+<section id="run" class="width">
+ <div class="line">
+  <h2><span>01</span> 在两台电脑上分别运行</h2>
+  <div class="modes" role="group" aria-label="两端选择同一模式">
+   <button data-mode="auto" aria-pressed="true">自动选择</button>
+   <button data-mode="gpu" aria-pressed="false">双 GPU</button>
+   <button data-mode="cpu" aria-pressed="false">双 CPU</button>
+  </div>
+ </div>
+ <p class="requires">两端都需 <b>Python 3.11+</b>，并能读写同一个<b>专用共享文件夹</b>。先在各自电脑上挂载共享，路径可以不同。两边打开本页，选同一模式。</p>
+ <p id="mode-note" aria-live="polite">自动选择已有的 PyTorch 加速设备。Mac 优先使用 MPS，Windows 优先使用 CUDA，检测不到时该端使用 CPU。</p>
+ <noscript>脚本已禁用。请展开两侧的完整命令手动复制，默认使用自动选择模式。</noscript>
+ <div class="pair">
+  <article id="mac">
+   <div class="device"><div><p>第一步 · 总控与训练</p><h3>Mac</h3></div><span>终端 / zsh</span></div>
+   <p class="guide">粘贴到「终端」，回车后输入 Mac 上的共享路径。等窗口显示 <b>Run ID</b>，把这 12 位编号带到 Windows，保留窗口。</p>
+   <div class="tools"><button class="copy" type="button">复制 Mac 命令</button><button class="save" type="button" aria-label="下载 Mac Python 文件">下载 .py ↓</button></div>
+   <details><summary>查看完整命令</summary><pre tabindex="0"><code>(
+  printf '%s' 'Mac shared folder (absolute path, no quotes): '
+  IFS= read -r folder || exit 1
+  python3 -P -B -X utf8 - "$folder" &lt;&lt;'PAIR_TRAIN'
+MAC = True
+MODE = "auto"
+# Python 3.11+ | Dual Train 1 | trusted shared directory only
+import hashlib, json, math, os, random, re, secrets, sys, time
+from pathlib import Path
+
+def check(ok, reason):
+    if not ok:
+        raise SystemExit("STOP: " + reason)
+
+check(sys.version_info &gt;= (3, 11), "Python 3.11+ required")
+check(sys.platform == ("darwin" if MAC else "win32"), "wrong platform")
+path = sys.argv[1] if len(sys.argv) &gt; 1 else input("Shared folder: ")
+base = Path(path.strip().strip('"'))
+check(base.is_absolute() and base.is_dir(), "use an existing absolute path")
+run = secrets.token_hex(6) if MAC else (
+    sys.argv[2] if len(sys.argv) &gt; 2 else input("Run ID: ")).strip()
+check(re.fullmatch("[0-9a-f]{12}", run), "invalid run ID")
+root = base / ("pair-" + run)
+if MAC:
+    root.mkdir()
+else:
+    check(root.is_dir() and not root.is_symlink(), "check folder and run ID")
+    try:
+        (root / "worker.claim").mkdir()
+    except FileExistsError:
+        raise SystemExit("STOP: Windows already joined. Use a new Run ID.")
+    print("Joined", run, flush=True)
+
+ROUNDS, A, B, H, BATCH = 8, 160, 240, 32, 40
+K = 64 * H + H + H * 10 + 10
+def encode(x):
+    return json.dumps(x, sort_keys=True, separators=(",", ":"),
+                      allow_nan=False).encode("ascii")
+
+def digest(x):
+    return hashlib.sha256(encode(x)).hexdigest()
+
+def send(name, data):
+    target = root / (name + ".json")
+    check(not target.exists(), "duplicate " + name)
+    tmp = root / (name + "-" + secrets.token_hex(6) + ".tmp")
+    body = dict(run=run, phase=name, protocol=1, payload=data)
+    with tmp.open("xb") as f:
+        f.write(encode(dict(body=body, sha256=digest(body))))
+    os.replace(tmp, target)
+
+def receive(name):
+    target = root / (name + ".json")
+    deadline = time.monotonic() + 300
+    while True:
+        try:
+            with target.open("rb") as f:
+                raw = f.read(200001)
+            break
+        except FileNotFoundError:
+            check(time.monotonic() &lt; deadline, "timeout waiting for " + name)
+            time.sleep(0.25)
+    check(len(raw) &lt;= 200000, "oversize message")
+    try:
+        item = json.loads(raw)
+        body = item["body"]
+    except (ValueError, TypeError, KeyError):
+        raise SystemExit("STOP: invalid JSON for " + name)
+    check(isinstance(body, dict) and body.get("run") == run
+          and body.get("phase") == name and body.get("protocol") == 1
+          and digest(body) == item.get("sha256"),
+          "invalid message " + name)
+    return body["payload"]
+
+def weights(v):
+    check(type(v) is list and len(v) == K and all(
+        type(x) in (float, int) and math.isfinite(x) and abs(x) &lt; 100
+        for x in v), "bad weights")
+    return v
+
+# Synthetic 5x7 glyphs placed on an 8x8 canvas, then corrupted.
+FONT = [
+ [14,17,19,21,25,17,14], [4,12,4,4,4,4,14],
+ [14,17,1,2,4,8,31], [30,1,1,14,1,1,30],
+ [2,6,10,18,31,2,2], [31,16,16,30,1,1,30],
+ [14,16,16,30,17,17,14], [31,1,2,4,8,8,8],
+ [14,17,17,14,17,17,14], [14,17,17,15,1,1,14]]
+
+def samples(size, seed):
+    rng = random.Random(seed)
+    rows = []
+    for i in range(size):
+        label = i % 10
+        x = [0.] * 64
+        offset = 1 + rng.randrange(2) + 8 * rng.randrange(2)
+        for j, bits in enumerate(FONT[label]):
+            for k in range(5):
+                x[offset+j*8+k] = float((bits &gt;&gt; (4-k)) &amp; 1)
+        for j in range(64):
+            if rng.random() &lt; 0.025:
+                x[j] = 1 - x[j]
+            x[j] += rng.uniform(-0.06, 0.06)
+        rows.append((x, label))
+    return rows
+
+def split(v):
+    return (v[:64*H], v[64*H:65*H], v[65*H:75*H], v[75*H:])
+
+def predict(w, x):
+    a, b, c, d = w
+    h = [max(0., b[j]+sum(p*q for p, q in zip(x, a[j*64:j*64+64])))
+         for j in range(H)]
+    z = [d[k]+sum(p*q for p, q in zip(h, c[k*H:k*H+H])) for k in range(10)]
+    return h, z
+
+def accuracy(v, rows):
+    w = split(v)
+    hits = 0
+    for x, y in rows:
+        z = predict(w, x)[1]
+        hits += z.index(max(z)) == y
+    return hits
+
+def cpu_step(w, batch):
+    a, b, c, d = w
+    ga, gb, gc, gd = ([0.] * len(p) for p in w)
+    for x, y in batch:
+        h, z = predict(w, x)
+        top = max(z)
+        probs = [math.exp(t-top) for t in z]
+        total = sum(probs)
+        dh = [0.] * H
+        for k in range(10):
+            e = probs[k] / total - (k == y)
+            gd[k] += e
+            for j, u in enumerate(h):
+                gc[k*H+j] += e*u
+                dh[j] += e*c[k*H+j]
+        for j, u in enumerate(h):
+            if u &gt; 0:
+                gb[j] += dh[j]
+                for i, p in enumerate(x):
+                    ga[j*64+i] += dh[j]*p
+    for row, grad in zip(w, (ga, gb, gc, gd)):
+        for j, g in enumerate(grad):
+            row[j] -= 0.16 * g / len(batch)
+
+device = "cpu"
+if MODE != "cpu":
+    try:
+        import torch
+    except ModuleNotFoundError as err:
+        if err.name != "torch":
+            raise
+    else:
+        if MAC and torch.backends.mps.is_available():
+            device = "mps"
+        if not MAC and torch.cuda.is_available():
+            device = "cuda"
+    check(MODE != "gpu" or device != "cpu", "requested GPU not available")
+print("Run", run, "Mac" if MAC else "Windows", device, flush=True)
+if device == "cuda":
+    print("CUDA:", torch.cuda.get_device_name(), flush=True)
+
+def train(v, rows, rnd):
+    data = list(rows)
+    rng = random.Random(1000*rnd + len(data))
+    w = split(v)
+    if device != "cpu":
+        params = [torch.tensor(p, device=device, dtype=torch.float32,
+                               requires_grad=True) for p in w]
+        a, b, c, d = params
+    for epoch in range(2):
+        rng.shuffle(data)
+        for pos in range(0, len(data), BATCH):
+            batch = data[pos:pos+BATCH]
+            if device == "cpu":
+                cpu_step(w, batch)
+                continue
+            x = torch.tensor([p for p, _ in batch], device=device, dtype=torch.float32)
+            y = torch.tensor([y for _, y in batch], device=device, dtype=torch.long)
+            h = (x @ a.view(H,64).T + b).relu()
+            z = h @ c.view(10,H).T + d
+            torch.nn.functional.cross_entropy(z, y).backward()
+            with torch.no_grad():
+                for p in params:
+                    check(p.grad.device.type == device, "unexpected backend")
+                    p.add_(p.grad, alpha=-0.16)
+                    p.grad = None
+    if device != "cpu":
+        w = [p.detach().cpu().tolist() for p in params]
+    result = weights([x for layer in w for x in layer])
+    check(result != v, "no update")
+    return result
+
+def initial():
+    rng = random.Random(321)
+    return [rng.uniform(-0.18, 0.18) for _ in range(K)]
+
+def backend_ok(other):
+    allowed = ("cuda", "cpu") if MAC else ("mps", "cpu")
+    check(other in allowed and (MODE == "auto" or
+          (other == "cpu") == (MODE == "cpu")), "backend mismatch")
+local = samples(A, 11)
+held = samples(100, 33)
+v = initial()
+# Both ends use the same public generator and different training seeds.
+# Only the Mac evaluates the held-out seed.
+send("hello", dict(device=device, start=digest(v), rounds=ROUNDS, mode=MODE))
+print("Run ID:", run, "- start Windows now", flush=True)
+peer = receive("ready")
+check(peer.get("mode") == MODE, "select the same mode on both machines")
+backend_ok(peer["device"])
+check(peer["count"] == B and peer["start"] == digest(v)
+      and peer["rounds"] == ROUNDS, "different worker build")
+print("Windows:", peer["device"], "Initial:", accuracy(v, held), "/ 100")
+for rnd in range(1, ROUNDS + 1):
+    before = digest(v)
+    send(f"start-{rnd}", dict(base=before, weights=v))
+    a = train(v, local, rnd)
+    update = receive(f"win-{rnd}")
+    b = weights(update["weights"])
+    check(update["base"] == before and update["count"] == B
+          and update["device"] == peer["device"] and b != v,
+          "invalid Windows update")
+    v = weights([(A*x+B*y)/(A+B) for x, y in zip(a, b)])
+    check(v != a and v != b, "one-sided merge")
+    score = accuracy(v, held)
+    send(f"model-{rnd}", dict(weights=v, hits=score, base=before,
+                              mac=digest(a), win=digest(b)))
+    saved = receive(f"model-{rnd}")
+    check(digest(saved["weights"]) == digest(v), "readback mismatch")
+    print(f"Round {rnd}/{ROUNDS}  test {score}/100  {digest(v)[:12]}", flush=True)
+ack = receive("ack")
+check(ack["model"] == digest(v) and ack["device"] == peer["device"],
+      "Windows did not confirm the final model")
+send("done", dict(model=digest(v), hits=score, devices=[device, peer["device"]]))
+print("DONE", digest(v)[:12], "test", score, "/ 100", flush=True)
+PAIR_TRAIN
+)
+</code></pre></details>
+  </article>
+  <article id="win">
+   <div class="device"><div><p>第二步 · 接入与训练</p><h3>Windows</h3></div><span>PowerShell</span></div>
+   <p class="guide">在 PowerShell 粘贴并回车，依次输入 Windows 上的共享路径和 <b>Run ID</b>。看到 <b>Joined</b> 后，两端开始核对模型。</p>
+   <div class="tools"><button class="copy" type="button">复制 Windows 命令</button><button class="save" type="button" aria-label="下载 Windows Python 文件">下载 .py ↓</button></div>
+   <details><summary>查看完整命令</summary><pre tabindex="0"><code>&amp; {
+  $folder = Read-Host 'Windows shared folder (absolute path, no quotes)'
+  $runId = Read-Host 'Run ID from Mac'
+  if (-not $folder -or $runId -notmatch '^[a-f0-9]{12}$') { throw 'Check folder and Run ID' }
+  $src = @'
+MAC = False
+MODE = "auto"
+# Python 3.11+ | Dual Train 1 | trusted shared directory only
+import hashlib, json, math, os, random, re, secrets, sys, time
+from pathlib import Path
+
+def check(ok, reason):
+    if not ok:
+        raise SystemExit("STOP: " + reason)
+
+check(sys.version_info &gt;= (3, 11), "Python 3.11+ required")
+check(sys.platform == ("darwin" if MAC else "win32"), "wrong platform")
+path = sys.argv[1] if len(sys.argv) &gt; 1 else input("Shared folder: ")
+base = Path(path.strip().strip('"'))
+check(base.is_absolute() and base.is_dir(), "use an existing absolute path")
+run = secrets.token_hex(6) if MAC else (
+    sys.argv[2] if len(sys.argv) &gt; 2 else input("Run ID: ")).strip()
+check(re.fullmatch("[0-9a-f]{12}", run), "invalid run ID")
+root = base / ("pair-" + run)
+if MAC:
+    root.mkdir()
+else:
+    check(root.is_dir() and not root.is_symlink(), "check folder and run ID")
+    try:
+        (root / "worker.claim").mkdir()
+    except FileExistsError:
+        raise SystemExit("STOP: Windows already joined. Use a new Run ID.")
+    print("Joined", run, flush=True)
+
+ROUNDS, A, B, H, BATCH = 8, 160, 240, 32, 40
+K = 64 * H + H + H * 10 + 10
+def encode(x):
+    return json.dumps(x, sort_keys=True, separators=(",", ":"),
+                      allow_nan=False).encode("ascii")
+
+def digest(x):
+    return hashlib.sha256(encode(x)).hexdigest()
+
+def send(name, data):
+    target = root / (name + ".json")
+    check(not target.exists(), "duplicate " + name)
+    tmp = root / (name + "-" + secrets.token_hex(6) + ".tmp")
+    body = dict(run=run, phase=name, protocol=1, payload=data)
+    with tmp.open("xb") as f:
+        f.write(encode(dict(body=body, sha256=digest(body))))
+    os.replace(tmp, target)
+
+def receive(name):
+    target = root / (name + ".json")
+    deadline = time.monotonic() + 300
+    while True:
+        try:
+            with target.open("rb") as f:
+                raw = f.read(200001)
+            break
+        except FileNotFoundError:
+            check(time.monotonic() &lt; deadline, "timeout waiting for " + name)
+            time.sleep(0.25)
+    check(len(raw) &lt;= 200000, "oversize message")
+    try:
+        item = json.loads(raw)
+        body = item["body"]
+    except (ValueError, TypeError, KeyError):
+        raise SystemExit("STOP: invalid JSON for " + name)
+    check(isinstance(body, dict) and body.get("run") == run
+          and body.get("phase") == name and body.get("protocol") == 1
+          and digest(body) == item.get("sha256"),
+          "invalid message " + name)
+    return body["payload"]
+
+def weights(v):
+    check(type(v) is list and len(v) == K and all(
+        type(x) in (float, int) and math.isfinite(x) and abs(x) &lt; 100
+        for x in v), "bad weights")
+    return v
+
+# Synthetic 5x7 glyphs placed on an 8x8 canvas, then corrupted.
+FONT = [
+ [14,17,19,21,25,17,14], [4,12,4,4,4,4,14],
+ [14,17,1,2,4,8,31], [30,1,1,14,1,1,30],
+ [2,6,10,18,31,2,2], [31,16,16,30,1,1,30],
+ [14,16,16,30,17,17,14], [31,1,2,4,8,8,8],
+ [14,17,17,14,17,17,14], [14,17,17,15,1,1,14]]
+
+def samples(size, seed):
+    rng = random.Random(seed)
+    rows = []
+    for i in range(size):
+        label = i % 10
+        x = [0.] * 64
+        offset = 1 + rng.randrange(2) + 8 * rng.randrange(2)
+        for j, bits in enumerate(FONT[label]):
+            for k in range(5):
+                x[offset+j*8+k] = float((bits &gt;&gt; (4-k)) &amp; 1)
+        for j in range(64):
+            if rng.random() &lt; 0.025:
+                x[j] = 1 - x[j]
+            x[j] += rng.uniform(-0.06, 0.06)
+        rows.append((x, label))
+    return rows
+
+def split(v):
+    return (v[:64*H], v[64*H:65*H], v[65*H:75*H], v[75*H:])
+
+def predict(w, x):
+    a, b, c, d = w
+    h = [max(0., b[j]+sum(p*q for p, q in zip(x, a[j*64:j*64+64])))
+         for j in range(H)]
+    z = [d[k]+sum(p*q for p, q in zip(h, c[k*H:k*H+H])) for k in range(10)]
+    return h, z
+
+def cpu_step(w, batch):
+    a, b, c, d = w
+    ga, gb, gc, gd = ([0.] * len(p) for p in w)
+    for x, y in batch:
+        h, z = predict(w, x)
+        top = max(z)
+        probs = [math.exp(t-top) for t in z]
+        total = sum(probs)
+        dh = [0.] * H
+        for k in range(10):
+            e = probs[k] / total - (k == y)
+            gd[k] += e
+            for j, u in enumerate(h):
+                gc[k*H+j] += e*u
+                dh[j] += e*c[k*H+j]
+        for j, u in enumerate(h):
+            if u &gt; 0:
+                gb[j] += dh[j]
+                for i, p in enumerate(x):
+                    ga[j*64+i] += dh[j]*p
+    for row, grad in zip(w, (ga, gb, gc, gd)):
+        for j, g in enumerate(grad):
+            row[j] -= 0.16 * g / len(batch)
+
+device = "cpu"
+if MODE != "cpu":
+    try:
+        import torch
+    except ModuleNotFoundError as err:
+        if err.name != "torch":
+            raise
+    else:
+        if MAC and torch.backends.mps.is_available():
+            device = "mps"
+        if not MAC and torch.cuda.is_available():
+            device = "cuda"
+    check(MODE != "gpu" or device != "cpu", "requested GPU not available")
+print("Run", run, "Mac" if MAC else "Windows", device, flush=True)
+if device == "cuda":
+    print("CUDA:", torch.cuda.get_device_name(), flush=True)
+
+def train(v, rows, rnd):
+    data = list(rows)
+    rng = random.Random(1000*rnd + len(data))
+    w = split(v)
+    if device != "cpu":
+        params = [torch.tensor(p, device=device, dtype=torch.float32,
+                               requires_grad=True) for p in w]
+        a, b, c, d = params
+    for epoch in range(2):
+        rng.shuffle(data)
+        for pos in range(0, len(data), BATCH):
+            batch = data[pos:pos+BATCH]
+            if device == "cpu":
+                cpu_step(w, batch)
+                continue
+            x = torch.tensor([p for p, _ in batch], device=device, dtype=torch.float32)
+            y = torch.tensor([y for _, y in batch], device=device, dtype=torch.long)
+            h = (x @ a.view(H,64).T + b).relu()
+            z = h @ c.view(10,H).T + d
+            torch.nn.functional.cross_entropy(z, y).backward()
+            with torch.no_grad():
+                for p in params:
+                    check(p.grad.device.type == device, "unexpected backend")
+                    p.add_(p.grad, alpha=-0.16)
+                    p.grad = None
+    if device != "cpu":
+        w = [p.detach().cpu().tolist() for p in params]
+    result = weights([x for layer in w for x in layer])
+    check(result != v, "no update")
+    return result
+
+def initial():
+    rng = random.Random(321)
+    return [rng.uniform(-0.18, 0.18) for _ in range(K)]
+
+def backend_ok(other):
+    allowed = ("cuda", "cpu") if MAC else ("mps", "cpu")
+    check(other in allowed and (MODE == "auto" or
+          (other == "cpu") == (MODE == "cpu")), "backend mismatch")
+rows = samples(B, 22)
+v = initial()
+hello = receive("hello")
+check(hello.get("mode") == MODE, "select the same mode on both machines")
+backend_ok(hello["device"])
+check(hello["rounds"] == ROUNDS and hello["start"] == digest(v),
+      "different coordinator build")
+send("ready", dict(device=device, count=len(rows), start=digest(v), rounds=ROUNDS, mode=MODE))
+for rnd in range(1, ROUNDS + 1):
+    start = receive(f"start-{rnd}")
+    before = digest(v)
+    check(start["base"] == before and digest(weights(start["weights"])) == before,
+          "stale starting model")
+    b = train(v, rows, rnd)
+    send(f"win-{rnd}", dict(device=device, count=len(rows),
+                            base=before, weights=b))
+    merged = receive(f"model-{rnd}")
+    check(merged["base"] == before and merged["win"] == digest(b),
+          "wrong contribution")
+    v = weights(merged["weights"])
+    print(f"Round {rnd}/{ROUNDS}  merged {digest(v)[:12]}", flush=True)
+send("ack", dict(model=digest(v), device=device))
+done = receive("done")
+check(done["model"] == digest(v), "final model mismatch")
+print("DONE", digest(v)[:12], "test", done["hits"], "/ 100", flush=True)
+'@
+  if ($env:VIRTUAL_ENV) {
+    $src | python.exe -P -B -X utf8 - $folder $runId
+  } elseif (Get-Command py.exe -CommandType Application -ErrorAction SilentlyContinue) {
+    $src | py.exe -3 -P -B -X utf8 - $folder $runId
+  } else {
+    $src | python.exe -P -B -X utf8 - $folder $runId
+  }
+  if ($LASTEXITCODE -ne 0) { throw 'Training stopped. Check the output above.' }
+}
+</code></pre></details>
+  </article>
+ </div>
+ <p class="hint">请在可信的本地目录运行，按提示输入共享文件夹的绝对路径，无需引号。代码只在本机生成训练数据，不安装依赖。每次等待对端最多 5 分钟。</p>
+ <details class="prep"><summary>路径怎么填？怎样从 .py 文件启动？</summary>
+ <div class="answer"><p>例如，两端访问同一目录时，Mac 可能显示 <code>/Volumes/Team/Pair</code>，Windows 可能显示 <code>Z:\Pair</code>。以本机实际挂载为准。请先确认两边能立刻看到同一个文件，并具备新建目录和重命名文件的权限。网页分享链接或异步同步盘不适用于这个例子。</p>
+ <p>若终端限制多行粘贴，先下载对应文件，检查代码后在各自文件所在的本地目录运行以下命令。按提示输入路径和编号，流程与复制版相同。</p>
+ <p>Mac　<code>python3 -P -B -X utf8 train-mac.py</code><br>Windows　<code>py -3 -P -B -X utf8 train-win.py</code></p>
+ <p>Windows 已激活虚拟环境时使用 <code>python.exe</code>，否则复制版优先调用 <code>py.exe -3</code>，找不到启动器时改用 <code>python.exe</code>。先确认选中的解释器版本与 PyTorch 环境。</p></div></details>
+</section>
+<section id="verify">
+ <div class="width">
+  <h2><span>02</span> 怎样确认双方都参与了训练？</h2>
+  <div class="audit">
+   <ol>
+    <li><h3>核对设备与编号</h3><p>两端的 Run ID 要相同。双 GPU 模式下应看到 <code>Mac mps</code> 和 <code>Windows cuda</code>，Windows 还会打印显卡型号。只有显示相应型号，才把这次运行记为 5090 参与。</p></li>
+    <li><h3>逐轮对照新模型</h3><p>两个窗口应各有 8 条 <code>Round</code> 输出，同一轮末尾的 12 位模型摘要应一致。每轮需要来自两端的有效更新，缺一份就无法完成本轮。</p></li>
+    <li><h3>核对最终回执</h3><p>两边都显示 <code>DONE</code> 且摘要相同。到 <code>pair-&lt;Run ID&gt;</code> 目录查看 <code>model-8.json</code> 的最终权重、<code>ack.json</code> 的 Windows 确认和 <code>done.json</code> 的完整模型摘要与设备记录。</p></li>
+   </ol>
+   <figure class="result">
+    <figcaption><span>合成数字 · 双 CPU 运行示例</span><strong>9 → 77 <small>/ 100</small></strong></figcaption>
+    <svg viewBox="0 0 432 178" role="img" aria-label="从第 0 到第 8 轮，正确张数依次为 9、19、31、42、49、63、67、73、77"><path d="M17 36H417 M17 91H417 M17 147H417" stroke="#467064" stroke-dasharray="3 4"/><polygon points="17,147 17,134.6 67,120.8 117,104.2 167,89.0 217,79.4 267,60.1 317,54.5 367,46.3 417,40.7 417,147" fill="#eccc84" opacity=".09"/><polyline fill="none" stroke="#ebc57a" stroke-width="2.6" points="17,134.6 67,120.8 117,104.2 167,89.0 217,79.4 267,60.1 317,54.5 367,46.3 417,40.7"/><circle cx="17" cy="134.6" r="4" fill="#f9df9f"/><g text-anchor="middle" font-size="15"><text x="17" y="123.6" fill="#f9df9f">9</text><text x="17" y="169" fill="#c5dad1">0</text></g><circle cx="67" cy="120.8" r="4" fill="#f9df9f"/><g text-anchor="middle" font-size="15"><text x="67" y="109.8" fill="#f9df9f">19</text><text x="67" y="169" fill="#c5dad1">1</text></g><circle cx="117" cy="104.2" r="4" fill="#f9df9f"/><g text-anchor="middle" font-size="15"><text x="117" y="93.2" fill="#f9df9f">31</text><text x="117" y="169" fill="#c5dad1">2</text></g><circle cx="167" cy="89.0" r="4" fill="#f9df9f"/><g text-anchor="middle" font-size="15"><text x="167" y="78.0" fill="#f9df9f">42</text><text x="167" y="169" fill="#c5dad1">3</text></g><circle cx="217" cy="79.4" r="4" fill="#f9df9f"/><g text-anchor="middle" font-size="15"><text x="217" y="68.4" fill="#f9df9f">49</text><text x="217" y="169" fill="#c5dad1">4</text></g><circle cx="267" cy="60.1" r="4" fill="#f9df9f"/><g text-anchor="middle" font-size="15"><text x="267" y="49.1" fill="#f9df9f">63</text><text x="267" y="169" fill="#c5dad1">5</text></g><circle cx="317" cy="54.5" r="4" fill="#f9df9f"/><g text-anchor="middle" font-size="15"><text x="317" y="43.5" fill="#f9df9f">67</text><text x="317" y="169" fill="#c5dad1">6</text></g><circle cx="367" cy="46.3" r="4" fill="#f9df9f"/><g text-anchor="middle" font-size="15"><text x="367" y="35.3" fill="#f9df9f">73</text><text x="367" y="169" fill="#c5dad1">7</text></g><circle cx="417" cy="40.7" r="4" fill="#f9df9f"/><g text-anchor="middle" font-size="15"><text x="417" y="29.7" fill="#f9df9f">77</text><text x="417" y="169" fill="#c5dad1">8</text></g></svg>
+    <p>纵向表示 100 张留出样本中识别正确的张数。第 0 轮为训练前。这里记录的是同一台 Mac 上两个独立进程的兼容性测试，Windows Python 运行在 CrossOver 中。请用本次两端摘要验收，分数仅作参考。</p>
+   </figure>
+  </div>
+ </div>
+</section>
+<section class="width explain">
+ <h2><span>03</span> 一轮训练中，什么在两端流动？</h2>
+ <p>在<a href="../#notes">原始的 Mac 与 RTX 5090 案例</a>中，Mac 分发真实手写数字的训练分片，Windows 使用原生 CUDA 内核。本页保留相同的分工与合并方法，改用现场生成的合成数字和可选的 PyTorch 后端，省去传输数据集和编译内核的步骤。</p>
+ <div class="flow">
+  <div><b>01　各自准备</b><p>把 5 × 7 字形放进 8 × 8 画布，随机平移并加噪。Mac 生成 160 张，Windows 生成 240 张，另用独立种子留出 100 张测试。</p></div>
+  <div><b>02　同版起跑</b><p>两端核对轮次和起始模型，各自用小批量 SGD 训练 2 遍，每批 40 张。模型是 64 → 32 → 10 的 ReLU 分类器，共 2,410 个参数。</p></div>
+  <div><b>03　按样本数合并</b><p>Windows 交回本轮的全部参数。Mac 校验起点与样本数，逐参数加权平均，写回新模型，用留出的样本测一次正确率。</p></div>
+ </div>
+ <p class="formula">合并参数 = 0.4 × Mac 更新后的参数 <i>+</i> 0.6 × Windows 更新后的参数</p>
+ <p class="hint">这种按轮同步的参数平均方法通常称为 FedAvg。每端都要能单独装下模型。速度受较慢的一端和共享存储延迟影响，本例用于验证协作过程，不提供加速比。</p>
+</section>
+<section class="width trouble" id="help">
+ <h2><span>04</span> 遇到问题</h2>
+ <details><summary>为什么等不到另一台电脑？</summary><div class="answer">先找 Mac 创建的 <code>pair-</code> 子目录，确认 Windows 能看到其中的 <code>hello.json</code>。看不见就核对挂载位置、权限和编号。<code>timeout waiting for ready</code> 表示 Mac 没收到加入确认。分机运行需要两端同时在线，页面不会代替另一台机器计算。</div></details>
+ <details><summary>选了双 GPU 但程序停止了</summary><div class="answer">确认 Mac 的 Python 支持 PyTorch MPS，Windows 的 PyTorch 与显卡、驱动和 CUDA 兼容。双 GPU 模式缺少任一后端就会停止。两边可改选双 CPU，从 Mac 重新发起。若命令提示无法识别 <code>-P</code>，请检查 Python 是否达到 3.11。</div></details>
+ <details><summary>编号已被使用，或两端摘要不同</summary><div class="answer">每个任务只接受一个 Windows 进程。模式不同、旧轮次、参数异常或摘要校验失败时，停止两端并保留原任务目录供排查。修正后重新从 Mac 启动，使用新编号。不要手工拼接不同轮次的 JSON。</div></details>
+ <details><summary>共享目录中会留下什么？</summary><div class="answer">程序交换 JSON 格式的模型权重、轮次、设备类型、样本数和校验信息。先写临时文件，完成后重命名。SHA-256 用于检查内容一致性，不能认证对端身份。仅使用双方信任且有访问控制的共享目录。本页不接收路径、任务编号、权重或运行日志。</div></details>
+ <p class="hint">验证范围包括 Mac MPS 与 Windows CPU、双 CPU 两种组合。Windows Python 经 CrossOver 运行。本页脚本尚未在独立 Windows 电脑的 PowerShell 与 RTX 5090 CUDA 环境中复测。</p>
+</section>
+</main>
+<footer><div class="width"><a href="../">← 返回算法实验室</a><a href="#run">回到双机代码 ↑</a></div></footer>
+<div id="status" role="status" aria-live="polite"></div>
+</body>
+</html>

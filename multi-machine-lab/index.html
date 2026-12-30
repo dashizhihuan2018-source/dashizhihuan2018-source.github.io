@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#082b26">
-<meta name="description" content="Mac 和 RTX 5090 如何协同训练手写数字模型，又如何分工复核三维构件。按实际过程拆解，用合成点阵重放训练并复制 Python 示例。">
+<meta name="description" content="Mac 和 RTX 5090 如何协同训练手写数字模型，又如何分工复核三维构件。按实际过程拆解，一键复制 Mac 与 Windows 两端命令，用合成数字训练同一个模型。">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Mac × RTX 5090 双机协同实战 · 算法实验室</title>
@@ -30,8 +30,8 @@
       <h1>Mac <em>×</em> RTX 5090</h1>
       <p>训练手写数字模型时，两台机器各算一片，<br class="wide">Mac 还负责合并和验收。<br>复核三维构件时，Mac 算几何，5090 做分组。</p>
       <div class="actions">
-        <a href="#notes" class="primary">看双机分工 <span aria-hidden="true">↓</span></a>
-        <button type="button" class="copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg><span>复制 Python 示例</span></button>
+        <a href="./train/" class="primary">运行双机训练 <span aria-hidden="true">→</span></a>
+        <a href="#notes" class="link"><span>看实际分工 ↓</span></a>
       </div>
     </div>
     <div class="hero-art"><img src="./flow.svg?v=mac2" alt="Mac 准备分片并下发同版模型。Mac 的 MPS 和 Windows 上的 RTX 5090 分别训练，Mac 收齐两份参数后加权合并。" width="800" height="630"></div>
@@ -60,6 +60,7 @@
       <p>每个小批次的梯度只在本机用于更新参数。到一轮结束，Mac 才把两套参数按样本数合成一套。即使 5090 先交卷，它在合并时所占的比例也只取决于本片样本数。同步训练要等较晚的一端，要判断提速与否，还得计入传输、等待和验收时间。</p>
       <p class="equation">合并参数 = (Mac 参数 × 本地样本数 + 5090 参数 × 远端样本数) ÷ 训练样本总数</p>
     </div>
+    <p class="lesson"><a href="./train/"><b>动手做一次 → 在 Mac 和 Windows 上各复制一条训练命令</b></a></p>
     <details><summary>两端用不同计算后端，怎么检查有没有算偏？</summary><p>先核对参与计算的设备、分片和步数，再用 CPU 逐轮复算。每次都取当轮存档的起始参数、同一片数据和同样的样本顺序，比较参数变化的方向和相对误差。若从上一轮 CPU 自算的模型接着跑，误差就会累积，很难定位哪一轮出现了偏差。CPU 复算检查数值一致性，设备参与情况另看运行记录。</p></details>
     <p class="fine">实测范围为一次独立的双机联训。后续单独交给 5090 的训练只算一片。我们没有做同条件单机测速，因此这里不报告加速比。下文所有样本、比例和成绩均为教学合成值。</p>
   </div>
@@ -126,10 +127,11 @@
   <div class="wrap code-layout">
     <div>
       <div class="label">04 <i></i> 示例代码 · PYTHON</div>
-      <h2>在本机重放双机流程</h2>
-      <p class="lead">这段代码用同一个进程扮演 Mac 和 5090。它保留分片、同步、合并和独立测试，采用简化的线性模型，不调用真实 GPU。</p>
+      <h2>单机模拟与双机实战</h2>
+      <p class="lead"><a class="primary" href="./train/#run">复制 Mac 与 Windows 双机代码 <span aria-hidden="true">→</span></a></p>
+      <p class="lead">下面的 lab.py 是单机模拟，用同一个进程扮演 Mac 和 5090。它保留分片、同步、合并和独立测试，采用简化的线性模型，不调用真实 GPU。</p>
       <ol class="steps">
-        <li>复制完整代码，按 UTF-8 保存为 <code>lab.py</code>。使用 Python 3.8 或以上版本，无需安装第三方包。</li>
+        <li>如需单机模拟，复制 lab.py，按 UTF-8 保存为 <code>lab.py</code>。使用 Python 3.8 或以上版本，无需安装第三方包。</li>
         <li>在该目录运行 <code>python3 lab.py</code>，Windows 也可运行 <code>py -3 lab.py</code>。先对照默认输出。</li>
         <li>把 <code>mode</code> 改成 <code>"retry"</code>。即使同一片重复到达，合并结果仍应相同。</li>
         <li>再分别试 <code>"stale"</code> 和 <code>"missing"</code>。第 2 轮收不到有效的 5090 更新，应停止并保留第 1 轮。</li>
@@ -140,7 +142,7 @@
       <p class="fine">代码只在内存中保留上一轮。网页按钮不修改复制内容，默认始终从正常联训开始。</p>
     </div>
     <div class="editor">
-      <div class="file"><span>lab.py</span><button type="button" class="primary copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg><span>复制完整代码</span></button></div>
+      <div class="file"><span>lab.py</span><button type="button" class="primary copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg><span>复制单机模拟</span></button></div>
       <pre tabindex="0" aria-label="Python 完整示例，可滚动"><code id="snippet"><span class="comment"># 单进程教学模拟。每串代表一幅合成点阵，按行排列。</span>
 <span class="kw">from</span> math <span class="kw">import</span> isfinite
 
