@@ -1,9 +1,9 @@
 // Copyright © 2026 Nankong. 保留所有权利
-// 同一份编号索引供主图鉴、原图鉴和已有专题图鉴使用。
+// 同一份编号索引供主图鉴和各专题图鉴使用。
 const normalize = value => String(value).normalize('NFKC').trim().toUpperCase();
 
 export async function loadTags() {
-  const response = await fetch(new URL('./data/tags.json?v=1', import.meta.url));
+  const response = await fetch(new URL('./data/tags.json?v=hd6a', import.meta.url));
   if (!response.ok) throw new Error('标签索引 HTTP ' + response.status);
   const data = await response.json();
   if (data.version !== 1) throw new Error('标签格式不匹配');
@@ -52,7 +52,7 @@ export function createSearch({words, paths, byId}, catalog, aliases) {
     if (strict || pathsByName.has(key) || objectNames.has(key) || (key.endsWith('科') && exact)) return row => exact?.has(row[0]);
     return row => exact?.has(row[0]) || (records.get(row[0])?.text ?? row.search).includes(key);
   }
-  return function find(rows, query) {
+  function find(rows, query) {
     const q = normalize(query);
     const tokens = q.match(/#?"[^"]+"|[^\s,、;]+/g) || [];
     const tests = tokens.flatMap(token => {
@@ -67,4 +67,29 @@ export function createSearch({words, paths, byId}, catalog, aliases) {
     for (const row of found) (records.get(row[0])?.name === q ? first : rest).push(row);
     return first.concat(rest);
   };
+  find.tree=catalogue({words,paths,byId},catalog);
+  return find;
+}
+
+// Copyright © 2026 Nankong. 保留所有权利
+// 标签的完整路径是清单与检索的共同来源。统计仅使用当前站点的编号。
+function catalogue(data, rows) {
+  const root = {label:'全部素材', count:0, children:new Map()}, lookup=new Map(), paths=new Map();
+  for(const [id] of rows) {
+    const record=data.byId[id];
+    if(!record)continue;
+    let parent=root;root.count++;
+    const path=data.paths[record[0]].map(index=>data.words[index]);
+    paths.set(id,path);
+    for (const label of path) {
+      if(!parent.children.has(label)) {
+        const child={label,parent,count:0,children:new Map()};
+        parent.children.set(label,child);lookup.set(label,child);
+      }
+      parent=parent.children.get(label);parent.count++;
+    }
+  }
+  return {root,lookup,paths,labels(id){
+    return data.byId[id]?.slice(1).map(i=>data.words[i])??[];
+  }};
 }

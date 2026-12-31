@@ -4,12 +4,10 @@ window.SimReady = (() => {
  const byId = id => document.getElementById(id);
  const source = 'https://huggingface.co/datasets/nvidia/simready-assets';
  const revision = 'c87614185fef57102b9c9dc1d44b5fa7a2a5d844';
- const conversion = 'https://huggingface.co/datasets/codepawl/simready-glb';
  const license = 'https://creativecommons.org/licenses/by/4.0/';
  const is = r => r?.[3] === 'nvidia';
- const kind = r => r[10] === 'textured' ? '材质预览' : '几何白模';
+ const kind = r => r[11].toLowerCase().endsWith('.usda')?'USDA':'USD';
  const photo = r => '/world-simready/c8761418-v1/simready/thumbs/'+r[9]+'.webp';
- const model = r => '/world-simready/c8761418-v1/simready/'+r[10]+'/'+r[9]+'.glb';
  const synonyms={可颂:'羊角面包 牛角包',番茄:'西红柿',青椒:'辣椒',土豆:'马铃薯',猕猴桃:'奇异果',西兰花:'花椰菜',牛油果:'鳄梨',叉车:'铲车',托盘:'栈板',输送带:'传送带 流水线',螺丝刀:'起子 改锥',葡萄酒瓶架:'酒架 红酒',水槽:'洗菜池',冰箱:'电冰箱',水龙头:'龙头',打印机:'打印设备',摄影:'X光 X射线',盆栽:'盆景 盆栽植物'};
  const fields = ['family','subtype','display'];
  const aliases = {食品饮料:'食物 生鲜 超市',厨房餐具:'餐饮 厨具',车辆与零部件:'汽车 汽配 汽车零件',仓储物流:'仓库 物流',工具五金:'五金工具',医疗实验:'医院 医疗器械',居家陈设:'家居 室内',工业设备:'工厂 车间',建筑机电:'建筑构件',汽修保养:'汽车维修',办公商用:'办公用品',安全防护:'安全',清洁环卫:'保洁'};
@@ -43,7 +41,7 @@ window.SimReady = (() => {
   if(s.family)rows=rows.filter(r=>r[5]===s.family);
   options('subtype',count(rows,r=>r[6]),'全部子类',s);
   if(s.subtype)rows=rows.filter(r=>r[6]===s.subtype);
-  options('display',count(rows,kind),'全部预览',s);
+  options('display',count(rows,kind),'全部格式',s);
   if(s.display)rows=rows.filter(r=>kind(r)===s.display);
   for(const field of fields)byId(field).onchange=e=>{
    s[field]=e.target.value;
@@ -63,15 +61,14 @@ window.SimReady = (() => {
   setView(0);
   byId('ask').hidden=true;
   const folder=source+'/tree/'+revision+'/'+id;
-  const original=external('原始模型包',folder);
+  const original=external('下载原始模型包',folder);
   original.className='primary nv-original';byId('actions').append(original);
-  fact('来源','NVIDIA SimReady');fact('预览',kind(r));if(faces)fact('预览网格',faces.toLocaleString('zh-CN')+' 三角面，实例去重');
+  fact('来源','NVIDIA SimReady');fact('原件格式',kind(r));
   fact('原始目录',id);fact('主文件',root);fact('许可','CC BY 4.0');
   const credit=byId('credit');
   credit.append(external('NVIDIA 原库',source),external('许可说明',license));
-  if(format==='textured')credit.append(external('CodePawl 转换版',conversion));
-  addNotes('© NVIDIA · CC BY 4.0。'+(format==='textured'?'CodePawl 转换为 GLB，南空优化网格和贴图。':'南空从 OpenUSD 提取几何并简化，白模仅展示形体。')+'彩图取自官方预览，已缩放转码。');
-  addNotes('原件请保留整个目录及依赖文件。网页预览不含仿真数据。');
+  addNotes('© NVIDIA · CC BY 4.0。官方缩略图已缩放转码。请下载该目录内的 simready_usd 文件夹和依赖，在支持 OpenUSD 的工具中打开主文件。');
+
  }
- return {is,kind,model,photo,filter,details,select,keywords};
+ return {is,kind,photo,filter,details,select,keywords};
 })();

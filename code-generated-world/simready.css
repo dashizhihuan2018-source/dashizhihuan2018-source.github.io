@@ -7,7 +7,7 @@
 #sim-filter select{color:inherit;background:transparent;border:0;border-left:1px solid #c9d4c7;padding:4px 8px;min-width:0;max-width:28%;font:inherit;cursor:pointer;text-overflow:ellipsis;appearance:auto}
 #sim-filter select:focus-visible{outline:2px solid #537450;outline-offset:2px}
 #sim-filter select:has(option:checked:not([value=""])){color:#305f27;font-weight:600}
-#grid .card[data-nv]:after,body.ended #grid .card[data-nv]:after{content:attr(data-nv) '　⛶';display:block;background:#173a30de;font:12px/1.25 "PingFang SC",sans-serif}
+#grid .card[data-nv]:after,body.ended #grid .card[data-nv]:after{content:attr(data-nv) '　↗';display:block;background:#173a30de;font:12px/1.25 "PingFang SC",sans-serif}
 #grid .card[data-nv] .still{background:#f0f1e9}
 #grid .card[data-nv] img{object-fit:contain;mix-blend-mode:normal}
 #grid .card[data-nv] .still img{padding:4px}

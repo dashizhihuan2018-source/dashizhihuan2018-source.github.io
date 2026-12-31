@@ -1,0 +1,24 @@
+/* Copyright © 2026 Nankong. 保留所有权利 */
+#directory,#help{width:min(670px,95vw);background:var(--paper)}
+#directory .bar,#help .bar{color:var(--ivory);background:var(--forest)}
+#directory h2,#help h2{font:600 24px var(--serif);margin:0}
+#directory .bar button,#help .bar button{color:var(--gold)}
+#help p{margin:0;font-size:15px;color:var(--muted);line-height:1.85}
+.tax-group{padding:14px 0;border-top:1px solid var(--line)}
+.tax-heading{font:600 18px var(--serif);margin-bottom:11px}
+#branches small{font:12px var(--mono);color:var(--muted);margin-left:9px}
+#branches .row button:hover,.tax-heading:hover,#crumbs button:hover,#detailPath button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#crumbs,#detailPath{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:14px;margin:11px 0}
+#crumbs button+button:before,#detailPath button+button:before{content:'／';color:#8c9d8c;margin-right:5px}
+#crumbs [aria-current]{font-weight:650}
+#detailPath{color:var(--accent);font-size:13px}
+#detailLabels{color:var(--muted);font-size:13px;line-height:1.75}
+#directory .buttons{position:sticky;bottom:0;background:var(--paper);padding-block:12px;margin:0}
+#directory .buttons button{width:100%;text-align:center}
+#directory .fields{padding-bottom:4px}
+#directory .row button{padding:7px 11px}
+#directory .row{gap:7px}
+@media(max-width:480px){#directory h2,#help h2{font-size:20px}#branches .row button{padding:7px 8px;font-size:13px}#branches small{font-size:11px;margin-left:5px}.tax-heading{font-size:17px}#help p{font-size:14px}#directory .row{gap:6px}}
+#grid .card[data-volume]:after{content:"VDB ↓"}
+#filter span{max-width:10em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){#filter span{max-width:4.5em}}
