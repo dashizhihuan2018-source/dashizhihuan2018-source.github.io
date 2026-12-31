@@ -3,9 +3,7 @@
 const normalize = value => String(value).normalize('NFKC').trim().toUpperCase();
 
 export async function loadTags() {
-  const response = await fetch(new URL('./data/tags.json?v=1', import.meta.url), {
-    signal: AbortSignal.timeout(7000)
-  });
+  const response = await fetch(new URL('./data/tags.json?v=1', import.meta.url));
   if (!response.ok) throw new Error('标签索引 HTTP ' + response.status);
   const data = await response.json();
   if (data.version !== 1) throw new Error('标签格式不匹配');
