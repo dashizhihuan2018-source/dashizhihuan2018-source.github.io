@@ -219,7 +219,7 @@ function update(first=true,write=true){
  const terms=(old||raw).split(/\s+/).filter(Boolean);
  list=pool.filter(r=>(!state.category||state.category===r[2])&&(!state.source||(state.source==='atlas'?!!r[3]&&!SimReady.is(r):state.source==='people'?r[2]==='people':r[3]===state.source)));
  list=SimReady.filter(list,state,update);
- if(terms.length)list=list.filter(r=>terms.every(t=>r.search.includes(t)));
+ if(terms.length)list=findTags?findTags(list,state.q):list.filter(r=>terms.every(t=>r.search.includes(t)));
  const cities=[...new Set(list.filter(r=>r[3]==='3DBAG'&&r[4]).map(r=>r[4]))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
  setOptions('place','place','全部城市',cities);$('placeFilter').hidden=!cities.length;
  if(state.place)list=list.filter(r=>r[4]===state.place);
@@ -263,7 +263,10 @@ function enableCases(){
   playCase(c,a.closest('.exhibit')?'top':'cases');
  });
 }
+let findTags;
 async function startAtlas(){
+ const tags=import('/code-generated-world/tag-search.js?v=1').then(m=>m.loadTags())
+  .catch(error=>{console.warn('暂用原图鉴检索',error);return null});
  const [db,movies,views]=await Promise.all([load('index'),load('cases'),load('paint')]);
  catalog=db.items.sort((a,b)=>b[8]-a[8]||a[0].localeCompare(b[0]));
  scenes=db.scenes;aliases=db.aliases;cases=movies;paint=views;
@@ -275,6 +278,7 @@ async function startAtlas(){
  for(const r of catalog)r.search=SimReady.keywords(r)+' '+(r.slice(0,8).join(' ')+' '+categories[r[2]]+' '+labels[r[2]]+' '+(r.tags||'')).toUpperCase();
  const records=catalog.map(r=>({number:r[0],name:r[1],preview:imagePath(r),label:Object.hasOwn(paint,r[0])?'车漆试色':'查看素材'}));
  mountExhibit(records,labels,a=>{anchor='featured';openItem(a.number)});
+ try{findTags=(await tags)?.(catalog,aliases)}catch(error){console.warn('暂用原图鉴检索',error)}
  actions();enableCases();readURL();ready=true;update(false,false);
  const input=new URLSearchParams(location.search),id=input.get('asset')||input.get('id')||input.get('number'),c=cases.find(v=>v.id===input.get('case'));
  if(anchor&&$(anchor))jump(anchor);
